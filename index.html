@@ -127,11 +127,13 @@ footer{text-align:center;padding:26px 0 40px;opacity:.65;font-size:14px}
 .tv video{width:100%;max-height:82vh;border-radius:20px;border:4px solid #fff;background:#000;display:block}
 .tv .x{position:absolute;top:-14px;right:-14px;width:40px;height:40px;border-radius:50%;border:3px solid var(--ink);background:#fff;font-size:20px;cursor:pointer}
 .tv p{color:#fff;text-align:center;margin:10px 0 0;font-size:15px}
-/* 季節裝飾：聖誕（12/1–12/26 自動開啟，?xmas=1 可預覽） */
-.xmas .hero2 .dvid{display:none}.xmas .hero2 .mimg{display:block}
+/* 季節裝飾：聖誕 12/1–12/26、新年 12/27–1/5 自動開啟（?xmas=1、?ny=1 可預覽，?xmas=0 關閉） */
+.fest .hero2 .dvid{display:none}.fest .hero2 .mimg{display:block}
 .xmas .hero2 .bgart{object-position:50% 40%}
-.xmas .htext .lead{background:#fffffff0}
+.ny .hero2 .bgart{object-position:60% 45%}
+.fest .htext .lead{background:#fffffff0}
 .xmas .hello{text-shadow:0 5px 0 #b3261e,0 8px 18px #0006}
+.ny .hello{text-shadow:0 5px 0 #6a3fb5,0 8px 18px #0008}
 .snow{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
 .snow i{position:absolute;top:-20px;color:#fff;font-style:normal;text-shadow:0 0 6px #fff8;animation:fall linear infinite}
 @keyframes fall{from{transform:translateY(-20px) rotate(0)}to{transform:translateY(110vh) rotate(360deg)}}
@@ -156,19 +158,23 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   <div class="wave"></div>
 </div>
 <script>(function(){var d=new Date(),m=d.getMonth()+1,day=d.getDate(),q=location.search;
-var xmas=/xmas=1/.test(q)||(m===12&&day<=26&&!/xmas=0/.test(q));
+var off=/xmas=0/.test(q);
+var xmas=/xmas=1/.test(q)||(!off&&m===12&&day<=26);
+var ny=!xmas&&(/ny=1/.test(q)||(!off&&((m===12&&day>=27)||(m===1&&day<=5))));
 /* 每週換一句斑斑的話 */
-var L=['一三五晚上 8 點，有新的成語短片喔！','今天要闖幾關呢？喵～','看完一個成語，就多一個好朋友！','小店長在準備開店了，等等我！','你最喜歡哪個成語？告訴斑斑！'];
+var L=['一三五晚上 8 點，有新的成語短片喔！','今天要闖幾關呢？喵～','看完一個成語，就多一個好朋友！','小店長在準備開店了，等等我！','你最喜歡哪個成語？告訴斑斑！','天氣變冷了，記得穿暖暖再來玩！'];
 var wk=Math.floor((d-new Date(2026,10,16))/6048e5);var say=document.getElementById('say');
-say.textContent=xmas?(day>=24?'聖誕快樂！':'聖誕節快到囉！')+'一起來堆雪人吧 ☃️':L[((wk%L.length)+L.length)%L.length];
-if(!xmas)return;document.documentElement.classList.add('xmas');
-var v=document.querySelector('.hero2 .dvid'),im=document.querySelector('.hero2 .mimg'),A='下雪的喵喵鎮，斑斑戴聖誕帽和朋友們在聖誕樹旁歡迎你';
-try{v.pause();v.querySelectorAll('source').forEach(function(x){x.remove()});v.poster='img/hero_xmas.jpg';v.load()}catch(e){}
-im.src='img/hero_xmas.jpg';im.alt=A;
+say.textContent=xmas?(day>=24?'聖誕快樂！':'聖誕節快到囉！')+'一起來堆雪人吧 ☃️':ny?(m===12?'新年快到囉！一起倒數 🎉':'新年快樂！今年也一起加油 🎉'):L[((wk%L.length)+L.length)%L.length];
+if(!xmas&&!ny)return;var R=document.documentElement;R.classList.add('fest',xmas?'xmas':'ny');
+var v=document.querySelector('.hero2 .dvid'),im=document.querySelector('.hero2 .mimg');
+var P=xmas?'img/hero_xmas.jpg':'img/hero_newyear.jpg',A=xmas?'下雪的喵喵鎮，斑斑戴聖誕帽和朋友們在聖誕樹旁歡迎你':'跨年夜的喵喵鎮放煙火，斑斑和朋友們戴派對帽一起歡呼';
+try{v.pause();v.querySelectorAll('source').forEach(function(x){x.remove()});v.poster=P;v.load()}catch(e){}
+im.src=P;im.alt=A;
+var C=['#ffd54a','#ff7eb6','#7fd3ff','#b48cff','#8ef0a0','#fff'];
 var sn=document.createElement('div');sn.className='snow';sn.setAttribute('aria-hidden','true');var h='';
-for(var k=0;k<36;k++){h+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;font-size:'+(8+Math.random()*16).toFixed(0)+'px;opacity:'+(.5+Math.random()*.5).toFixed(2)+';animation-duration:'+(7+Math.random()*9).toFixed(1)+'s;animation-delay:-'+(Math.random()*14).toFixed(1)+'s">'+(k%3?'●':'❄')+'</i>'}
+for(var k=0;k<36;k++){h+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;font-size:'+(8+Math.random()*16).toFixed(0)+'px;opacity:'+(.5+Math.random()*.5).toFixed(2)+';animation-duration:'+(7+Math.random()*9).toFixed(1)+'s;animation-delay:-'+(Math.random()*14).toFixed(1)+'s'+(ny?';color:'+C[k%C.length]:'')+'">'+(xmas?(k%3?'●':'❄'):(k%2?'✦':'■'))+'</i>'}
 sn.innerHTML=h;document.querySelector('.hero2').appendChild(sn);
-document.addEventListener('DOMContentLoaded',function(){var st=document.querySelector('#news .stk.r');if(st){st.src='img/sticker_xmas.webp'}});
+document.addEventListener('DOMContentLoaded',function(){var st=document.querySelector('#news .stk.r');if(st){st.src=xmas?'img/sticker_xmas.webp':'img/sticker_newyear.webp'}});
 })();</script>
 
 <div class="w">
