@@ -1,0 +1,325 @@
+// 喵喵鎮小店長｜家長帳號與雲端存檔（2026-12-02）
+// ・不登入也能玩：進度存在這台裝置。
+// ・家長登入（Google 或 email 收信，不用密碼）後：存檔放到 Firebase，換裝置也能接著玩；解鎖跟著帳號走。
+// ・帳號是家長的，小玩家只有暱稱和頭像。雲端只存：解鎖紀錄、小玩家暱稱、各小玩家的遊戲進度。
+// ・Firebase 載不到（沒網路）時遊戲照常，只是不同步。
+(function () {
+  const CFG = {
+    apiKey: 'AIzaSyAWRliVPehFnRTX1kJAHOrNleDN7IgXc54',
+    authDomain: 'banban-shop.firebaseapp.com',
+    projectId: 'banban-shop',
+    storageBucket: 'banban-shop.firebasestorage.app',
+    messagingSenderId: '1009889827409',
+    appId: '1:1009889827409:web:f4ad96586fba4453863670',
+  };
+  const SDK = 'https://www.gstatic.com/firebasejs/11.0.2/';
+  const PUSH_EVERY = 120;            // 有變動時，最多每幾秒上傳一次
+  const LS = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+    del(k) { try { localStorage.removeItem(k); } catch (e) {} },
+  };
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const gc = p => { try { window.gcEvent && gcEvent(p); } catch (e) {} };
+  const L0 = +window.__L0 || 0;      // 這次開啟時本機存檔的時間
+  let DEV = LS.get('mmz_dev'); if (!DEV) { DEV = 'd' + Math.random().toString(36).slice(2, 10); LS.set('mmz_dev', DEV); }
+
+  let fb = null, auth = null, db = null, user = null, loading = null;
+  let state = 'idle';                // idle 還沒連線｜load 連線中｜out 未登入｜in 已登入｜err 連不上
+  let busy = false, lastSync = 0, lastErr = '', note = '', pushedAt = 0, panel = null;
+
+  // ------------------------------------------------------------ 這台裝置記住「已解鎖」（重新開始、換小玩家都不用再點連結）
+  function deviceUnlock() {
+    try {
+      if (S.unlock && S.unlock.by) { if (!LS.get('mmz_unlock')) LS.set('mmz_unlock', JSON.stringify({ by: S.unlock.by, at: S.unlock.at || new Date().toISOString() })); return; }
+      const u = JSON.parse(LS.get('mmz_unlock') || 'null');
+      if (u && u.by) { S.unlock = { by: u.by, at: u.at, day: S.day }; save(); }
+    } catch (e) {}
+  }
+  deviceUnlock();
+
+  // ------------------------------------------------------------ 小工具
+  const kid = () => PROF.cur;
+  const mk = () => 'mmz_sync_' + user.uid + '_' + kid();
+  const isFresh = () => S.day === 1 && S.tier === 1 && !(S.stat && (S.stat.harv || S.stat.sell));
+  const worth = () => { try { return Math.round(window.FIN ? FIN.worth() : S.coin) || 0; } catch (e) { return Math.round(S.coin || 0); } };
+  const sig = () => [S.day, Math.floor(S.coin), S.rep, S.tier, S.stat && S.stat.sell, S.stat && S.stat.harv, S.unlock && S.unlock.by].join('|');
+  let sigPushed = '';
+  const when = t => { if (!t) return ''; const d = new Date(t), p = n => String(n).padStart(2, '0'); return `${d.getMonth() + 1}/${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())}`; };
+  const top = m => { m.style.zIndex = 9999; return m; };
+  const errText = c => ({
+    'auth/popup-blocked': '瀏覽器擋住了登入視窗，請允許彈出視窗後再按一次。',
+    'auth/popup-closed-by-user': '登入視窗被關掉了，沒有登入。',
+    'auth/cancelled-popup-request': '登入視窗被關掉了，沒有登入。',
+    'auth/invalid-email': 'email 好像打錯了，請再檢查一次。',
+    'auth/missing-email': '請先輸入 email。',
+    'auth/invalid-action-code': '這個登入連結已經用過或過期了，請再寄一次。',
+    'auth/expired-action-code': '這個登入連結過期了，請再寄一次。',
+    'auth/network-request-failed': '網路好像不通，請稍後再試。',
+    'auth/too-many-requests': '嘗試太多次了，請過幾分鐘再試。',
+    'auth/unauthorized-domain': '這個網址還沒有開放登入。',
+    'auth/operation-not-allowed': '這種登入方式還沒有開放。',
+    'auth/quota-exceeded': '今天寄出的登入信太多了，請改用 Google 登入或明天再試。',
+    'permission-denied': '雲端拒絕了這次存取，請重新登入再試。',
+  })[c] || '出了一點問題（' + esc(c || '未知') + '），請稍後再試。';
+
+  // ------------------------------------------------------------ 載入 Firebase（用到才載）
+  function load() {
+    if (loading) return loading;
+    state = 'load'; paint();
+    loading = (async () => {
+      const [A1, A2, A3] = await Promise.all([import(SDK + 'firebase-app.js'), import(SDK + 'firebase-auth.js'), import(SDK + 'firebase-firestore-lite.js')]);
+      fb = Object.assign({}, A2, A3);
+      const app = A1.initializeApp(CFG);
+      auth = A2.getAuth(app); db = A3.getFirestore(app);
+      try { auth.languageCode = 'zh-TW'; } catch (e) {}
+      await finishEmailLink();
+      await new Promise(res => {
+        let first = true;
+        A2.onAuthStateChanged(auth, u => {
+          user = u; state = u ? 'in' : 'out'; paint();
+          if (u) { LS.set('mmz_acct', '1'); onSignIn().catch(fail); } else { LS.del('mmz_acct'); }
+          if (first) { first = false; res(); }
+        });
+      });
+    })().catch(e => { loading = null; state = 'err'; lastErr = (e && e.code) || 'load'; paint(); throw e; });
+    return loading;
+  }
+  function fail(e) { lastErr = (e && e.code) || 'net'; try { console.warn('[cloud]', e); } catch (x) {} paint(); }
+
+  // ------------------------------------------------------------ 登入後：合併小玩家、解鎖，再同步存檔
+  async function onSignIn() {
+    const uref = fb.doc(db, 'users', user.uid);
+    const snap = await fb.getDoc(uref), d = snap.exists() ? snap.data() : null;
+    // 小玩家名單：雲端有、這台沒有的，加進來
+    let added = false;
+    ((d && Array.isArray(d.kids)) ? d.kids : []).forEach(k => {
+      if (k && typeof k.id === 'string' && k.id.length <= 40 && !PROF.list.find(x => x.id === k.id)) { PROF.list.push({ id: k.id, n: String(k.n || '小店長').slice(0, 8), e: String(k.e || '🐱').slice(0, 4) }); added = true; }
+    });
+    if (added) LS.set('mmz_profiles', JSON.stringify(PROF));
+    // 解鎖：跟著家長帳號走
+    let unlock = d && d.unlock && d.unlock.by ? { by: String(d.unlock.by), at: String(d.unlock.at || '') } : null;
+    if (unlock && !(S.unlock && S.unlock.by)) { S.unlock = { by: unlock.by, at: unlock.at, day: S.day }; save(); deviceUnlock(); note = '已用家長帳號解鎖全部關卡'; try { toast('☁️ 已用家長帳號解鎖全部關卡'); } catch (e) {} }
+    else if (!unlock && S.unlock && S.unlock.by) unlock = { by: S.unlock.by, at: S.unlock.at || new Date().toISOString() };
+    const patch = { kids: PROF.list.slice(0, 20).map(x => ({ id: x.id, n: x.n, e: x.e || '🐱' })), lastAt: fb.serverTimestamp(), ver: 1 };
+    if (unlock) patch.unlock = unlock;
+    if (!d) { patch.firstAt = fb.serverTimestamp(); patch.consentAt = LS.get('mmz_consent') || new Date().toISOString(); gc('shop-account-new'); }
+    await fb.setDoc(uref, patch, { merge: true });
+    await syncSave();
+  }
+
+  // 決定用哪一份存檔。C＝雲端存檔時間，M＝這台裝置上次同步時的時間，L0＝這次開啟時本機存檔的時間
+  async function syncSave() {
+    const snap = await fb.getDoc(fb.doc(db, 'users', user.uid, 'saves', kid()));
+    const mRaw = LS.get(mk()), hasM = mRaw !== null, M = +mRaw || 0;
+    if (!snap.exists()) return push(true);
+    const c = snap.data(), C = +c.savedAt || 0;
+    if (hasM && C === M) {                               // 雲端沒被別的裝置動過
+      if (L0 !== M || sig() !== sigPushed) return push(true);
+      lastSync = Date.now(); paint(); return;
+    }
+    const early = !!document.querySelector('.start');     // 還在開始畫面＝這次還沒開始玩
+    if (!hasM) return isFresh() ? adopt(c) : ask(c);      // 這台裝置第一次用這個帳號
+    if (C > L0) return early ? adopt(c) : ask(c);         // 別的裝置玩得比較新
+    return push(true);                                    // 這台比較新
+  }
+
+  async function push(force) {
+    if (!user || busy || window.__noSave) return;
+    if (!force && sig() === sigPushed) return;
+    busy = true; paint();
+    try {
+      save();
+      const t = S.savedAt || Date.now(), k = kid(), p = PROF.list.find(x => x.id === k) || {};
+      await fb.setDoc(fb.doc(db, 'users', user.uid, 'saves', k), {
+        s: JSON.stringify(S), savedAt: t, dev: DEV, n: p.n || '', e: p.e || '',
+        day: S.day | 0, tier: S.tier | 0, worth: worth(), runs: S.runs | 0,
+        ends: Array.isArray(S.ends) ? S.ends.length : 0, broke: (typeof S.broke === 'number' ? S.broke : (S.broke ? 1 : 0)),
+        unlocked: !!(S.unlock && S.unlock.by), updatedAt: fb.serverTimestamp(),
+      });
+      LS.set(mk(), String(t)); sigPushed = sig(); pushedAt = Date.now(); lastSync = Date.now(); lastErr = '';
+    } catch (e) { lastErr = (e && e.code) || 'net'; try { console.warn('[cloud] push', e); } catch (x) {} }
+    busy = false; paint();
+  }
+
+  function adopt(c) {
+    let d = null; try { d = JSON.parse(c.s); } catch (e) {}
+    if (!d || typeof d !== 'object' || d.day == null || d.coin == null) return push(true);
+    window.__noSave = true;
+    LS.set(KEY, c.s); LS.set(mk(), String(+c.savedAt || 0));
+    if (LS.get(KEY) !== c.s) { window.__noSave = false; lastErr = 'storage'; paint(); return; }   // 存不進這台裝置就不要一直重整
+    try { if (A.ctx) A.ctx.close(); } catch (e) {}
+    location.reload();
+  }
+
+  function ask(c) {
+    if (document.getElementById('cloudAsk')) return;
+    const m = top(modal(`<h2>☁️ 兩邊都有進度，要用哪一個？</h2>
+      <p class="set-note" style="text-align:center">這個帳號在雲端有存檔，這台裝置上也有進度。<b>沒被選到的那一份會被取代。</b></p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="card"><div class="e">☁️</div><b>雲端的存檔</b><small>第 ${Number(c.day) || 1} 天・總資產 $${(Number(c.worth) || 0).toLocaleString()}<br>${esc(when(+c.savedAt))} 存的</small><button class="btn blue" id="useC" style="margin-top:8px">用雲端的</button></div>
+        <div class="card"><div class="e">📱</div><b>這台裝置的</b><small>第 ${S.day} 天・總資產 $${worth().toLocaleString()}<br>現在的進度</small><button class="btn" id="useL" style="margin-top:8px">用這台的</button></div>
+      </div>`));
+    m.id = 'cloudAsk'; m.onclick = null;
+    m.querySelector('#useC').onclick = () => { m.remove(); adopt(c); };
+    m.querySelector('#useL').onclick = () => { m.remove(); push(true); };
+  }
+
+  // ------------------------------------------------------------ email 登入連結
+  const cleanAuthUrl = () => { try { const u = new URL(location.href); ['apiKey', 'oobCode', 'mode', 'lang', 'continueUrl', 'tenantId'].forEach(k => u.searchParams.delete(k)); history.replaceState(null, '', u.toString()); } catch (e) {} };
+  function askEmail() {
+    return new Promise(res => {
+      const m = top(modal(`<h2>✉️ 請再輸入一次 email</h2><p class="set-note" style="text-align:center">你是在另一台裝置（或另一個瀏覽器）打開登入信的，請輸入剛剛收信的 email 來確認。</p>
+        <input id="em2" type="email" inputmode="email" autocomplete="email" placeholder="家長的 email" style="${INP}">
+        <div class="row"><button class="btn red" id="ok">確認登入</button><button class="btn ghost" id="no">取消</button></div>`));
+      m.onclick = null;
+      m.querySelector('#ok').onclick = () => { const v = m.querySelector('#em2').value.trim(); if (!v) return; m.remove(); res(v); };
+      m.querySelector('#no').onclick = () => { m.remove(); res(''); };
+    });
+  }
+  async function finishEmailLink() {
+    let is = false; try { is = fb.isSignInWithEmailLink(auth, location.href); } catch (e) {}
+    if (!is) return;
+    const href = location.href;
+    const email = LS.get('mmz_email') || await askEmail();
+    if (email) {
+      try { await fb.signInWithEmailLink(auth, email, href); LS.del('mmz_email'); note = '登入成功！'; gc('shop-login-email'); setTimeout(() => { try { openAcct(); } catch (e) {} }, 600); }
+      catch (e) { lastErr = (e && e.code) || 'auth'; setTimeout(() => { try { openAcct(); } catch (x) {} }, 600); }
+    }
+    cleanAuthUrl();
+  }
+
+  // ------------------------------------------------------------ 帳號視窗
+  const INP = 'width:100%;font-size:18px;padding:10px 12px;border-radius:12px;border:2px solid #e0c9a6;user-select:text;-webkit-user-select:text;font-family:inherit';
+  function body() {
+    const msg = (note ? `<p style="background:#e9ffe0;border-radius:12px;padding:8px 12px;font-weight:900;margin:8px 0">✅ ${esc(note)}</p>` : '')
+      + (lastErr && state !== 'err' ? `<p style="background:#ffe9e5;border-radius:12px;padding:8px 12px;font-weight:900;margin:8px 0">⚠️ ${errText(lastErr)}</p>` : '');
+    if (state === 'idle' || state === 'load') return `<h2>☁️ 家長帳號</h2><p style="font-size:17px;text-align:center;padding:20px 0">連線中…</p>`;
+    if (state === 'err') return `<h2>☁️ 家長帳號</h2><div class="grand"><img src="img/banban.webp" style="height:80px" alt=""><div class="speech" style="font-size:16px">現在連不上雲端（可能沒有網路）。<br>遊戲可以照常玩，進度會存在這台裝置。</div></div><div class="row"><button class="btn" id="retry">🔄 再試一次</button></div>`;
+    if (state === 'out') return `<h2>☁️ 家長帳號</h2>
+      <div class="grand"><img src="img/banban.webp" style="height:80px" alt=""><div class="speech" style="font-size:15px"><b>請爸爸媽媽來登入：</b><br>登入後存檔會放到雲端，換手機、平板、電腦都能接著玩，解鎖也跟著帳號走。<br><small>不登入也可以玩，進度只存在這台裝置。</small></div></div>
+      ${msg}
+      <label style="display:flex;gap:8px;align-items:flex-start;font-size:15px;font-weight:700;margin:10px 2px;cursor:pointer"><input type="checkbox" id="agree" style="width:22px;height:22px;flex:none;margin-top:1px" ${LS.get('mmz_consent') ? 'checked' : ''}><span>我是家長（或已取得家長同意），並同意<a href="privacy.html" target="_blank" rel="noopener">隱私權說明</a>：只會保存家長 email、小玩家暱稱和遊戲進度。</span></label>
+      <div class="row" style="margin-top:6px"><button class="btn blue" id="gg" style="width:100%">🔑 用 Google 帳號登入</button></div>
+      <div class="set-note" style="text-align:center;margin:10px 0 4px">或是用 email 收一封登入信（不用設密碼）</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="em" type="email" inputmode="email" autocomplete="email" placeholder="家長的 email" style="${INP};flex:1;min-width:200px"><button class="btn" id="sendLink">✉️ 寄登入連結</button></div>`;
+    const sync = busy ? '同步中…' : lastErr ? '⚠️ 上次同步沒成功，等一下會再試' : lastSync ? `已同步（${esc(when(lastSync))}）` : '準備同步…';
+    const p = PROF.list.find(x => x.id === kid()) || {};
+    return `<h2>☁️ 家長帳號</h2>
+      ${msg}
+      <table class="ledger" style="margin:6px 0"><tr><td>登入帳號</td><td style="word-break:break-all">${esc(user.email || '（Google 帳號）')}</td></tr>
+        <tr><td>現在的小玩家</td><td>${esc((p.e || '🐱') + ' ' + (p.n || ''))}</td></tr>
+        <tr><td>雲端存檔</td><td>${sync}</td></tr>
+        <tr><td>關卡</td><td>${S.unlock && S.unlock.by ? '🔓 已解鎖全部' : '試玩（路邊攤）'}</td></tr></table>
+      <p class="set-note">遊戲會自動把進度存到雲端（每次收店、離開時，以及每隔幾分鐘）。在別的裝置用同一個帳號登入，就能接著玩。</p>
+      <div class="row"><button class="btn" id="syncNow">☁️ 立即同步</button><button class="btn ghost" id="out">登出</button></div>
+      <p class="set-note" style="text-align:center;margin-top:14px"><a href="privacy.html" target="_blank" rel="noopener">隱私權說明</a>　｜　<a href="#" id="del" style="color:#b8392c">刪除帳號和雲端資料</a></p>`;
+  }
+  function paint() {
+    const b = document.getElementById('bAcct');
+    if (b) { b.textContent = state === 'in' ? (busy ? '☁️ …' : lastErr ? '☁️ ⚠️' : '☁️ ✓') : '☁️ 登入'; b.title = state === 'in' ? '家長帳號（已登入）' : '家長登入（雲端存檔）'; }
+    const s = document.getElementById('acctStart'); if (s) s.textContent = state === 'in' ? '☁️ 已登入' : '☁️ 家長登入';
+    if (panel && document.body.contains(panel)) fill();
+  }
+  function fill() {
+    const box = panel.querySelector('.box'); if (!box) return;
+    const em = box.querySelector('#em'), keep = em ? em.value : '', hadFocus = em && document.activeElement === em;
+    box.innerHTML = '<span class="x">✕</span>' + body();
+    box.querySelector('.x').onclick = close;
+    const on = (id, fn) => { const el = box.querySelector(id); if (el) el.onclick = fn; };
+    const em2 = box.querySelector('#em'); if (em2 && keep) { em2.value = keep; if (hadFocus) em2.focus(); }
+    const agreed = () => { const a = box.querySelector('#agree'); if (a && a.checked) { if (!LS.get('mmz_consent')) LS.set('mmz_consent', new Date().toISOString()); return true; } lastErr = ''; note = ''; try { toast('請先勾選同意隱私權說明'); } catch (e) {} const t = document.querySelector('.toast:last-of-type'); if (t) t.style.zIndex = 10000; return false; };
+    on('#retry', () => { lastErr = ''; load().catch(() => {}); });
+    on('#gg', async () => {
+      if (!agreed()) return; note = ''; lastErr = '';
+      try { const p = new fb.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' }); await fb.signInWithPopup(auth, p); note = '登入成功！'; gc('shop-login-google'); }
+      catch (e) { lastErr = (e && e.code) || 'auth'; }
+      paint();
+    });
+    on('#sendLink', async () => {
+      if (!agreed()) return; note = ''; lastErr = '';
+      const v = (box.querySelector('#em').value || '').trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { lastErr = 'auth/invalid-email'; paint(); return; }
+      const btn = box.querySelector('#sendLink'); btn.disabled = true; btn.textContent = '寄送中…';
+      try { await fb.sendSignInLinkToEmail(auth, v, { url: location.origin + location.pathname, handleCodeInApp: true }); LS.set('mmz_email', v); note = '登入信寄出了！請到 ' + v + ' 收信，點信裡的連結就會登入（找不到請看垃圾信匣）。'; gc('shop-login-email-sent'); }
+      catch (e) { lastErr = (e && e.code) || 'auth'; }
+      paint();
+    });
+    on('#syncNow', async () => { note = ''; lastErr = ''; try { await syncSave(); if (!lastErr) note = '同步完成'; } catch (e) { fail(e); } paint(); });
+    on('#out', async () => { note = ''; try { await push(true); } catch (e) {} try { await fb.signOut(auth); note = '已登出。進度還留在這台裝置。'; } catch (e) { fail(e); } paint(); });
+    on('#del', e => { e.preventDefault(); confirmDelete(); });
+  }
+  function close() { if (panel) { panel.remove(); panel = null; } note = ''; if (state !== 'err') lastErr = lastErr === 'load' ? '' : lastErr; }
+  function openAcct() {
+    try { A.sfx('click'); } catch (e) {}
+    if (panel && document.body.contains(panel)) return;
+    panel = top(modal('<span class="x">✕</span>')); panel.onclick = e => { if (e.target === panel) close(); };
+    fill();
+    if (state === 'idle' || state === 'err') load().catch(() => {});
+  }
+  function confirmDelete() {
+    const m = top(modal(`<h2>確定要刪除帳號嗎？</h2><p style="font-size:16px;line-height:1.7">會刪掉雲端上的<b>所有小玩家存檔、解鎖紀錄和這個登入帳號</b>，不能復原。<br>這台裝置上的進度不會被刪，還可以繼續玩。</p>
+      <div class="row"><button class="btn red" id="y">確定刪除</button><button class="btn ghost" id="n">取消</button></div>`));
+    m.querySelector('#n').onclick = () => m.remove();
+    m.querySelector('#y').onclick = async () => {
+      m.querySelector('#y').disabled = true; m.querySelector('#y').textContent = '刪除中…';
+      const uid = user.uid;
+      try {
+        const qs = await fb.getDocs(fb.collection(db, 'users', uid, 'saves'));
+        for (const d of qs.docs) await fb.deleteDoc(d.ref);
+        await fb.deleteDoc(fb.doc(db, 'users', uid));
+        try { Object.keys(localStorage).filter(k => k.indexOf('mmz_sync_' + uid + '_') === 0).forEach(k => LS.del(k)); } catch (e) {}
+        try { await fb.deleteUser(user); note = '帳號和雲端資料都刪除了。'; }
+        catch (e) { if (e && e.code === 'auth/requires-recent-login') { await fb.signOut(auth); note = '雲端資料已經刪除。登入帳號本身因為登入太久沒辦法直接移除：請重新登入一次，再按「刪除帳號」就會完成。'; } else throw e; }
+        gc('shop-account-delete');
+      } catch (e) { fail(e); }
+      m.remove(); paint();
+    };
+  }
+
+  // ------------------------------------------------------------ 按鈕
+  const hud = document.querySelector('.hud'), ref = document.getElementById('bSet');
+  if (hud && !document.getElementById('bAcct')) {
+    const b = document.createElement('button'); b.className = 'ibtn'; b.id = 'bAcct'; b.textContent = '☁️ 登入'; b.onclick = openAcct;
+    if (ref) hud.insertBefore(b, ref); else hud.appendChild(b);
+  }
+  const stRow = document.querySelector('.start #swp');
+  if (stRow && !document.getElementById('acctStart')) {
+    const b = document.createElement('button'); b.className = 'btn ghost'; b.id = 'acctStart'; b.style.cssText = 'font-size:16px;padding:6px 14px;margin-left:6px'; b.textContent = '☁️ 家長登入';
+    b.onclick = e => { e.stopPropagation(); openAcct(); }; stRow.insertAdjacentElement('afterend', b);
+  }
+  const go = document.querySelector('.start #go'); if (go) go.addEventListener('click', () => gc('shop-start-' + (S.unlock && S.unlock.by ? 'full' : 'trial')));
+
+  // ------------------------------------------------------------ 自動同步：換天（收店）馬上傳；其餘有變動時每隔一陣子傳；切到背景時傳
+  let dayPushed = S.day;
+  setInterval(() => {
+    deviceUnlock();
+    if (state !== 'in' || busy || document.hidden || document.querySelector('.start')) return;
+    if (S.day !== dayPushed) { dayPushed = S.day; push(true); return; }
+    if (Date.now() - pushedAt > PUSH_EVERY * 1000) push(false);
+  }, 5000);
+  document.addEventListener('visibilitychange', () => { if (document.hidden && state === 'in') push(false); });
+  window.addEventListener('pagehide', () => { if (state === 'in') push(false); });
+  window.addEventListener('online', () => { if (state === 'err') load().catch(() => {}); else if (state === 'in' && lastErr) push(true); });
+
+  window.CLOUD = {
+    open: openAcct,
+    signedIn: () => state === 'in',
+    onUnlock() {                       // unlock.js 解鎖成功後呼叫：記到這台裝置；已登入就記到帳號，沒登入就請家長登入
+      deviceUnlock();
+      if (state === 'in') { onSignIn().catch(fail); return; }
+      setTimeout(function tip() {
+        if (document.querySelector('.modal,.cine,.start')) return setTimeout(tip, 1500);
+        if (state === 'in') return;
+        const m = modal(`<span class="x">✕</span><h2>☁️ 請爸爸媽媽來登入</h2><div class="grand"><img src="img/banban.webp" style="height:80px" alt=""><div class="speech" style="font-size:16px">解鎖成功了！請爸爸媽媽登入家長帳號：<br>・存檔放到雲端，換裝置也能接著玩<br>・<b>解鎖跟著帳號走</b>，以後不用再點書上的連結</div></div>
+          <div class="row"><button class="btn blue" id="lg">☁️ 家長登入</button><button class="btn ghost" id="lt">之後再說</button></div>`);
+        m.querySelector('#lg').onclick = () => { m.remove(); openAcct(); };
+        m.querySelector('#lt').onclick = () => m.remove();
+      }, 6000);
+    },
+  };
+
+  // 之前登入過、或是從登入信的連結回來：一開啟就連線；否則等家長按「登入」才載入 Firebase
+  const fromMail = /[?&]oobCode=/.test(location.search) && /[?&]mode=signIn/.test(location.search);
+  if (LS.get('mmz_acct') || fromMail) load().catch(() => {});
+})();
