@@ -56,7 +56,7 @@
     if (!deadSince) deadSince = Date.now();
     if (Date.now() - deadSince > 4000) {
       deadDish = dead; const got = Math.max(1, Math.round((S.price[dead] || DI[dead].b) * .5));
-      const txt = `🏷️ 櫃台滿了！${DI[dead].e} 沒人點，特價出清（+$${got}）`; if (cb.textContent !== txt) cb.textContent = txt; cb.hidden = false;
+      const txt = `🏷️ 櫃台滿了！${DI[dead].e} 沒人點，特價出清（+$${got}）`; if (cb.dataset.txt !== txt) { cb.dataset.txt = txt; cb.innerHTML = txt; } cb.hidden = false;
     }
   }, 500);
 

@@ -91,7 +91,7 @@ const STAFF = {
   delivery:{who:'magpie',e:'🐦',t:'🛵',n:'外送員 喜鵲',role:'每天收店多一筆外送收入（店越大賺越多）',hire:400,sal:60,tier:2},
   sous:{who:'mama',e:'🐱',t:'🍳',n:'副主廚 斑斑媽媽',role:'跟主廚一起自動做菜，爐子用得更滿',hire:600,sal:90,tier:3},
   pastry:{who:'bobo',e:'🐱',t:'🧁',n:'甜點師 波波',role:'冰品甜點類（🧊）的菜，煮的時間少一半',hire:500,sal:70,tier:3},
-  buyer:{who:'duantui',e:'🐶',t:'🛒',n:'採購員 短腿',role:'菜單要用的市場材料快用完時，自動補貨',hire:450,sal:60,tier:3},
+  buyer:{who:'duantui',e:'🐱',t:'🛒',n:'採購員 短腿',role:'菜單要用的市場材料快用完時，自動補貨',hire:450,sal:60,tier:3},
   marketing:{who:'parrot',e:'🦜',t:'📣',n:'行銷企劃 喳喳',role:'到處宣傳，客人來得快 20%',hire:800,sal:110,tier:4},
   guard:{who:'police',e:'🐺',t:'🔦',n:'保全 狼犬警長',role:'看好店面，災害和意外的損失少 30%',hire:900,sal:100,tier:4},
   vet:{who:'ama',e:'🐱',t:'🩺',n:'獸醫 阿嬤',role:'動物健健康康，每次收成多 1 個',hire:700,sal:90,tier:4},
@@ -267,7 +267,7 @@ const R=a=>a[Math.floor(Math.random()*a.length)];
 function toast(t){const d=document.createElement('div');d.className='toast';d.innerHTML=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600);}
 function floatAt(el,txt,color){if(!el)return;const r=el.getBoundingClientRect();const d=document.createElement('div');d.className='float';d.style.cssText=`left:${r.left+r.width/2-24}px;top:${r.top}px;color:${color}`;d.textContent=txt;document.body.appendChild(d);setTimeout(()=>d.remove(),1000);}
 function emo(el,e){if(!el)return;const r=el.getBoundingClientRect();const d=document.createElement('div');d.className='emo';d.style.left=(r.left+r.width/2-15)+'px';d.style.top=(r.top-10)+'px';d.textContent=e;document.body.appendChild(d);setTimeout(()=>d.remove(),1200);}
-function flyTo(a0,b0,e,n=1){if(!a0||!b0)return;const a=a0.getBoundingClientRect(),b=b0.getBoundingClientRect();for(let i=0;i<n;i++){const d=document.createElement('div');d.className='fly';d.textContent=e;d.style.left=(a.left+a.width/2-14+Math.random()*30-15)+'px';d.style.top=(a.top+a.height/2-14)+'px';document.body.appendChild(d);setTimeout(()=>{d.style.left=(b.left+b.width/2-14)+'px';d.style.top=b.top+'px';d.style.transform='scale(.5)';d.style.opacity='.6';},30+i*70);setTimeout(()=>d.remove(),800+i*70);}}
+function flyTo(a0,b0,e,n=1){if(!a0||!b0)return;const a=a0.getBoundingClientRect(),b=b0.getBoundingClientRect();for(let i=0;i<n;i++){const d=document.createElement('div');d.className='fly';if(String(e).charAt(0)==='<')d.innerHTML=e;else d.textContent=e;d.style.left=(a.left+a.width/2-14+Math.random()*30-15)+'px';d.style.top=(a.top+a.height/2-14)+'px';document.body.appendChild(d);setTimeout(()=>{d.style.left=(b.left+b.width/2-14)+'px';d.style.top=b.top+'px';d.style.transform='scale(.5)';d.style.opacity='.6';},30+i*70);setTimeout(()=>d.remove(),800+i*70);}}
 function modal(html){const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="box">${html}</div>`;m.onclick=e=>{if(e.target===m)m.remove();};document.body.appendChild(m);const x=m.querySelector('.x');if(x)x.onclick=()=>m.remove();return m;}
 function grandpa(msg,cb){const m=modal(`<div class="grand"><img src="img/zhaocai.webp"><div class="speech">${msg}</div></div><div class="row"><button class="btn" id="ok">好的！</button></div>`);m.querySelector('#ok').onclick=()=>{m.remove();cb&&cb();};}
 const ICO=new Set(['rice','egg','milk','carrot','cabbage','tomato','corn']), STGIMG=new Set(['carrot','cabbage','tomato','corn','berry']);
@@ -298,6 +298,9 @@ function renderScene(){
 }
 /* 2026-12-02：空爐子畫空的平底鍋（原本的 🍳 鍋裡有一顆蛋，看起來像還有東西） */
 const EMPTY_PAN='<svg viewBox="0 0 72 64" width="1.3em" height="1.15em" style="vertical-align:-.15em" aria-hidden="true"><g transform="rotate(18 28 32)"><rect x="46" y="27" width="26" height="10" rx="5" fill="#2b2b31" stroke="#9a9aa4" stroke-width="2"/><circle cx="66" cy="32" r="2" fill="#9a9aa4"/><circle cx="28" cy="32" r="22" fill="#2b2b31" stroke="#9a9aa4" stroke-width="3"/><circle cx="28" cy="32" r="15.5" fill="#1d1d22" stroke="#44444c" stroke-width="1.5"/></g></svg>';
+/* 2026-12-02：表情符號和菜名對不上的菜，改用自己畫的圖（a/dish_*.svg）。e 仍可直接放進 innerHTML；畫到 3D 櫃台時 scene3d 的 emojiTex 會讀圖 */
+const DISH_IMG={omelet:1};
+Object.keys(DISH_IMG).forEach(k=>{if(DI[k]){DI[k].e0=DI[k].e;DI[k].e=`<img class="dimg" src="a/dish_${k}.svg?v=1203c" alt="${DI[k].n}">`;}});
 const TABS=[['farm','🌱 田地'],['ranch','🐮 牧場',2],['kitchen','🍳 廚房'],['market','🛒 市場'],['staff','👥 員工',2]];
 let TAB='farm';
 function renderTabs(){ $('#tabs').innerHTML=TABS.map(([k,n,tr])=>`<button class="tab ${TAB===k?'on':''} ${tr&&S.tier<tr?'lockt':''}" data-t="${k}">${n}</button>`).join('');

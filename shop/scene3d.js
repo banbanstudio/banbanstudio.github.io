@@ -23,7 +23,14 @@ function rr(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);
 function signTex(text,o={}){return canvasTex(512,128,(x,w,h)=>{x.fillStyle=o.bg||'#8d5a32';rr(x,4,4,w-8,h-8,22);x.fill();x.lineWidth=8;x.strokeStyle=o.border||'#f6d18b';x.stroke();
   x.fillStyle=o.fg||'#fff3c4';x.font='900 '+(o.size||62)+'px "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif';x.textAlign='center';x.textBaseline='middle';
   if(o.glow){x.shadowColor=o.glow;x.shadowBlur=18;}/* 2026-11-28：字太長自動縮小，招牌字不會超出框 */const sz0=o.size||62,tw=x.measureText(text).width,mx=w-44;if(tw>mx)x.font='900 '+Math.floor(sz0*mx/tw)+'px "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif';x.fillText(text,w/2,h/2+4);});}
-function emojiTex(e,sz=128,label){return canvasTex(sz,label?sz*1.3:sz,(x,w,h)=>{x.font=(sz*.78)+'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(e,w/2,sz/2+4);
+function emojiTex(e,sz=128,label){
+  if(String(e).charAt(0)==='<'){ /* 2026-12-02：圖示是圖片（<img src>）時，先畫價錢標籤，圖載入後再補畫 */
+    const src=(String(e).match(/src="([^"]+)"/)||[])[1],c=document.createElement('canvas');c.width=sz;c.height=label?sz*1.3:sz;const x=c.getContext('2d'),w=c.width;
+    if(label){x.textAlign='center';x.textBaseline='middle';x.font='900 '+(sz*.22)+'px sans-serif';x.fillStyle='#8d5a32';rr(x,w*.18,sz*1.02,w*.64,sz*.26,10);x.fill();x.fillStyle='#fff';x.fillText(label,w/2,sz*1.15);}
+    const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;
+    if(src){const im=new Image();im.onload=()=>{x.drawImage(im,sz*.08,sz*.08,sz*.84,sz*.84);t.needsUpdate=true;};im.src=src;}
+    return t;}
+  return canvasTex(sz,label?sz*1.3:sz,(x,w,h)=>{x.font=(sz*.78)+'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(e,w/2,sz/2+4);
   if(label){x.font='900 '+(sz*.22)+'px sans-serif';x.fillStyle='#8d5a32';rr(x,w*.18,sz*1.02,w*.64,sz*.26,10);x.fill();x.fillStyle='#fff';x.fillText(label,w/2,sz*1.15);}});}
 /* 2026-11-28：還沒有 GPT 圖的角色＝表情符號當頭＋程式畫的身體（有手有腳），不再只有一顆頭 */
 const FACEEMO=/^(🐶|🐱|🐭|🐹|🐰|🦊|🐻|🐼|🐨|🐯|🦁|🐮|🐷|🐸|🐵|🐔|🐧|🐺|🐗|🐴|🦄|🐲|🐻‍❄️|🐙)/u;
