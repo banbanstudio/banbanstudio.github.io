@@ -627,7 +627,7 @@ function loop(){
 const st=document.createElement('div'); st.className='start';
 st.innerHTML=`<h1>🏪 喵喵鎮小店長</h1><div style="font-size:19px;font-weight:900;max-width:640px">從路邊攤開始，種菜、養雞、做料理、請員工，<br>把斑斑的小攤變成「斑斑飲食集團」！</div>
   <div class="cats"><img src="img/xiaodou.webp"><img src="img/feifei.webp"><img src="img/banban.webp" style="height:min(23vh,160px)"><img src="img/dingding.webp"><img src="img/zhaocai.webp"></div>
-  <button class="btn red" id="go" style="font-size:24px;padding:13px 34px">${S.seen?'▶ 接著玩（第 '+S.day+' 天）':'開店囉！'}</button>
+  <button class="btn red" id="go" style="font-size:24px;padding:13px 34px">${S.seen?'回到我的小攤':'開店囉！'}</button>
   <div style="margin-top:10px;font-size:18px;font-weight:900;background:#fff8ec;padding:6px 14px;border-radius:999px">玩家：${profName()}　<button class="btn ghost" id="swp" style="font-size:16px;padding:6px 14px">👤 換玩家</button></div>`;
 document.body.appendChild(st);
 st.querySelector('#swp').onclick=e=>{e.stopPropagation();pickPlayer();};
