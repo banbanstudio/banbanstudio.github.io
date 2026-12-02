@@ -3,6 +3,7 @@
 // ・家長登入（Google 或 email 收信，不用密碼）後：存檔放到 Firebase，換裝置也能接著玩；解鎖跟著帳號走。
 // ・試玩（路邊攤）不用登入；點了書末連結後，要家長登入才解鎖全部關卡（mmz_pending → 登入 → S.unlock）。
 // ・帳號是家長的，小玩家只有暱稱和頭像。雲端只存：解鎖紀錄、小玩家暱稱、各小玩家的遊戲進度。
+// ・沒登入的玩家：按「開店」後由 Firebase 給這台裝置一個匿名編號（不含姓名、email），只記玩到第幾天、等級，用來算「有幾個人試玩」。
 // ・Firebase 載不到（沒網路）時遊戲照常，只是不同步。
 (function () {
   const CFG = {
@@ -26,6 +27,7 @@
   let DEV = LS.get('mmz_dev'); if (!DEV) { DEV = 'd' + Math.random().toString(36).slice(2, 10); LS.set('mmz_dev', DEV); }
 
   let fb = null, auth = null, db = null, user = null, loading = null;
+  let anon = null, wantStart = false, dayTrial = 0;   // anon＝沒登入玩家的匿名身分
   let state = 'idle';                // idle 還沒連線｜load 連線中｜out 未登入｜in 已登入｜err 連不上
   let busy = false, lastSync = 0, lastErr = '', note = '', pushedAt = 0, panel = null;
 
@@ -96,13 +98,36 @@
       await new Promise(res => {
         let first = true;
         A2.onAuthStateChanged(auth, u => {
-          user = u; state = u ? 'in' : 'out'; paint();
-          if (u) { LS.set('mmz_acct', '1'); onSignIn().catch(fail); } else { LS.del('mmz_acct'); }
+          const real = !!u && !u.isAnonymous;
+          user = real ? u : null; anon = (u && u.isAnonymous) ? u : null; state = real ? 'in' : 'out'; paint();
+          if (real) { LS.set('mmz_acct', '1'); onSignIn().catch(fail); }
+          else {
+            LS.del('mmz_acct');
+            if (anon) { LS.set('mmz_anon', anon.uid); if (wantStart) { wantStart = false; trackTrial(true); } }
+            // 這台裝置還沒有匿名編號、也還沒解鎖 → 發一個（之後同一台裝置都是同一個編號）
+            else if (!LS.get('mmz_anon') && !(S.unlock && S.unlock.by)) A2.signInAnonymously(auth).catch(e => { try { console.warn('[cloud] anon', e); } catch (x) {} });
+          }
           if (first) { first = false; res(); }
         });
       });
     })().catch(e => { loading = null; state = 'err'; lastErr = (e && e.code) || 'load'; paint(); throw e; });
     return loading;
+  }
+  // 試玩家的紀錄：只有匿名編號、時間、玩到第幾天與等級（沒有任何個人資料）
+  async function trackTrial(isStart) {
+    if (!anon || !fb) return;
+    try {
+      const p = { lastAt: fb.serverTimestamp(), day: S.day | 0, tier: S.tier | 0, unlocked: !!(S.unlock && S.unlock.by), pending: (pending() || {}).by || null, ver: 1 };
+      if (isStart) p.starts = fb.increment(1);
+      if (LS.get('mmz_trial_first') !== anon.uid) p.firstAt = fb.serverTimestamp();
+      await fb.setDoc(fb.doc(db, 'trials', anon.uid), p, { merge: true });
+      LS.set('mmz_trial_first', anon.uid); dayTrial = S.day;
+    } catch (e) { try { console.warn('[cloud] trial', e); } catch (x) {} }
+  }
+  function startHit() {                // 按了「開店」：算一次遊玩
+    if (anon) { trackTrial(true); return; }
+    if (state === 'in') return;
+    wantStart = true; load().catch(() => {});
   }
   function fail(e) { lastErr = (e && e.code) || 'net'; try { console.warn('[cloud]', e); } catch (x) {} paint(); }
 
@@ -126,6 +151,7 @@
     else if (!unlock && S.unlock && S.unlock.by) unlock = { by: S.unlock.by, at: S.unlock.at || new Date().toISOString() };
     const patch = { kids: PROF.list.slice(0, 20).map(x => ({ id: x.id, n: x.n, e: x.e || '🐱' })), lastAt: fb.serverTimestamp(), ver: 1 };
     if (unlock) patch.unlock = unlock;
+    const aid = LS.get('mmz_anon'); if (aid && /^[A-Za-z0-9]{10,60}$/.test(aid)) patch.trialIds = fb.arrayUnion(aid);   // 這個帳號是從哪個試玩編號變來的（算試玩轉正式）
     if (!d) { patch.firstAt = fb.serverTimestamp(); patch.consentAt = LS.get('mmz_consent') || new Date().toISOString(); gc('shop-account-new'); }
     await fb.setDoc(uref, patch, { merge: true });
     await syncSave();
@@ -313,12 +339,13 @@
     const b = document.createElement('button'); b.className = 'btn ghost'; b.id = 'acctStart'; b.style.cssText = 'font-size:16px;padding:6px 14px;margin-left:6px'; b.textContent = '☁️ 家長登入';
     b.onclick = e => { e.stopPropagation(); openAcct(); }; stRow.insertAdjacentElement('afterend', b);
   }
-  const go = document.querySelector('.start #go'); if (go) go.addEventListener('click', () => gc('shop-start-' + (S.unlock && S.unlock.by ? 'full' : 'trial')));
+  const go = document.querySelector('.start #go'); if (go) go.addEventListener('click', () => { gc('shop-start-' + (S.unlock && S.unlock.by ? 'full' : 'trial')); startHit(); });
 
   // ------------------------------------------------------------ 自動同步：換天（收店）馬上傳；其餘有變動時每隔一陣子傳；切到背景時傳
   let dayPushed = S.day;
   setInterval(() => {
     deviceUnlock();
+    if (anon && dayTrial && S.day !== dayTrial && !document.hidden) { dayTrial = S.day; trackTrial(false); }   // 試玩家換天時更新玩到第幾天
     if (state !== 'in' || busy || document.hidden || document.querySelector('.start')) return;
     if (S.day !== dayPushed) { dayPushed = S.day; push(true); return; }
     if (Date.now() - pushedAt > PUSH_EVERY * 1000) push(false);
