@@ -57,16 +57,17 @@
        <div class="ba-s">路邊攤免費玩。任何一輯在手，小店、餐廳、大飯店到連鎖集團<b>全部開放</b>——<br>書裡讀懂理財，遊戲裡當老闆實戰。</div>
        <button class="btn" id="baBtn">📚 看看這套書</button>`;
   const css = document.createElement('style');
-  css.textContent = `#bookAd{order:3!important;max-width:min(92vw,620px);margin:8px auto 0!important;background:rgba(255,248,236,.95)!important;border:3px solid #ffc93c;border-radius:20px!important;padding:10px 16px 12px!important;box-shadow:0 6px 0 rgba(74,58,48,.18);text-align:center}
-    #bookAd .ba-k{font-size:14px;font-weight:900;color:#8a6a4a}
-    #bookAd .ba-k i{font-style:normal;background:#ef6351;color:#fff;border-radius:999px;padding:1px 8px;margin-left:6px;font-size:12px}
-    #bookAd .ba-t{font-size:clamp(19px,3.2vw,24px);font-weight:900;color:#ef6351;margin:2px 0}
-    #bookAd .ba-s{font-size:15px;font-weight:700;line-height:1.55;color:#4a3a30}
+  css.textContent = `#bookAd{position:absolute;right:12px;top:62px;width:300px;margin:0!important;z-index:2;background:rgba(255,248,236,.96)!important;border:3px solid #ffc93c;border-radius:20px!important;padding:10px 14px 12px!important;box-shadow:0 6px 0 rgba(74,58,48,.18);text-align:center}
+    #bookAd .ba-k{font-size:13px;font-weight:900;color:#8a6a4a}
+    #bookAd .ba-k i{font-style:normal;background:#ef6351;color:#fff;border-radius:999px;padding:1px 8px;margin-left:4px;font-size:12px;white-space:nowrap}
+    #bookAd .ba-t{font-size:20px;font-weight:900;color:#ef6351;margin:3px 0;line-height:1.3}
+    #bookAd .ba-s{font-size:14px;font-weight:700;line-height:1.55;color:#4a3a30}
     #bookAd .ba-s b{color:#ef6351}
-    #bookAd .btn{margin-top:8px;font-size:16px;padding:7px 18px}
-    @media (max-width:560px){#bookAd .ba-s br{display:none}#bookAd .ba-s{font-size:14px}}`;
+    #bookAd .ba-s br{display:none}
+    #bookAd .btn{margin-top:8px;font-size:15px;padding:6px 16px}
+    @media (max-width:900px){#bookAd{right:8px;top:54px;width:min(46vw,210px);padding:7px 8px 9px!important;border-radius:16px!important}#bookAd .ba-k,#bookAd .ba-s{display:none}#bookAd .ba-t{font-size:15px;margin:0}#bookAd .btn{font-size:13px;padding:5px 12px;margin-top:6px}.start.keyart{padding-top:168px!important}}`;
   document.head.appendChild(css);
-  st.insertBefore(ad, go);
+  st.appendChild(ad);   // 右上角（音樂按鈕下面），不遮到中間的主角
   ad.addEventListener('pointerdown', e => e.stopPropagation());
   ad.querySelector('#baBtn').onclick = e => {
     e.stopPropagation(); try { window.gcEvent && gcEvent('shop-bookad'); } catch (x) {}
