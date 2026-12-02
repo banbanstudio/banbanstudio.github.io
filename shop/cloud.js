@@ -61,7 +61,8 @@
     m.querySelector('#lt').onclick = () => m.remove();
   }
   const kid = () => PROF.cur;
-  const mk = () => 'mmz_sync_' + user.uid + '_' + kid();
+  const mk0 = id => 'mmz_sync_' + user.uid + '_' + id;
+  const mk = () => mk0(kid());
   const isFresh = () => S.day === 1 && S.tier === 1 && !(S.stat && (S.stat.harv || S.stat.sell));
   const worth = () => { try { return Math.round(window.FIN ? FIN.worth() : S.coin) || 0; } catch (e) { return Math.round(S.coin || 0); } };
   const sig = () => [S.day, Math.floor(S.coin), S.rep, S.tier, S.stat && S.stat.sell, S.stat && S.stat.harv, S.unlock && S.unlock.by].join('|');
@@ -135,10 +136,16 @@
   async function onSignIn() {
     const uref = fb.doc(db, 'users', user.uid);
     const snap = await fb.getDoc(uref), d = snap.exists() ? snap.data() : null;
-    // 小玩家名單：雲端有、這台沒有的，加進來
+    // 已刪除的玩家：tomb＝這台裝置沒登入時刪的（還沒告訴雲端）；gone＝帳號上記錄的（別台裝置刪的也算）
+    let tomb = []; try { tomb = (JSON.parse(LS.get('mmz_kids_del') || '[]') || []).filter(x => typeof x === 'string' && x !== 'main').slice(0, 50); } catch (e) {}
+    const gone = new Set([...((d && Array.isArray(d.gone)) ? d.gone : []), ...tomb].filter(x => x !== 'main'));
+    let curGone = false;
+    PROF.list.filter(x => gone.has(x.id)).forEach(x => { LS.del('mmz_shop_v2_' + x.id); LS.del(mk0(x.id)); if (x.id === PROF.cur) curGone = true; });
+    if (PROF.list.some(x => gone.has(x.id))) { const keep = PROF.list.filter(x => !gone.has(x.id)); if (keep.length) { PROF.list = keep; if (curGone) { window.__noSave = true; PROF.cur = keep[0].id; } LS.set('mmz_profiles', JSON.stringify(PROF)); } else curGone = false; }
+    // 玩家名單：雲端有、這台沒有的，加進來（最多 10 位）
     let added = false;
     ((d && Array.isArray(d.kids)) ? d.kids : []).forEach(k => {
-      if (k && typeof k.id === 'string' && k.id.length <= 40 && !PROF.list.find(x => x.id === k.id)) { PROF.list.push({ id: k.id, n: String(k.n || '小店長').slice(0, 8), e: String(k.e || '🐱').slice(0, 4) }); added = true; }
+      if (k && typeof k.id === 'string' && k.id.length <= 40 && !gone.has(k.id) && PROF.list.length < 10 && !PROF.list.find(x => x.id === k.id)) { PROF.list.push({ id: k.id, n: String(k.n || '小店長').slice(0, 8), e: String(k.e || '🐱').slice(0, 4) }); added = true; }
     });
     if (added) LS.set('mmz_profiles', JSON.stringify(PROF));
     // 點過書末連結、等家長登入的：現在正式解鎖
@@ -152,8 +159,11 @@
     const patch = { kids: PROF.list.slice(0, 20).map(x => ({ id: x.id, n: x.n, e: x.e || '🐱' })), lastAt: fb.serverTimestamp(), ver: 1 };
     if (unlock) patch.unlock = unlock;
     const aid = LS.get('mmz_anon'); if (aid && /^[A-Za-z0-9]{10,60}$/.test(aid)) patch.trialIds = fb.arrayUnion(aid);   // 這個帳號是從哪個試玩編號變來的（算試玩轉正式）
+    if (tomb.length) { patch.gone = fb.arrayUnion(...tomb); for (const id of tomb) { try { await fb.deleteDoc(fb.doc(db, 'users', user.uid, 'saves', id)); } catch (e) {} } }
     if (!d) { patch.firstAt = fb.serverTimestamp(); patch.consentAt = LS.get('mmz_consent') || new Date().toISOString(); gc('shop-account-new'); }
     await fb.setDoc(uref, patch, { merge: true });
+    if (tomb.length) LS.del('mmz_kids_del');
+    if (curGone) { try { if (A.ctx) A.ctx.close(); } catch (e) {} location.reload(); return; }   // 現在這位玩家在別台裝置被刪了 → 換成第一位
     await syncSave();
     unlockMsg();
   }
@@ -365,6 +375,17 @@
 
   window.CLOUD = {
     open: openAcct,
+    async removeKid(id) {              // 刪除玩家：已登入就連雲端存檔一起刪，並記在帳號上；沒登入就先記在這台裝置，下次登入再處理
+      if (!id || id === 'main') return;
+      if (state === 'in' && user) {
+        LS.del(mk0(id));
+        try { await fb.deleteDoc(fb.doc(db, 'users', user.uid, 'saves', id)); } catch (e) { fail(e); }
+        try { await fb.setDoc(fb.doc(db, 'users', user.uid), { kids: PROF.list.slice(0, 20).map(x => ({ id: x.id, n: x.n, e: x.e || '🐱' })), gone: fb.arrayUnion(id) }, { merge: true }); } catch (e) { fail(e); }
+        return;
+      }
+      let t = []; try { t = JSON.parse(LS.get('mmz_kids_del') || '[]') || []; } catch (e) {}
+      if (t.indexOf(id) < 0) t.push(id); LS.set('mmz_kids_del', JSON.stringify(t.slice(-50)));
+    },
     signedIn: () => state === 'in',
     onUnlock() {                       // unlock.js 驗證過書末連結後呼叫：已登入就直接解鎖，沒登入就請家長登入
       if (!pending()) return;

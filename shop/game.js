@@ -168,15 +168,29 @@ const QUESTS = [
 /* 2026-11-28：多位玩家各自存檔，同一台裝置也不會互相蓋掉進度 */
 const PROF=(()=>{let p=null;try{p=JSON.parse(localStorage.getItem('mmz_profiles')||'null');}catch(e){}
   if(!p||!Array.isArray(p.list))p={cur:'main',list:[{id:'main',n:'小店長',e:'🐱'}]};
-  if(!p.list.find(x=>x.id===p.cur))p.cur='main';
+  if(!p.list.length)p.list=[{id:'main',n:'小店長',e:'🐱'}];
+  if(!p.list.find(x=>x.id===p.cur))p.cur=p.list[0].id;
   try{localStorage.setItem('mmz_profiles',JSON.stringify(p));}catch(e){} return p;})();
 const KEY=PROF.cur==='main'?'mmz_shop_v2':'mmz_shop_v2_'+PROF.cur;
 const profName=()=>{const x=PROF.list.find(y=>y.id===PROF.cur);return x?(x.e||'🐱')+' '+x.n:'';};
-function pickPlayer(){const m=modal(`<span class="x">✕</span><h2>👤 選擇玩家</h2><p class="set-note">每位玩家有自己的店和存檔，互相不影響。</p>
-  <div style="display:grid;gap:8px">${PROF.list.map(x=>`<button class="btn${x.id===PROF.cur?'':' ghost'}" data-pl="${x.id}" style="font-size:20px">${x.e||'🐱'} ${x.n}${x.id===PROF.cur?'（現在）':''}</button>`).join('')}</div>
-  <div class="set-row" style="margin-top:10px"><input id="np" maxlength="8" placeholder="新玩家的名字" style="flex:1;font-size:18px;padding:8px;border-radius:12px;border:2px solid #e0c9a6"><button class="btn red" id="add">＋ 新增玩家</button></div>`);m.style.zIndex=9999;
+const MAX_PLAYERS=10; /* 2026-12-02：每台裝置（每個帳號）最多 10 位玩家；可以刪除（第一位「小店長」保留） */
+const escP=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+function pickPlayer(){const full=PROF.list.length>=MAX_PLAYERS;
+  const m=modal(`<span class="x">✕</span><h2>👤 選擇玩家</h2><p class="set-note">每位玩家有自己的店和存檔，互相不影響。最多 ${MAX_PLAYERS} 位（現在 ${PROF.list.length} 位）。</p>
+  <div style="display:grid;gap:8px">${PROF.list.map(x=>`<div style="display:flex;gap:8px"><button class="btn${x.id===PROF.cur?'':' ghost'}" data-pl="${escP(x.id)}" style="font-size:20px;flex:1">${escP(x.e||'🐱')} ${escP(x.n)}${x.id===PROF.cur?'（現在）':''}</button>${x.id==='main'?'':`<button class="btn ghost" data-del="${escP(x.id)}" title="刪除這位玩家" style="flex:none;padding:8px 14px;font-size:18px">🗑️</button>`}</div>`).join('')}</div>
+  ${full?`<p class="set-note" style="margin-top:10px;text-align:center">玩家已經 ${MAX_PLAYERS} 位，滿了。要新增請先按 🗑️ 刪掉不用的玩家。</p>`:`<div class="set-row" style="margin-top:10px"><input id="np" maxlength="8" placeholder="新玩家的名字" style="flex:1;font-size:18px;padding:8px;border-radius:12px;border:2px solid #e0c9a6;user-select:text;-webkit-user-select:text"><button class="btn red" id="add">＋ 新增玩家</button></div>`}`);m.style.zIndex=9999;
   m.querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>{const id=b.dataset.pl;if(id===PROF.cur){m.remove();return;}try{save();}catch(e){}PROF.cur=id;try{localStorage.setItem('mmz_profiles',JSON.stringify(PROF));}catch(e){}try{if(A.ctx)A.ctx.close();}catch(e){}location.reload();});
-  m.querySelector('#add').onclick=()=>{const n=(m.querySelector('#np').value||'').trim();if(!n){toast('請先輸入名字');return;}const id='p'+Date.now().toString(36);PROF.list.push({id,n,e:['🐶','🐰','🐻','🐼','🦊','🐨'][PROF.list.length%6]});PROF.cur=id;try{localStorage.setItem('mmz_profiles',JSON.stringify(PROF));}catch(e){}location.reload();};}
+  m.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>delPlayer(b.dataset.del,m));
+  const add=m.querySelector('#add');if(add)add.onclick=()=>{const n=(m.querySelector('#np').value||'').trim();if(!n){toast('請先輸入名字');return;}if(PROF.list.length>=MAX_PLAYERS){toast('玩家已經滿了');return;}const id='p'+Date.now().toString(36);PROF.list.push({id,n,e:['🐶','🐰','🐻','🐼','🦊','🐨'][PROF.list.length%6]});PROF.cur=id;try{localStorage.setItem('mmz_profiles',JSON.stringify(PROF));}catch(e){}location.reload();};}
+function delPlayer(id,parent){const x=PROF.list.find(y=>y.id===id);if(!x||id==='main'||PROF.list.length<2)return;
+  const c=modal(`<h2>確定要刪除「${escP(x.e||'🐱')} ${escP(x.n)}」嗎？</h2><p style="font-size:16px;line-height:1.7">這位玩家的店和存檔會<b>一起刪掉，不能復原</b>${window.CLOUD&&CLOUD.signedIn()?'（雲端上的存檔也會刪除）':''}。</p><div class="row"><button class="btn red" id="y">確定刪除</button><button class="btn ghost" id="n">取消</button></div>`);c.style.zIndex=10000;
+  c.querySelector('#n').onclick=()=>c.remove();
+  c.querySelector('#y').onclick=async()=>{const y=c.querySelector('#y');y.disabled=true;y.textContent='刪除中…';const wasCur=id===PROF.cur;if(wasCur)window.__noSave=true;
+    PROF.list=PROF.list.filter(p=>p.id!==id);if(wasCur)PROF.cur=PROF.list[0].id;
+    try{localStorage.removeItem('mmz_shop_v2_'+id);localStorage.setItem('mmz_profiles',JSON.stringify(PROF));}catch(e){}
+    try{if(window.CLOUD&&CLOUD.removeKid)await CLOUD.removeKid(id);}catch(e){}
+    if(wasCur){try{if(A.ctx)A.ctx.close();}catch(e){}location.reload();return;}
+    c.remove();if(parent)parent.remove();toast('已刪除玩家');pickPlayer();};}
 function fresh(){return {coin:150,rep:0,tier:1,day:1,dayT:0,wx:'sun',plots:[],pens:[],stoves:[],shelf:[],stock:{rice:3,egg:2},price:{},staff:{},deco:{},book:{},stat:{harv:0,sell:0,fox:0,best:0},qdone:{},bank:{dep:0,loan:0},branches:0,today:{inc:0,seed:0,mkt:0,sal:0,inv:0,int:0,br:0},hist:[],free:0,seen:false,music:true};}
 let S; try{S=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){S=fresh();}
 window.__L0=S.savedAt||0; /* 2026-12-02：雲端存檔用——這次開啟時，本機存檔的時間 */
