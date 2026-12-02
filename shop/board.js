@@ -42,3 +42,34 @@
   };
   hud.insertBefore(b, ref.nextSibling);
 })();
+
+// 開始畫面的書籍介紹：《喵喵鎮理財冒險》買書就能玩全部（2026-12-02）
+(function () {
+  const st = document.querySelector('.start'), go = st && st.querySelector('#go'); if (!st || !go || document.getElementById('bookAd')) return;
+  const unlocked = !!(S.unlock && S.unlock.by);
+  let onSale = false; try { onSale = BOOKSHELF.BOOKS.some(b => Object.values(b.stores || {}).some(u => /^https:\/\//.test(u || ''))); } catch (e) {}
+  const ad = document.createElement('div'); ad.id = 'bookAd';
+  ad.innerHTML = unlocked
+    ? `<div class="ba-t">🔓 全部關卡已解鎖，謝謝你支持《喵喵鎮理財冒險》！</div>
+       <div class="ba-s">遊戲裡遇到的理財難題，書裡都有完整的故事。</div><button class="btn" id="baBtn">📚 看看全套 6 輯</button>`
+    : `<div class="ba-k">財商漫畫《喵喵鎮理財冒險》全 6 輯${onSale ? '' : '<i>即將上市</i>'}</div>
+       <div class="ba-t">買一本書，解鎖整個喵喵鎮！</div>
+       <div class="ba-s">路邊攤免費玩。任何一輯在手，小店、餐廳、大飯店到連鎖集團<b>全部開放</b>——<br>書裡讀懂理財，遊戲裡當老闆實戰。</div>
+       <button class="btn" id="baBtn">📚 看看這套書</button>`;
+  const css = document.createElement('style');
+  css.textContent = `#bookAd{order:3!important;max-width:min(92vw,620px);margin:8px auto 0!important;background:rgba(255,248,236,.95)!important;border:3px solid #ffc93c;border-radius:20px!important;padding:10px 16px 12px!important;box-shadow:0 6px 0 rgba(74,58,48,.18);text-align:center}
+    #bookAd .ba-k{font-size:14px;font-weight:900;color:#8a6a4a}
+    #bookAd .ba-k i{font-style:normal;background:#ef6351;color:#fff;border-radius:999px;padding:1px 8px;margin-left:6px;font-size:12px}
+    #bookAd .ba-t{font-size:clamp(19px,3.2vw,24px);font-weight:900;color:#ef6351;margin:2px 0}
+    #bookAd .ba-s{font-size:15px;font-weight:700;line-height:1.55;color:#4a3a30}
+    #bookAd .ba-s b{color:#ef6351}
+    #bookAd .btn{margin-top:8px;font-size:16px;padding:7px 18px}
+    @media (max-width:560px){#bookAd .ba-s br{display:none}#bookAd .ba-s{font-size:14px}}`;
+  document.head.appendChild(css);
+  st.insertBefore(ad, go);
+  ad.addEventListener('pointerdown', e => e.stopPropagation());
+  ad.querySelector('#baBtn').onclick = e => {
+    e.stopPropagation(); try { window.gcEvent && gcEvent('shop-bookad'); } catch (x) {}
+    if (window.BOOKSHELF) { const m = BOOKSHELF.open(); if (m) m.style.zIndex = 9999; }
+  };
+})();
