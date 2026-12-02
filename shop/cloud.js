@@ -48,14 +48,14 @@
     const by = LS.get('mmz_unlock_msg'); if (!by) return;
     if (document.querySelector('.modal,.cine,.start')) return setTimeout(unlockMsg, 800);
     LS.del('mmz_unlock_msg'); try { A.sfx('fanfare'); } catch (e) {}
-    grandpa(`🎉 解鎖成功！謝謝你買了《喵喵鎮理財冒險》第 ${esc(by.slice(1))} 輯！<br>現在可以把路邊攤一路升級成<b>小店、餐廳、大飯店、連鎖集團</b>，所有關卡都開放了！<br><small>解鎖已經記在家長帳號，換裝置登入也不用再點連結。</small>`);
+    grandpa(`🎉 解鎖成功！謝謝你買了《喵喵鎮理財冒險》第 ${esc(by.slice(1))} 輯！<br>現在可以把路邊攤一路升級成<b>小店、餐廳、大飯店、連鎖集團</b>，所有關卡都開放了！<br><small>解鎖已經記在帳號裡，換裝置登入也不用再點連結。</small>`);
   }
   function needLogin() {               // 點了書末連結但還沒登入
     if (document.getElementById('needLogin') || state === 'in') return;
     if (document.querySelector('.cine') || (panel && document.body.contains(panel))) return setTimeout(needLogin, 1500);
     const pd = pending(); if (!pd) return;
-    const m = top(modal(`<span class="x">✕</span><h2>✅ 連結正確！還差一步</h2><div class="grand"><img src="img/banban.webp" style="height:90px" alt=""><div class="speech" style="font-size:16px">收到第 ${esc(pd.by.slice(1))} 輯的解鎖連結了！<br>請<b>爸爸媽媽登入家長帳號</b>，就會解鎖全部關卡：<br>・存檔放到雲端，換裝置也能接著玩<br>・解鎖跟著帳號走，以後不用再點連結<br><small>還沒登入之前，可以先玩路邊攤。</small></div></div>
-      <div class="row"><button class="btn blue" id="lg">☁️ 家長登入</button><button class="btn ghost" id="lt">等一下再登入</button></div>`));
+    const m = top(modal(`<span class="x">✕</span><h2>✅ 連結正確！還差一步</h2><div class="grand"><img src="img/banban.webp" style="height:90px" alt=""><div class="speech" style="font-size:16px">收到第 ${esc(pd.by.slice(1))} 輯的解鎖連結了！<br><b>登入帳號</b>就會解鎖全部關卡（小朋友請找爸爸媽媽幫忙）：<br>・存檔放到雲端，換裝置也能接著玩<br>・解鎖跟著帳號走，以後不用再點連結<br><small>還沒登入之前，可以先玩路邊攤。</small></div></div>
+      <div class="row"><button class="btn blue" id="lg">☁️ 登入</button><button class="btn ghost" id="lt">等一下再登入</button></div>`));
     m.id = 'needLogin';
     m.querySelector('#lg').onclick = () => { m.remove(); openAcct(); };
     m.querySelector('#lt').onclick = () => m.remove();
@@ -147,7 +147,7 @@
     if (pd) LS.del('mmz_pending');
     // 解鎖：跟著家長帳號走
     let unlock = d && d.unlock && d.unlock.by ? { by: String(d.unlock.by), at: String(d.unlock.at || '') } : null;
-    if (unlock && !(S.unlock && S.unlock.by)) { S.unlock = { by: unlock.by, at: unlock.at, day: S.day }; save(); deviceUnlock(); note = '已用家長帳號解鎖全部關卡'; try { toast('☁️ 已用家長帳號解鎖全部關卡'); } catch (e) {} }
+    if (unlock && !(S.unlock && S.unlock.by)) { S.unlock = { by: unlock.by, at: unlock.at, day: S.day }; save(); deviceUnlock(); note = '已用帳號解鎖全部關卡'; try { toast('☁️ 已用帳號解鎖全部關卡'); } catch (e) {} }
     else if (!unlock && S.unlock && S.unlock.by) unlock = { by: S.unlock.by, at: S.unlock.at || new Date().toISOString() };
     const patch = { kids: PROF.list.slice(0, 20).map(x => ({ id: x.id, n: x.n, e: x.e || '🐱' })), lastAt: fb.serverTimestamp(), ver: 1 };
     if (unlock) patch.unlock = unlock;
@@ -220,7 +220,7 @@
   function askEmail() {
     return new Promise(res => {
       const m = top(modal(`<h2>✉️ 請再輸入一次 email</h2><p class="set-note" style="text-align:center">你是在另一台裝置（或另一個瀏覽器）打開登入信的，請輸入剛剛收信的 email 來確認。</p>
-        <input id="em2" type="email" inputmode="email" autocomplete="email" placeholder="家長的 email" style="${INP}">
+        <input id="em2" type="email" inputmode="email" autocomplete="email" placeholder="你的 email" style="${INP}">
         <div class="row"><button class="btn red" id="ok">確認登入</button><button class="btn ghost" id="no">取消</button></div>`));
       m.onclick = null;
       m.querySelector('#ok').onclick = () => { const v = m.querySelector('#em2').value.trim(); if (!v) return; m.remove(); res(v); };
@@ -244,22 +244,22 @@
   function body() {
     const msg = (note ? `<p style="background:#e9ffe0;border-radius:12px;padding:8px 12px;font-weight:900;margin:8px 0">✅ ${esc(note)}</p>` : '')
       + (lastErr && state !== 'err' ? `<p style="background:#ffe9e5;border-radius:12px;padding:8px 12px;font-weight:900;margin:8px 0">⚠️ ${errText(lastErr)}</p>` : '');
-    if (state === 'idle' || state === 'load') return `<h2>☁️ 家長帳號</h2><p style="font-size:17px;text-align:center;padding:20px 0">連線中…</p>`;
-    if (state === 'err') return `<h2>☁️ 家長帳號</h2><div class="grand"><img src="img/banban.webp" style="height:80px" alt=""><div class="speech" style="font-size:16px">現在連不上雲端（可能沒有網路）。<br>遊戲可以照常玩，進度會存在這台裝置。</div></div><div class="row"><button class="btn" id="retry">🔄 再試一次</button></div>`;
-    if (state === 'out') return `<h2>☁️ 家長帳號</h2>
-      <div class="grand"><img src="img/banban.webp" style="height:80px" alt=""><div class="speech" style="font-size:15px"><b>請爸爸媽媽來登入：</b><br>登入後存檔會放到雲端，換手機、平板、電腦都能接著玩，解鎖也跟著帳號走。<br><small>不登入也可以玩，進度只存在這台裝置。</small></div></div>
+    if (state === 'idle' || state === 'load') return `<h2>☁️ 帳號</h2><p style="font-size:17px;text-align:center;padding:20px 0">連線中…</p>`;
+    if (state === 'err') return `<h2>☁️ 帳號</h2><div class="grand"><img src="img/banban.webp" style="height:80px" alt=""><div class="speech" style="font-size:16px">現在連不上雲端（可能沒有網路）。<br>遊戲可以照常玩，進度會存在這台裝置。</div></div><div class="row"><button class="btn" id="retry">🔄 再試一次</button></div>`;
+    if (state === 'out') return `<h2>☁️ 帳號</h2>
+      <div class="grand"><img src="img/banban.webp" style="height:80px" alt=""><div class="speech" style="font-size:15px"><b>登入後，存檔會放到雲端：</b><br>換手機、平板、電腦都能接著玩，解鎖也跟著帳號走。<br>小朋友請找爸爸媽媽幫忙登入；大人可以直接登入。<br><small>不登入也可以玩，進度只存在這台裝置。</small></div></div>
       ${msg}${pending() ? `<p style="background:#fff3c4;border-radius:12px;padding:8px 12px;font-weight:900;margin:8px 0">🔑 已收到第 ${esc(pending().by.slice(1))} 輯的解鎖連結，登入後就會解鎖全部關卡。</p>` : ''}
-      <label style="display:flex;gap:8px;align-items:flex-start;font-size:15px;font-weight:700;margin:10px 2px;cursor:pointer"><input type="checkbox" id="agree" style="width:22px;height:22px;flex:none;margin-top:1px" ${LS.get('mmz_consent') ? 'checked' : ''}><span>我是家長（或已取得家長同意），並同意<a href="privacy.html" target="_blank" rel="noopener">隱私權說明</a>：只會保存家長 email、小玩家暱稱和遊戲進度。</span></label>
+      <label style="display:flex;gap:8px;align-items:flex-start;font-size:15px;font-weight:700;margin:10px 2px;cursor:pointer"><input type="checkbox" id="agree" style="width:22px;height:22px;flex:none;margin-top:1px" ${LS.get('mmz_consent') ? 'checked' : ''}><span>我是成年人（小朋友請由家長登入），並同意<a href="privacy.html" target="_blank" rel="noopener">隱私權說明</a>：只會保存登入的 email、玩家暱稱和遊戲進度。</span></label>
       <div class="row" style="margin-top:6px"><button class="btn blue" id="gg" style="width:100%">🔑 用 Google 帳號登入</button></div>
       <div style="text-align:center;margin:14px 0 6px;font-size:16px;font-weight:900">沒有 Google 帳號？用<b style="color:#b8392c">任何 email</b> 收登入信</div>
       <div class="set-note" style="text-align:center;margin:0 0 6px">Yahoo、Hotmail、iCloud、公司信箱都可以，不用設密碼</div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="em" type="email" inputmode="email" autocomplete="email" placeholder="家長的 email（任何信箱都可以）" style="${INP};flex:1;min-width:200px"><button class="btn" id="sendLink">✉️ 寄登入連結</button></div>`;
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="em" type="email" inputmode="email" autocomplete="email" placeholder="你的 email（任何信箱都可以）" style="${INP};flex:1;min-width:200px"><button class="btn" id="sendLink">✉️ 寄登入連結</button></div>`;
     const sync = busy ? '同步中…' : lastErr ? '⚠️ 上次同步沒成功，等一下會再試' : lastSync ? `已同步（${esc(when(lastSync))}）` : '準備同步…';
     const p = PROF.list.find(x => x.id === kid()) || {};
-    return `<h2>☁️ 家長帳號</h2>
+    return `<h2>☁️ 帳號</h2>
       ${msg}
       <table class="ledger" style="margin:6px 0"><tr><td>登入帳號</td><td style="word-break:break-all">${esc(user.email || '（Google 帳號）')}</td></tr>
-        <tr><td>現在的小玩家</td><td>${esc((p.e || '🐱') + ' ' + (p.n || ''))}</td></tr>
+        <tr><td>現在的玩家</td><td>${esc((p.e || '🐱') + ' ' + (p.n || ''))}</td></tr>
         <tr><td>雲端存檔</td><td>${sync}</td></tr>
         <tr><td>關卡</td><td>${S.unlock && S.unlock.by ? '🔓 已解鎖全部' : '試玩（路邊攤）'}</td></tr></table>
       <p class="set-note">遊戲會自動把進度存到雲端（每次收店、離開時，以及每隔幾分鐘）。在別的裝置用同一個帳號登入，就能接著玩。</p>
@@ -268,8 +268,8 @@
   }
   function paint() {
     const b = document.getElementById('bAcct');
-    if (b) { b.textContent = state === 'in' ? (busy ? '☁️ …' : lastErr ? '☁️ ⚠️' : '☁️ ✓') : '☁️ 登入'; b.title = state === 'in' ? '家長帳號（已登入）' : '家長登入（雲端存檔）'; }
-    const s = document.getElementById('acctStart'); if (s) s.textContent = state === 'in' ? '☁️ 已登入' : '☁️ 家長登入';
+    if (b) { b.textContent = state === 'in' ? (busy ? '☁️ …' : lastErr ? '☁️ ⚠️' : '☁️ ✓') : '☁️ 登入'; b.title = state === 'in' ? '帳號（已登入）' : '登入（雲端存檔）'; }
+    const s = document.getElementById('acctStart'); if (s) s.textContent = state === 'in' ? '☁️ 已登入' : '☁️ 登入';
     if (panel && document.body.contains(panel)) fill();
   }
   function fill() {
@@ -309,7 +309,7 @@
     if (state === 'idle' || state === 'err') load().catch(() => {});
   }
   function confirmDelete() {
-    const m = top(modal(`<h2>確定要刪除帳號嗎？</h2><p style="font-size:16px;line-height:1.7">會刪掉雲端上的<b>所有小玩家存檔、解鎖紀錄和這個登入帳號</b>，不能復原。<br>這台裝置上的進度不會被刪，還可以繼續玩。</p>
+    const m = top(modal(`<h2>確定要刪除帳號嗎？</h2><p style="font-size:16px;line-height:1.7">會刪掉雲端上的<b>所有玩家存檔、解鎖紀錄和這個登入帳號</b>，不能復原。<br>這台裝置上的進度不會被刪，還可以繼續玩。</p>
       <div class="row"><button class="btn red" id="y">確定刪除</button><button class="btn ghost" id="n">取消</button></div>`));
     m.querySelector('#n').onclick = () => m.remove();
     m.querySelector('#y').onclick = async () => {
@@ -336,7 +336,7 @@
   }
   const stRow = document.querySelector('.start #swp');
   if (stRow && !document.getElementById('acctStart')) {
-    const b = document.createElement('button'); b.className = 'btn ghost'; b.id = 'acctStart'; b.style.cssText = 'font-size:16px;padding:6px 14px;margin-left:6px'; b.textContent = '☁️ 家長登入';
+    const b = document.createElement('button'); b.className = 'btn ghost'; b.id = 'acctStart'; b.style.cssText = 'font-size:16px;padding:6px 14px;margin-left:6px'; b.textContent = '☁️ 登入';
     b.onclick = e => { e.stopPropagation(); openAcct(); }; stRow.insertAdjacentElement('afterend', b);
   }
   const go = document.querySelector('.start #go'); if (go) go.addEventListener('click', () => { gc('shop-start-' + (S.unlock && S.unlock.by ? 'full' : 'trial')); startHit(); });

@@ -57,14 +57,14 @@
     const pd = pendingKey();
     if (pd) {   // 已經點過書末連結，只差家長登入
       const q = modal(`<span class="x">✕</span><h2>🔑 差一步就解鎖了！</h2>
-        <div class="grand"><img src="img/banban.webp" style="height:96px" alt=""><div class="speech" style="font-size:16px">已經收到第 ${pd.by.slice(1)} 輯的解鎖連結了！👏<br>最後一步：請<b>爸爸媽媽登入家長帳號</b>，就能把路邊攤升級成小店、一路變成斑斑飲食集團。<br><small>登入後存檔會放到雲端，換裝置也能接著玩，以後不用再點連結。</small></div></div>
-        <div class="row"><button class="btn blue" id="pwLogin">☁️ 家長登入</button><button class="btn ghost" id="pwOk2">繼續玩路邊攤</button></div>`);
+        <div class="grand"><img src="img/banban.webp" style="height:96px" alt=""><div class="speech" style="font-size:16px">已經收到第 ${pd.by.slice(1)} 輯的解鎖連結了！👏<br>最後一步：<b>登入帳號</b>（小朋友請找爸爸媽媽幫忙），就能把路邊攤升級成小店、一路變成斑斑飲食集團。<br><small>登入後存檔會放到雲端，換裝置也能接著玩，以後不用再點連結。</small></div></div>
+        <div class="row"><button class="btn blue" id="pwLogin">☁️ 登入</button><button class="btn ghost" id="pwOk2">繼續玩路邊攤</button></div>`);
       q.querySelector('#pwLogin').onclick = () => { q.remove(); if (window.CLOUD) CLOUD.open(); };
       q.querySelector('#pwOk2').onclick = () => q.remove();
       return;
     }
     const m = modal(`<span class="x">✕</span><h2>🔓 試玩到這裡囉！</h2>
-      <div class="grand"><img src="img/banban.webp" style="height:96px" alt=""><div class="speech" style="font-size:16px">你已經把路邊攤經營得很好了！👏<br>想把它升級成<b>小店</b>、一路變成<b>斑斑飲食集團</b>嗎？<br><br>📖 打開《喵喵鎮理財冒險》<b>任何一輯</b>的最後一頁，點「斑斑邀請你來開店」的連結（紙本書可以掃 QR code），再請爸爸媽媽登入，就能解鎖全部關卡！<br><small>你現在的進度都會留著，解鎖後接著玩。</small></div></div>
+      <div class="grand"><img src="img/banban.webp" style="height:96px" alt=""><div class="speech" style="font-size:16px">你已經把路邊攤經營得很好了！👏<br>想把它升級成<b>小店</b>、一路變成<b>斑斑飲食集團</b>嗎？<br><br>📖 打開《喵喵鎮理財冒險》<b>任何一輯</b>的最後一頁，點「斑斑邀請你來開店」的連結（紙本書可以掃 QR code），再登入帳號（小朋友請找爸爸媽媽幫忙），就能解鎖全部關卡！<br><small>你現在的進度都會留著，解鎖後接著玩。</small></div></div>
       <div class="row"><button class="btn" id="pwShelf">📚 看看是哪幾本書</button><button class="btn ghost" id="pwOk">繼續玩路邊攤</button></div>`);
     m.querySelector('#pwShelf').onclick = () => { m.remove(); if (window.BOOKSHELF) BOOKSHELF.open(); };
     m.querySelector('#pwOk').onclick = () => m.remove();
