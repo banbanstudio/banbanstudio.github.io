@@ -37,7 +37,8 @@
   #tutBub .st{font-size:12px;color:#a07b4a;font-weight:900}
   #tutBub .row{justify-content:flex-end;margin-top:6px}
   #tutBub .skip{font-size:13px;color:#a07b4a;text-decoration:underline;margin-right:auto;align-self:center}
-  .tutHide{display:none!important}`;
+  .tutHide{display:none!important}
+  #tutBub[hidden],#tutRing[hidden]{display:none!important}`; /* 2026-12-02：#tutBub 的 display:flex 會蓋掉 hidden，教學結束後空白框還留在畫面上方 */
   document.head.appendChild(css);
   const cb = document.createElement('button'); cb.id = 'clearBtn'; cb.hidden = true; $t('.main').appendChild(cb);
   let deadSince = 0, deadDish = null;

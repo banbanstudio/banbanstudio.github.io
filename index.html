@@ -272,7 +272,7 @@ document.getElementById('bdHome').textContent=f(a[3]||0);document.getElementById
 <button class="snd" id="snd" title="打開音樂" aria-label="音樂開關"><b>🔇</b><span>聽音樂</span></button>
 <footer>© 2026 斑斑工作室 · Dr. Yuan</footer>
 <script>
-const bgm=new Audio('audio/bgm.mp3');bgm.loop=true;bgm.volume=.35;const pop=new Audio('audio/pop.mp3');pop.volume=.5;let snd=false;
+/* 2026-12-02：音樂改成《斑斑的聖誕禮物》英文版、中文版輪流播（英文先） */const BGMS=['audio/bgm_en.mp3','audio/bgm_zh.mp3'];let bgi=0;const bgm=new Audio(BGMS[0]);bgm.volume=.35;bgm.addEventListener('ended',()=>{bgi=(bgi+1)%BGMS.length;bgm.src=BGMS[bgi];bgm.play().catch(()=>{})});const pop=new Audio('audio/pop.mp3');pop.volume=.5;let snd=false;
 const sb=document.getElementById('snd');let off=false;try{off=localStorage.getItem('bbsnd')==='off'}catch(e){}
 function setSnd(v){snd=v;sb.classList.toggle('on',v);sb.innerHTML=v?'<b>🎵</b><span>音樂開</span>':'<b>🔇</b><span>聽音樂</span>';sb.title=v?'關掉音樂':'打開音樂';v?bgm.play().catch(()=>{}):bgm.pause()}
 sb.onclick=e=>{e.stopPropagation();setSnd(!snd);try{localStorage.setItem('bbsnd',snd?'on':'off')}catch(e){}};

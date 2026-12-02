@@ -272,7 +272,7 @@ function modal(html){const m=document.createElement('div');m.className='modal';m
 function grandpa(msg,cb){const m=modal(`<div class="grand"><img src="img/zhaocai.webp"><div class="speech">${msg}</div></div><div class="row"><button class="btn" id="ok">好的！</button></div>`);m.querySelector('#ok').onclick=()=>{m.remove();cb&&cb();};}
 const ICO=new Set(['rice','egg','milk','carrot','cabbage','tomato','corn']), STGIMG=new Set(['carrot','cabbage','tomato','corn','berry']);
 const aniIco=k=>`<img src="a/ani_${k}.webp?v=20261128b" alt="${ANI[k].n}" style="height:1.5em;width:1.5em;object-fit:contain" onerror="this.outerHTML='${ANI[k].e}'">`;
-const NEWICO=new Set(['duckegg','goatmilk','quailegg','honey','cheese','wool','alpacawool','silk']);
+const NEWICO=new Set(['duckegg','goatmilk','quailegg','honey','cheese','wool','alpacawool','silk','flour','duck']);
 function ico(k,sz=1.2){if(NEWICO.has(k))return `<img src="a/${k}.webp?v=20261128b" alt="${IT[k].n}" style="height:${sz}em;width:${sz}em;object-fit:contain;vertical-align:-.25em" onerror="this.outerHTML='${IT[k].e}'">`;return ICO.has(k)?`<img src="a/${k}.webp?v=20261128b" alt="${IT[k].n}" style="height:${sz}em;width:${sz}em;object-fit:contain;vertical-align:-.25em">`:IT[k].e;}
 function tierPic(t,h=60){const u=t<=3?`a/shop_${t}.webp`:`bg/facade_t${t}.webp`;return `<img src="${u}" onerror="this.onerror=null;this.src='bg/facade_t5.webp'" style="height:${h}px;max-width:${h*1.3}px;object-fit:contain;border-radius:8px">`;}
 function collect(key,label){if(!S.book[key]){S.book[key]=1;toast(`📖 圖鑑新增：${label}！`);}}
@@ -299,8 +299,8 @@ function renderScene(){
 /* 2026-12-02：空爐子畫空的平底鍋（原本的 🍳 鍋裡有一顆蛋，看起來像還有東西） */
 const EMPTY_PAN='<svg viewBox="0 0 72 64" width="1.3em" height="1.15em" style="vertical-align:-.15em" aria-hidden="true"><g transform="rotate(18 28 32)"><rect x="46" y="27" width="26" height="10" rx="5" fill="#2b2b31" stroke="#9a9aa4" stroke-width="2"/><circle cx="66" cy="32" r="2" fill="#9a9aa4"/><circle cx="28" cy="32" r="22" fill="#2b2b31" stroke="#9a9aa4" stroke-width="3"/><circle cx="28" cy="32" r="15.5" fill="#1d1d22" stroke="#44444c" stroke-width="1.5"/></g></svg>';
 /* 2026-12-02：表情符號和菜名對不上的菜，改用自己畫的圖（a/dish_*.svg）。e 仍可直接放進 innerHTML；畫到 3D 櫃台時 scene3d 的 emojiTex 會讀圖 */
-const DISH_IMG={omelet:1};
-Object.keys(DISH_IMG).forEach(k=>{if(DI[k]){DI[k].e0=DI[k].e;DI[k].e=`<img class="dimg" src="a/dish_${k}.svg?v=1203c" alt="${DI[k].n}">`;}});
+/* 2026-12-02 晚：改用 GPT 畫的料理圖示 a/dish_*.webp（8 道） */ const DISH_IMG={omelet:1,luroufan:1,steamfish:1,roastduck:1,saltyegg:1,cheeserice:1,steak:1,feast:1};
+Object.keys(DISH_IMG).forEach(k=>{if(DI[k]){DI[k].e0=DI[k].e;DI[k].e=`<img class="dimg" src="a/dish_${k}.webp?v=1202d" alt="${DI[k].n}">`;}});
 const TABS=[['farm','🌱 田地'],['ranch','🐮 牧場',2],['kitchen','🍳 廚房'],['market','🛒 市場'],['staff','👥 員工',2]];
 let TAB='farm';
 function renderTabs(){ $('#tabs').innerHTML=TABS.map(([k,n,tr])=>`<button class="tab ${TAB===k?'on':''} ${tr&&S.tier<tr?'lockt':''}" data-t="${k}">${n}</button>`).join('');
