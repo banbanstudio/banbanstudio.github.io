@@ -566,8 +566,10 @@ $('#bSet').onclick=()=>{const opt=(id,v,cur,label)=>`<button class="btn ghost${c
       try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}toast('還原成功，重新載入中…');setTimeout(()=>{if(A.ctx)A.ctx.close();location.reload();},600);};};
   m.querySelector('#qt').onclick=()=>{m.remove();save();const td=S.today||{},w=window.FIN?FIN.worth():S.coin,cur=TIERS[S.tier]||{};
     const q=modal(`<h2>💾 存檔完成！</h2><div style="display:flex;gap:12px;align-items:center"><img src="img/banban.webp" style="height:110px"><div style="font-size:17px;line-height:1.9;text-align:left">📅 第 ${S.day} 天（今天營業 ${Math.round(Math.max(0,S.dayT)/DAY_LEN*100)}%）<br>🏪 ${cur.n||''}<br>🍽️ 今天賣菜收入：<b style="color:#2f9e58">$${Math.round(td.inc||0)}</b><br>💰 現金 $${Math.floor(S.coin)}　⭐ 人氣 ${S.rep}<br>💼 總資產 $${Math.round(w)}</div></div>
-      <p style="font-weight:900">斑斑：「明天見喵～記得回來顧店喔！」</p><div class="row"><button class="btn red" id="bye">👋 回到開始畫面</button><button class="btn ghost" id="stay">再玩一下</button></div>`);
+      <p style="font-weight:900">斑斑：「明天見喵～記得回來顧店喔！」</p>
+      ${window.CLOUD&&CLOUD.signedIn()?'<p class="set-note" style="text-align:center;font-size:14px">☁️ 進度也存到家長帳號了，換裝置登入就能接著玩。</p>':'<p style="background:#fff3c4;border-radius:12px;padding:8px 12px;font-size:15px;font-weight:700;margin:8px 0">📱 進度存在這台裝置。請爸爸媽媽登入，換裝置也能接著玩。 <a href="#" id="qlogin" style="white-space:nowrap">☁️ 家長登入</a></p>'}<div class="row"><button class="btn red" id="bye">👋 回到開始畫面</button><button class="btn ghost" id="stay">再玩一下</button></div>`);
     q.onclick=null; q.querySelector('#stay').onclick=()=>q.remove();
+    {const ql=q.querySelector('#qlogin');if(ql)ql.onclick=e=>{e.preventDefault();q.remove();if(window.CLOUD)CLOUD.open();};}
     q.querySelector('#bye').onclick=()=>{save();if(A.ctx)A.ctx.close();location.reload();};};
   m.querySelector('#mu').onclick=()=>{S.music=!S.music;if(A.out)A.out.gain.value=S.music?.3:0;BGM.refresh();muteIco();save();re();};
   m.querySelector('#rs').onclick=()=>{m.remove();const c=modal(`<h2>確定要從頭開始嗎？</h2><div class="row"><button class="btn red" id="y">確定</button><button class="btn ghost" id="n">取消</button></div>`);c.querySelector('#y').onclick=()=>{S=fresh();save();location.reload();};c.querySelector('#n').onclick=()=>c.remove();};};
