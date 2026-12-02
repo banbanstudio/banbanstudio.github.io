@@ -65,6 +65,7 @@
     #bookAd .ba-s b{color:#ef6351}
     #bookAd .ba-s br{display:none}
     #bookAd .btn{margin-top:8px;font-size:15px;padding:6px 16px}
+    @media (min-width:1180px){#bookAd{top:12px;right:120px;width:320px}}
     @media (max-width:900px){#bookAd{right:8px;top:54px;width:min(46vw,210px);padding:7px 8px 9px!important;border-radius:16px!important}#bookAd .ba-k,#bookAd .ba-s{display:none}#bookAd .ba-t{font-size:15px;margin:0}#bookAd .btn{font-size:13px;padding:5px 12px;margin-top:6px}.start.keyart{padding-top:168px!important}}`;
   document.head.appendChild(css);
   st.appendChild(ad);   // 右上角（音樂按鈕下面），不遮到中間的主角
