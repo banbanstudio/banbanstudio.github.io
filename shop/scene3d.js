@@ -340,7 +340,12 @@ function building(tier,deco,branches){
   const NAMES=[null,'斑斑小攤','斑斑小店','斑斑食堂','斑斑大飯店','斑斑飲食集團','斑斑飲食（興櫃）','斑斑飲食股份有限公司','斑斑集團（上市）','BANBAN Global','斑斑控股'];
   const neon=!!deco.neon;
   const so=tier>=4?{bg:'#3a2810',fg:'#ffd36b',border:'#ffd36b',glow:'#ffb300'}:neon?{bg:'#2b1d4a',fg:'#ff8fe0',border:'#8be9ff',glow:'#ff8fe0'}:{};
-  if(tier===1){
+  if(tier===1&&BG.stall_t1){
+    /* 2026-12-02：路邊攤改用 GPT 畫的正面小吃車（bg/stall_t1.webp，中間開口透明，斑斑站在裡面）；圖沒載到才用下面程式畫的攤子 */
+    const ST=BG.stall_t1, sw=4.6, sh=sw*ST.image.height/ST.image.width;
+    const pl=mesh(new T.PlaneGeometry(sw,sh),new T.MeshBasicMaterial({map:ST,alphaTest:.5}),0,sh/2,POS.counterZ+.1);g.add(pl);
+    const s=sign(NAMES[1],{bg:'rgba(0,0,0,0)',border:'rgba(0,0,0,0)',fg:'#6b3c1a',size:88},1.72,.43);s.position.set(0,sh*.263,POS.counterZ+.13);g.add(s);
+  } else if(tier===1){
     const cart=new T.Group();cart.add(box(4.2,1.1,1.3,'#c98a4b',0,.75,POS.counterZ));cart.add(box(4.4,.12,1.5,'#8d5a32',0,1.36,POS.counterZ));
     [-1.6,1.6].forEach(x=>{const w2=mesh(new T.TorusGeometry(.42,.1,8,18),mat('#5a3b22'),x,.42,POS.counterZ+.7);cart.add(w2);});
     cart.add(cyl(.06,.06,3,'#8d5a32',0,2.7,POS.counterZ-.5,8));
@@ -450,7 +455,7 @@ const G3={
     chef=makeActor('banban');chef.g.position.copy(POS.chef);chef.A.chefhat.visible=false;dyn.add(chef.g);
     this.resize();addEventListener('resize',()=>this.resize());setWeather('sun');this.ready=true;
     ['sky_day','sky_dusk','sky_rain','sky_snow','sky_hot','tex_grass','tex_plaza','tex_road','tex_soil'].forEach(n=>loadBG(n,()=>{applyBG();if(n==='tex_soil')G3._fk='';}));
-    [2,3,4,5,6,7,8,9,10].forEach(t=>loadBG('facade_t'+t,()=>{bldKey='';}));
+    [2,3,4,5,6,7,8,9,10].forEach(t=>loadBG('facade_t'+t,()=>{bldKey='';}));loadBG('stall_t1',()=>{bldKey='';});
     const AS=['plot_empty','deco_flower','deco_fountain','deco_piano'];['carrot','cabbage','tomato','corn','berry'].forEach(c=>[1,2,3].forEach(i=>AS.push(c+'_'+i)));
     AS.forEach(n=>TL.load('a/'+n+'.webp?v='+ARTV,t=>{t.colorSpace=T.SRGBColorSpace;BG['a_'+n]=t;G3._fk='';if(n.startsWith('deco_'))bldKey='';},undefined,()=>{}));this._fk='';
     setTimeout(()=>this.buildPark&&this.buildPark(),0);
@@ -464,7 +469,7 @@ const G3={
   setWorld(o){
     if(window.RIVAL&&this.setRivals){try{const L=RIVAL.list(),me=window.FIN&&window.S&&S.fin?FIN.worth():(window.S?S.coin:0);const all=[...L.filter(r=>r.alive).map(r=>({k:r.k,w:r.w})),{k:'me',w:me}].sort((a,b)=>b.w-a.w);
       this.setRivals(L.map(r=>({k:r.k,alive:r.alive,rank:r.alive?all.findIndex(x=>x.k===r.k)+1:0})),o.tier);}catch(e){}}const k=[o.tier,JSON.stringify(o.deco),o.branches].join('|');
-    if(k!==bldKey){bldKey=k;if(bldG)world.remove(bldG);bldG=building(o.tier,o.deco||{},o.branches);world.add(bldG);chef.g.position.set(0,0,o.tier===1?.0:-.35);}
+    if(k!==bldKey){bldKey=k;if(bldG)world.remove(bldG);bldG=building(o.tier,o.deco||{},o.branches);world.add(bldG);const st1=o.tier===1&&!!BG.stall_t1;chef.g.position.set(0,st1?.5:0,o.tier===1?.0:-.35);dishG.position.y=st1?.72:0;}
     setWeather(o.wx||'sun');
     const fk=JSON.stringify(o.plots);if(fk!==this._fk){this._fk=fk;if(fieldG)world.remove(fieldG);fieldG=fieldGroup(o.plots);world.add(fieldG);}
     const pk=JSON.stringify(o.pens);if(pk!==this._pk){this._pk=pk;if(penG)world.remove(penG);penG=penGroup(o.pens);world.add(penG);}
