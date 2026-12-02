@@ -333,7 +333,7 @@ function renderBody(){
   }
   if(TAB==='kitchen'){
     b.innerHTML=`<div class="stoves">${S.stoves.map((s,i)=>{if(!s.d)return `<div class="stove"><div class="e">${EMPTY_PAN}</div>空爐子</div>`;const D=DI[s.d],DT=stT(s),left=Math.max(0,s.at+DT-t);
-      return left>0?`<div class="stove busy"><div class="e">${D.e}</div><div class="bar"><i style="width:${(1-left/DT)*100}%"></i></div>${Math.ceil(left)}s</div>`:`<div class="stove" style="background:var(--green);cursor:pointer" data-s="${i}"><div class="e">${D.e}</div>好了！點我上架</div>`;}).join('')}</div>
+      return left>0?`<div class="stove busy"><div class="e">${D.e}</div><div class="bar"><i style="width:${(1-left/DT)*100}%"></i></div>${Math.ceil(left)}s</div>`:`<div class="stove ready" data-s="${i}"><span class="stvhand">👆</span><div class="e">${D.e}</div>✅ 好了！點我上架</div>`;}).join('')}</div>
       ${[1,2,3,4,5].map(tr=>{const ds=Object.keys(DI).filter(d=>DI[d].tier===tr); return `<div class="sec">${TIERS[tr].n}菜單 ${S.tier<tr?'🔒':''}</div>`+ds.map(k=>{const D=DI[k],lock=S.tier<tr,ok=!lock&&Object.entries(D.in).every(([i,c])=>(S.stock[i]||0)>=c),c=dishCost(k),p=S.price[k];
         return `<div class="recipe ${lock?'lock':''}"><div class="big">${D.e}</div><div><b>${D.n}</b>${D.tag==='hot'?' 🔥':D.tag==='cold'?' 🧊':''}<div class="need">${Object.entries(D.in).map(([i,c2])=>`<span class="${(S.stock[i]||0)>=c2?'':'no'}">${ico(i)}${IT[i].n}</span>`).join(' ＋ ')}</div>
         ${lock?'':`<div class="price">售價 <button data-p="${k}" data-v="-1">－</button>$${p}<button data-p="${k}" data-v="1">＋</button> <span style="color:${p-c>0?'#2f9e58':'#d23c2e'}">成本$${c.toFixed(0)}・每份賺$${(p-c).toFixed(0)}</span></div>`}</div>
@@ -363,7 +363,7 @@ function tickBody(){
   const upd=(el,at,dur)=>{if(!el)return 0;const left=Math.max(0,at+dur-t),bar=el.querySelector('.bar i');if(bar)bar.style.width=Math.min(100,(1-left/dur)*100)+'%';const tt=el.querySelector('.t');if(tt)tt.textContent=Math.ceil(left)+'s';return 1-left/dur;};
   if(TAB==='farm')S.plots.forEach((p,i)=>{if(!p.k)return;const el=b.querySelector(`.plot[data-i="${i}"]`);const pr=upd(el,p.at,IT[p.k].t);const si=el&&el.querySelector('img.stgi'); if(si){const sg=pr>=1?3:pr>.45?2:1, u=`a/${p.k}_${sg}.webp`; if(!si.src.endsWith(u))si.src=u;} if(el&&!p.fake&&el.firstChild&&el.firstChild.nodeType===3){const st=IT[p.k].stg[pr>=1?2:pr>.45?1:0];if(el.firstChild.textContent!==st)el.firstChild.textContent=st;}});
   if(TAB==='ranch')S.pens.forEach((p,i)=>{if(p.a&&p.at)upd(b.querySelector(`.pen[data-i="${i}"]`),p.at,aniT(p.a));});
-  if(TAB==='kitchen')S.stoves.forEach((s,i)=>{if(!s.d)return;const el=b.querySelectorAll('.stove')[i];if(!el)return;const D=DI[s.d],DT=stT(s),left=Math.max(0,s.at+DT-t);const bar=el.querySelector('.bar i');if(bar)bar.style.width=(1-left/DT)*100+'%';if(el.lastChild&&el.lastChild.nodeType===3)el.lastChild.textContent=Math.ceil(left)+'s';});
+  if(TAB==='kitchen')S.stoves.forEach((s,i)=>{if(!s.d)return;const el=b.querySelectorAll('.stove')[i];if(!el)return;const D=DI[s.d],DT=stT(s),left=Math.max(0,s.at+DT-t);if(!el.classList.contains('busy'))return; /* 2026-12-02：煮好的爐子不再被改寫成「0s」 */ if(left<=0){render();return;} const bar=el.querySelector('.bar i');if(bar)bar.style.width=(1-left/DT)*100+'%';if(el.lastChild&&el.lastChild.nodeType===3)el.lastChild.textContent=Math.ceil(left)+'s';});
 }
 
 function tapPlot(i,el){
