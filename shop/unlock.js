@@ -1,5 +1,5 @@
 // 喵喵鎮小店長｜試玩與買書解鎖（勝元 2026-12-02）
-// 沒買書：只能玩「路邊攤」（試玩）。買了書：點書最後一頁的連結（或掃 QR code）就自動解鎖全部關卡，不用打字。
+// 沒買書：只能玩「路邊攤」（試玩，不用登入）。買了書：點書最後一頁的連結（或掃 QR code），家長登入後解鎖全部關卡，不用打字。
 // 連結格式：網址 + ?k=代碼（GitHub 正式版）或 #k-代碼（目前的 Claude 頁面）。每一輯一個代碼，任一輯都能解鎖全部。
 (function () {
   // 各輯代碼的 SHA-256（代碼本身只印在書上，不放在程式裡）
@@ -46,17 +46,25 @@
     cleanUrl();
     if (!hit) { setTimeout(() => toast('這個解鎖連結好像不對，請重新點書最後一頁的連結'), 1200); return; }
     if (unlocked()) return;
-    S.unlock = { by: hit, at: new Date().toISOString(), day: S.day }; save();
-    try { window.gcEvent && gcEvent('shop-unlock-' + hit); } catch (e) {}
+    // 2026-12-02 改：連結正確後，要家長登入才正式解鎖（照規劃書：正式玩家要登入）。先記下「待解鎖」，登入後由 cloud.js 完成。
+    try { localStorage.setItem('mmz_pending', JSON.stringify({ by: hit, at: new Date().toISOString() })); } catch (e) {}
+    try { window.gcEvent && gcEvent('shop-link-' + hit); } catch (e) {}
     setTimeout(() => { try { window.CLOUD && CLOUD.onUnlock(); } catch (e) {} }, 3000);   // cloud.js 比這支晚載入，等一下再通知
-    const show = () => { if (document.querySelector('.modal,.cine')) return setTimeout(show, 800); try { A.sfx('fanfare'); } catch (e) {}
-      grandpa(`🎉 解鎖成功！謝謝你買了《喵喵鎮理財冒險》第 ${hit.slice(1)} 輯！<br>現在可以把路邊攤一路升級成<b>小店、餐廳、大飯店、連鎖集團</b>，所有關卡都開放了！`); };
-    setTimeout(show, 1500);
   }
+  const pendingKey = () => { try { const p = JSON.parse(localStorage.getItem('mmz_pending') || 'null'); return p && p.by ? p : null; } catch (e) { return null; } };
 
   function paywall() {
+    const pd = pendingKey();
+    if (pd) {   // 已經點過書末連結，只差家長登入
+      const q = modal(`<span class="x">✕</span><h2>🔑 差一步就解鎖了！</h2>
+        <div class="grand"><img src="img/banban.webp" style="height:96px" alt=""><div class="speech" style="font-size:16px">已經收到第 ${pd.by.slice(1)} 輯的解鎖連結了！👏<br>最後一步：請<b>爸爸媽媽登入家長帳號</b>，就能把路邊攤升級成小店、一路變成斑斑飲食集團。<br><small>登入後存檔會放到雲端，換裝置也能接著玩，以後不用再點連結。</small></div></div>
+        <div class="row"><button class="btn blue" id="pwLogin">☁️ 家長登入</button><button class="btn ghost" id="pwOk2">繼續玩路邊攤</button></div>`);
+      q.querySelector('#pwLogin').onclick = () => { q.remove(); if (window.CLOUD) CLOUD.open(); };
+      q.querySelector('#pwOk2').onclick = () => q.remove();
+      return;
+    }
     const m = modal(`<span class="x">✕</span><h2>🔓 試玩到這裡囉！</h2>
-      <div class="grand"><img src="img/banban.webp" style="height:96px" alt=""><div class="speech" style="font-size:16px">你已經把路邊攤經營得很好了！👏<br>想把它升級成<b>小店</b>、一路變成<b>斑斑飲食集團</b>嗎？<br><br>📖 打開《喵喵鎮理財冒險》<b>任何一輯</b>的最後一頁，點「斑斑邀請你來開店」的連結（紙本書可以掃 QR code），就能解鎖全部關卡！<br><small>你現在的進度都會留著，解鎖後接著玩。</small></div></div>
+      <div class="grand"><img src="img/banban.webp" style="height:96px" alt=""><div class="speech" style="font-size:16px">你已經把路邊攤經營得很好了！👏<br>想把它升級成<b>小店</b>、一路變成<b>斑斑飲食集團</b>嗎？<br><br>📖 打開《喵喵鎮理財冒險》<b>任何一輯</b>的最後一頁，點「斑斑邀請你來開店」的連結（紙本書可以掃 QR code），再請爸爸媽媽登入，就能解鎖全部關卡！<br><small>你現在的進度都會留著，解鎖後接著玩。</small></div></div>
       <div class="row"><button class="btn" id="pwShelf">📚 看看是哪幾本書</button><button class="btn ghost" id="pwOk">繼續玩路邊攤</button></div>`);
     m.querySelector('#pwShelf').onclick = () => { m.remove(); if (window.BOOKSHELF) BOOKSHELF.open(); };
     m.querySelector('#pwOk').onclick = () => m.remove();

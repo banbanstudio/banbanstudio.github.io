@@ -1,6 +1,7 @@
 // 喵喵鎮小店長｜家長帳號與雲端存檔（2026-12-02）
 // ・不登入也能玩：進度存在這台裝置。
 // ・家長登入（Google 或 email 收信，不用密碼）後：存檔放到 Firebase，換裝置也能接著玩；解鎖跟著帳號走。
+// ・試玩（路邊攤）不用登入；點了書末連結後，要家長登入才解鎖全部關卡（mmz_pending → 登入 → S.unlock）。
 // ・帳號是家長的，小玩家只有暱稱和頭像。雲端只存：解鎖紀錄、小玩家暱稱、各小玩家的遊戲進度。
 // ・Firebase 載不到（沒網路）時遊戲照常，只是不同步。
 (function () {
@@ -37,8 +38,26 @@
     } catch (e) {}
   }
   deviceUnlock();
+  setTimeout(() => { try { unlockMsg(); } catch (e) {} }, 1500);
 
   // ------------------------------------------------------------ 小工具
+  const pending = () => { try { const p = JSON.parse(LS.get('mmz_pending') || 'null'); return p && typeof p.by === 'string' && /^v\d+$/.test(p.by) ? p : null; } catch (e) { return null; } };
+  function unlockMsg() {               // 解鎖成功的畫面（可能隔一次重新整理才顯示）
+    const by = LS.get('mmz_unlock_msg'); if (!by) return;
+    if (document.querySelector('.modal,.cine,.start')) return setTimeout(unlockMsg, 800);
+    LS.del('mmz_unlock_msg'); try { A.sfx('fanfare'); } catch (e) {}
+    grandpa(`🎉 解鎖成功！謝謝你買了《喵喵鎮理財冒險》第 ${esc(by.slice(1))} 輯！<br>現在可以把路邊攤一路升級成<b>小店、餐廳、大飯店、連鎖集團</b>，所有關卡都開放了！<br><small>解鎖已經記在家長帳號，換裝置登入也不用再點連結。</small>`);
+  }
+  function needLogin() {               // 點了書末連結但還沒登入
+    if (document.getElementById('needLogin') || state === 'in') return;
+    if (document.querySelector('.cine') || (panel && document.body.contains(panel))) return setTimeout(needLogin, 1500);
+    const pd = pending(); if (!pd) return;
+    const m = top(modal(`<span class="x">✕</span><h2>✅ 連結正確！還差一步</h2><div class="grand"><img src="img/banban.webp" style="height:90px" alt=""><div class="speech" style="font-size:16px">收到第 ${esc(pd.by.slice(1))} 輯的解鎖連結了！<br>請<b>爸爸媽媽登入家長帳號</b>，就會解鎖全部關卡：<br>・存檔放到雲端，換裝置也能接著玩<br>・解鎖跟著帳號走，以後不用再點連結<br><small>還沒登入之前，可以先玩路邊攤。</small></div></div>
+      <div class="row"><button class="btn blue" id="lg">☁️ 家長登入</button><button class="btn ghost" id="lt">等一下再登入</button></div>`));
+    m.id = 'needLogin';
+    m.querySelector('#lg').onclick = () => { m.remove(); openAcct(); };
+    m.querySelector('#lt').onclick = () => m.remove();
+  }
   const kid = () => PROF.cur;
   const mk = () => 'mmz_sync_' + user.uid + '_' + kid();
   const isFresh = () => S.day === 1 && S.tier === 1 && !(S.stat && (S.stat.harv || S.stat.sell));
@@ -97,6 +116,10 @@
       if (k && typeof k.id === 'string' && k.id.length <= 40 && !PROF.list.find(x => x.id === k.id)) { PROF.list.push({ id: k.id, n: String(k.n || '小店長').slice(0, 8), e: String(k.e || '🐱').slice(0, 4) }); added = true; }
     });
     if (added) LS.set('mmz_profiles', JSON.stringify(PROF));
+    // 點過書末連結、等家長登入的：現在正式解鎖
+    const pd = pending();
+    if (pd && !(S.unlock && S.unlock.by)) { S.unlock = { by: pd.by, at: pd.at || new Date().toISOString(), day: S.day }; save(); deviceUnlock(); LS.set('mmz_unlock_msg', pd.by); gc('shop-unlock-' + pd.by); }
+    if (pd) LS.del('mmz_pending');
     // 解鎖：跟著家長帳號走
     let unlock = d && d.unlock && d.unlock.by ? { by: String(d.unlock.by), at: String(d.unlock.at || '') } : null;
     if (unlock && !(S.unlock && S.unlock.by)) { S.unlock = { by: unlock.by, at: unlock.at, day: S.day }; save(); deviceUnlock(); note = '已用家長帳號解鎖全部關卡'; try { toast('☁️ 已用家長帳號解鎖全部關卡'); } catch (e) {} }
@@ -106,6 +129,7 @@
     if (!d) { patch.firstAt = fb.serverTimestamp(); patch.consentAt = LS.get('mmz_consent') || new Date().toISOString(); gc('shop-account-new'); }
     await fb.setDoc(uref, patch, { merge: true });
     await syncSave();
+    unlockMsg();
   }
 
   // 決定用哪一份存檔。C＝雲端存檔時間，M＝這台裝置上次同步時的時間，L0＝這次開啟時本機存檔的時間
@@ -198,7 +222,7 @@
     if (state === 'err') return `<h2>☁️ 家長帳號</h2><div class="grand"><img src="img/banban.webp" style="height:80px" alt=""><div class="speech" style="font-size:16px">現在連不上雲端（可能沒有網路）。<br>遊戲可以照常玩，進度會存在這台裝置。</div></div><div class="row"><button class="btn" id="retry">🔄 再試一次</button></div>`;
     if (state === 'out') return `<h2>☁️ 家長帳號</h2>
       <div class="grand"><img src="img/banban.webp" style="height:80px" alt=""><div class="speech" style="font-size:15px"><b>請爸爸媽媽來登入：</b><br>登入後存檔會放到雲端，換手機、平板、電腦都能接著玩，解鎖也跟著帳號走。<br><small>不登入也可以玩，進度只存在這台裝置。</small></div></div>
-      ${msg}
+      ${msg}${pending() ? `<p style="background:#fff3c4;border-radius:12px;padding:8px 12px;font-weight:900;margin:8px 0">🔑 已收到第 ${esc(pending().by.slice(1))} 輯的解鎖連結，登入後就會解鎖全部關卡。</p>` : ''}
       <label style="display:flex;gap:8px;align-items:flex-start;font-size:15px;font-weight:700;margin:10px 2px;cursor:pointer"><input type="checkbox" id="agree" style="width:22px;height:22px;flex:none;margin-top:1px" ${LS.get('mmz_consent') ? 'checked' : ''}><span>我是家長（或已取得家長同意），並同意<a href="privacy.html" target="_blank" rel="noopener">隱私權說明</a>：只會保存家長 email、小玩家暱稱和遊戲進度。</span></label>
       <div class="row" style="margin-top:6px"><button class="btn blue" id="gg" style="width:100%">🔑 用 Google 帳號登入</button></div>
       <div style="text-align:center;margin:14px 0 6px;font-size:16px;font-weight:900">沒有 Google 帳號？用<b style="color:#b8392c">任何 email</b> 收登入信</div>
@@ -306,17 +330,11 @@
   window.CLOUD = {
     open: openAcct,
     signedIn: () => state === 'in',
-    onUnlock() {                       // unlock.js 解鎖成功後呼叫：記到這台裝置；已登入就記到帳號，沒登入就請家長登入
-      deviceUnlock();
+    onUnlock() {                       // unlock.js 驗證過書末連結後呼叫：已登入就直接解鎖，沒登入就請家長登入
+      if (!pending()) return;
       if (state === 'in') { onSignIn().catch(fail); return; }
-      setTimeout(function tip() {
-        if (document.querySelector('.modal,.cine,.start')) return setTimeout(tip, 1500);
-        if (state === 'in') return;
-        const m = modal(`<span class="x">✕</span><h2>☁️ 請爸爸媽媽來登入</h2><div class="grand"><img src="img/banban.webp" style="height:80px" alt=""><div class="speech" style="font-size:16px">解鎖成功了！請爸爸媽媽登入家長帳號：<br>・存檔放到雲端，換裝置也能接著玩<br>・<b>解鎖跟著帳號走</b>，以後不用再點書上的連結</div></div>
-          <div class="row"><button class="btn blue" id="lg">☁️ 家長登入</button><button class="btn ghost" id="lt">之後再說</button></div>`);
-        m.querySelector('#lg').onclick = () => { m.remove(); openAcct(); };
-        m.querySelector('#lt').onclick = () => m.remove();
-      }, 6000);
+      if (state === 'load' && loading) { loading.then(() => { if (state !== 'in') needLogin(); }, () => needLogin()); return; }
+      needLogin();
     },
   };
 
