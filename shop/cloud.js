@@ -250,10 +250,19 @@
       <div class="grand"><img src="img/banban.webp" style="height:80px" alt=""><div class="speech" style="font-size:15px"><b>登入後，存檔會放到雲端：</b><br>換手機、平板、電腦都能接著玩，解鎖也跟著帳號走。<br>小朋友請找爸爸媽媽幫忙登入；大人可以直接登入。<br><small>不登入也可以玩，進度只存在這台裝置。</small></div></div>
       ${msg}${pending() ? `<p style="background:#fff3c4;border-radius:12px;padding:8px 12px;font-weight:900;margin:8px 0">🔑 已收到第 ${esc(pending().by.slice(1))} 輯的解鎖連結，登入後就會解鎖全部關卡。</p>` : ''}
       <label style="display:flex;gap:8px;align-items:flex-start;font-size:15px;font-weight:700;margin:10px 2px;cursor:pointer"><input type="checkbox" id="agree" style="width:22px;height:22px;flex:none;margin-top:1px" ${LS.get('mmz_consent') ? 'checked' : ''}><span>我是成年人（小朋友請由家長登入），並同意<a href="privacy.html" target="_blank" rel="noopener">隱私權說明</a>：只會保存登入的 email、玩家暱稱和遊戲進度。</span></label>
-      <div class="row" style="margin-top:6px"><button class="btn blue" id="gg" style="width:100%">🔑 用 Google 帳號登入</button></div>
-      <div style="text-align:center;margin:14px 0 6px;font-size:16px;font-weight:900">沒有 Google 帳號？用<b style="color:#b8392c">任何 email</b> 收登入信</div>
-      <div class="set-note" style="text-align:center;margin:0 0 6px">Yahoo、Hotmail、iCloud、公司信箱都可以，不用設密碼</div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="em" type="email" inputmode="email" autocomplete="email" placeholder="你的 email（任何信箱都可以）" style="${INP};flex:1;min-width:200px"><button class="btn" id="sendLink">✉️ 寄登入連結</button></div>`;
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:8px">
+        <div class="card" style="display:flex;flex-direction:column;gap:6px;text-align:center;padding:12px">
+          <b style="font-size:17px">方式一：Google 帳號</b>
+          <small style="font-size:13px">按一下、選帳號就登入</small>
+          <button class="btn blue" id="gg" style="margin-top:auto;width:100%;font-size:16px">🔑 用 Google 登入</button>
+        </div>
+        <div class="card" style="display:flex;flex-direction:column;gap:6px;text-align:center;padding:12px">
+          <b style="font-size:17px">方式二：任何 email</b>
+          <small style="font-size:13px">Yahoo、Hotmail、iCloud、公司信箱都可以，不用設密碼</small>
+          <input id="em" type="email" inputmode="email" autocomplete="email" placeholder="你的 email" style="${INP};font-size:16px;padding:8px 10px">
+          <button class="btn blue" id="sendLink" style="width:100%;font-size:16px">✉️ 寄登入連結給我</button>
+        </div>
+      </div>`;
     const sync = busy ? '同步中…' : lastErr ? '⚠️ 上次同步沒成功，等一下會再試' : lastSync ? `已同步（${esc(when(lastSync))}）` : '準備同步…';
     const p = PROF.list.find(x => x.id === kid()) || {};
     return `<h2>☁️ 帳號</h2>
