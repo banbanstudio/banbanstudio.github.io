@@ -6,7 +6,20 @@
   const bar = document.createElement('div'); bar.id = 'stFoot';
   bar.style.cssText = 'position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:0 10px;z-index:2';
   bar.innerHTML = `<span id="vc" hidden style="${pill}">👀 已有 <b id="vcn" style="color:#ef6351;font-size:17px"></b> 人次來玩</span>
-    <a id="toSite" href="https://banbanstudio.github.io/" target="_blank" rel="noopener" style="${pill}">🐾 斑斑工作室｜看更多書和遊戲 ↗</a>`;
+    <a id="toSite" href="https://banbanstudio.github.io/" target="_blank" rel="noopener"><img src="img/expr/banban_happy.webp" alt=""><span><small>更多書和遊戲都在這裡</small><b>斑斑工作室 ↗</b></span></a>`;
+  const css = document.createElement('style');
+  css.textContent = `#stFoot{align-items:center}
+    #toSite{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(#ffd86b,#ffb93c);color:#4a3a30;border:3px solid #fff;border-radius:999px;padding:4px 20px 4px 6px;text-decoration:none;box-shadow:0 5px 0 #c98a16,0 8px 18px rgba(0,0,0,.25);animation:toSitePulse 2.4s ease-in-out infinite;white-space:nowrap}
+    #toSite img{height:44px;width:44px;object-fit:contain;background:#fff8ec;border-radius:50%}
+    #toSite span{display:flex;flex-direction:column;line-height:1.15;text-align:left}
+    #toSite small{font-size:12px;font-weight:700;opacity:.85}
+    #toSite b{font-size:19px;font-weight:900}
+    #toSite:active{transform:translateY(3px);box-shadow:0 2px 0 #c98a16}
+    @keyframes toSitePulse{50%{transform:scale(1.05)}}
+    @media (prefers-reduced-motion:reduce){#toSite{animation:none}}
+    .start.keyart{padding-bottom:max(7vh,86px)!important}
+    @media (max-width:560px){.start.keyart{padding-bottom:138px!important}#stFoot{gap:6px}}`;
+  document.head.appendChild(css);
   st.appendChild(bar);
   bar.addEventListener('pointerdown', e => e.stopPropagation());
   bar.querySelector('#toSite').addEventListener('click', () => { try { window.gcEvent && gcEvent('shop-to-site'); } catch (e) {} });
