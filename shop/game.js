@@ -337,12 +337,14 @@ function renderBody(){
   if(TAB==='kitchen'){
     b.innerHTML=`<div class="stoves">${S.stoves.map((s,i)=>{if(!s.d)return `<div class="stove"><div class="e">${EMPTY_PAN}</div>空爐子</div>`;const D=DI[s.d],DT=stT(s),left=Math.max(0,s.at+DT-t);
       return left>0?`<div class="stove busy"><div class="e">${D.e}</div><div class="bar"><i style="width:${(1-left/DT)*100}%"></i></div>${Math.ceil(left)}s</div>`:`<div class="stove ready" data-s="${i}"><span class="stvhand">👆</span><div class="e">${D.e}</div>✅ 好了！點我上架</div>`;}).join('')}</div>
+      ${S.shelf.length?`<div class="sec">櫃台上的菜</div><div class="shelfrow">${S.shelf.map((d,i)=>`<div class="shelfit"><span class="big">${DI[d].e}</span><b>${DI[d].n}</b><button class="toss" data-x="${i}">🗑️ 丟掉</button></div>`).join('')}</div><div class="need" style="margin:2px 4px 6px">沒有客人要買的菜可以丟掉，把櫃台空出來；但做菜花的材料成本就浪費了。</div>`:''}
       ${[1,2,3,4,5].map(tr=>{const ds=Object.keys(DI).filter(d=>DI[d].tier===tr); return `<div class="sec">${TIERS[tr].n}菜單 ${S.tier<tr?'🔒':''}</div>`+ds.map(k=>{const D=DI[k],lock=S.tier<tr,ok=!lock&&Object.entries(D.in).every(([i,c])=>(S.stock[i]||0)>=c),c=dishCost(k),p=S.price[k];
         return `<div class="recipe ${lock?'lock':''}"><div class="big">${D.e}</div><div><b>${D.n}</b>${D.tag==='hot'?' 🔥':D.tag==='cold'?' 🧊':''}<div class="need">${Object.entries(D.in).map(([i,c2])=>`<span class="${(S.stock[i]||0)>=c2?'':'no'}">${ico(i)}${IT[i].n}</span>`).join(' ＋ ')}</div>
         ${lock?'':`<div class="price">售價 <button data-p="${k}" data-v="-1">－</button>$${p}<button data-p="${k}" data-v="1">＋</button> <span style="color:${p-c>0?'#2f9e58':'#d23c2e'}">成本$${c.toFixed(0)}・每份賺$${(p-c).toFixed(0)}</span></div>`}</div>
         ${lock?'':`<button class="cook" data-c="${k}" ${ok&&S.stoves.some(s=>!s.d)?'':'disabled'}>開煮</button>`}</div>`;}).join('');}).join('')}`;
     b.querySelectorAll('.cook').forEach(el=>el.onclick=()=>cook(el.dataset.c));
     b.querySelectorAll('[data-s]').forEach(el=>el.onclick=()=>toShelf(+el.dataset.s,el));
+    b.querySelectorAll('.toss').forEach(el=>el.onclick=()=>tossDish(+el.dataset.x));
     b.querySelectorAll('[data-p]').forEach(el=>el.onclick=()=>{const k=el.dataset.p,st=Math.max(1,Math.round(DI[k].b*.05));S.price[k]=Math.max(5,Math.min(DI[k].b*3,S.price[k]+st*(+el.dataset.v)));A.sfx('click');save();renderBody();renderScene();});
   }
   if(TAB==='market'){
@@ -392,6 +394,15 @@ function feed(i){ const p=S.pens[i],AN=ANI[p.a]; if((S.stock[AN.feed]||0)<1)retu
 function collectPen(i,el){ const p=S.pens[i],AN=ANI[p.a]; const yy=AN.y+(S.staff.vet?1:0); S.stock[AN.make]=(S.stock[AN.make]||0)+yy; p.at=0; A.sfx('pop'); if(el){flyTo(el,$('#stock'),IT[AN.make].e,yy);emo(el,'❤️');} save(); }
 function cook(k){ const D=DI[k],s=S.stoves.findIndex(x=>!x.d); if(s<0)return false; if(!Object.entries(D.in).every(([i,c])=>(S.stock[i]||0)>=c))return false;
   Object.entries(D.in).forEach(([i,c])=>S.stock[i]-=c); S.stoves[s]={d:k,at:now(),T:Math.round(D.t*(S.staff.pastry&&D.tag==='cold'?.5:1)*((EV()&&EV().cook)||1)*(window.RISK?RISK.modP('cook'):1))}; A.sfx('plant'); chefAct('cook'); save(); render(); return true; }
+/* 2026-12-02：櫃台上沒人買的菜可以丟掉（材料成本已經花掉，等於浪費），空出櫃台 */
+function tossDish(i){ const d=S.shelf[i]; if(!d)return; const c=Math.round(dishCost(d));
+  const m=modal(`<div class="grand"><img src="img/zhaocai.webp"><div class="speech">要把 ${DI[d].e}<b>${DI[d].n}</b> 丟掉嗎？<br>做這道菜花掉的材料成本大約 <b style="color:#d23c2e">$${c}</b>，丟掉就<b>收不回來</b>了。</div></div><div class="row"><button class="btn" id="tossNo" style="background:#9aa3a8">先留著</button><button class="btn" id="tossYes">丟掉</button></div>`);
+  m.querySelector('#tossNo').onclick=()=>m.remove();
+  m.querySelector('#tossYes').onclick=()=>{ m.remove(); const j=S.shelf[i]===d?i:S.shelf.indexOf(d); if(j<0)return; S.shelf.splice(j,1); S.today.waste=(S.today.waste||0)+c; S.stat.waste=(S.stat.waste||0)+1; A.sfx('bad');
+    toast(`🗑️ ${DI[d].n} 丟掉了，浪費了大約 $${c} 的材料成本。`);
+    if(!S.tipWaste){S.tipWaste=1;setTimeout(()=>grandpa('💡 做好卻賣不掉的菜，材料錢已經花出去、拿不回來了，這叫做<b>浪費（損失）</b>。<br>下次先看客人頭上想吃什麼再煮，就不會白白花成本。'),500);}
+    save(); render(); };
+}
 function toShelf(i,el){ if(S.shelf.length>=T().shelf){A.sfx('bad');if(el)toast('櫃台滿了！先賣給客人');return false;} const d=S.stoves[i].d; S.shelf.push(d); S.stoves[i]={}; A.sfx('ding'); chefAct('cheer'); if(el)flyTo(el,$('#counter'),DI[d].e); collect('d:'+d,DI[d].e+DI[d].n); save(); setTimeout(render,150); return true; }
 function hire(k){ const s=STAFF[k]; if(S.coin<s.hire)return; spend(s.hire,'inv'); S.staff[k]={unpaid:0}; Q=Q.filter(c=>c.k!==s.who); A.sfx('fanfare'); A.sfx('meow',MEOW[s.who]); collect('s:'+k,s.n); save(); render();
   grandpa(`${s.n}加入了！🎉<br>${s.role}。<br>每天收店要付 <b>$${s.sal}</b> 薪水。員工會幫你賺更多錢，但薪水也是<b>成本</b>喔。`); }
