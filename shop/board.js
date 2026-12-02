@@ -18,3 +18,16 @@
       }).catch(() => {});
   } catch (e) {}
 })();
+
+// 上方按鈕列加「🏠」：存檔並回到開始畫面（原本藏在 ⚙️ 設定 → 存檔並離開，小朋友不容易找到）
+(function () {
+  const hud = document.querySelector('.hud'), ref = document.getElementById('bSet');
+  if (!hud || !ref || document.getElementById('bHome')) return;
+  const b = document.createElement('button'); b.className = 'ibtn'; b.id = 'bHome'; b.textContent = '🏠'; b.title = '存檔並回到開始畫面';
+  b.onclick = () => {
+    if (document.querySelector('.modal,.cine')) return;
+    ref.click();                                              // 開設定，再直接按裡面的「存檔並離開」，沿用同一個存檔結算畫面
+    const q = document.querySelector('.modal #qt'); if (q) q.click();
+  };
+  hud.insertBefore(b, ref.nextSibling);
+})();
