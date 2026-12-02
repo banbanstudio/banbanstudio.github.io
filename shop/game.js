@@ -296,6 +296,8 @@ function renderScene(){
     plots:S.plots.map(p=>{if(!p.k)return null;const sg=t>=p.at+IT[p.k].t?2:(t-p.at)/IT[p.k].t>.45?1:0;return {e:p.fake?(sg===2?'🪨':'❓'):IT[p.k].stg[sg],img:!p.fake&&STGIMG.has(p.k)?p.k+'_'+(sg+1):null};}),
     pens:S.pens.map(p=>p.a||null),houses:S.fin?S.fin.houses.filter(h=>h.k!=='reit').map(h=>h.k).slice(0,12):[],shelf:[...Array(T().shelf)].map((_,i)=>S.shelf[i]?{e:DI[S.shelf[i]].e,p:S.price[S.shelf[i]]}:null),shelfN:T().shelf});
 }
+/* 2026-12-02：空爐子畫空的平底鍋（原本的 🍳 鍋裡有一顆蛋，看起來像還有東西） */
+const EMPTY_PAN='<svg viewBox="0 0 72 64" width="1.3em" height="1.15em" style="vertical-align:-.15em" aria-hidden="true"><g transform="rotate(18 28 32)"><rect x="46" y="27" width="26" height="10" rx="5" fill="#2b2b31" stroke="#9a9aa4" stroke-width="2"/><circle cx="66" cy="32" r="2" fill="#9a9aa4"/><circle cx="28" cy="32" r="22" fill="#2b2b31" stroke="#9a9aa4" stroke-width="3"/><circle cx="28" cy="32" r="15.5" fill="#1d1d22" stroke="#44444c" stroke-width="1.5"/></g></svg>';
 const TABS=[['farm','🌱 田地'],['ranch','🐮 牧場',2],['kitchen','🍳 廚房'],['market','🛒 市場'],['staff','👥 員工',2]];
 let TAB='farm';
 function renderTabs(){ $('#tabs').innerHTML=TABS.map(([k,n,tr])=>`<button class="tab ${TAB===k?'on':''} ${tr&&S.tier<tr?'lockt':''}" data-t="${k}">${n}</button>`).join('');
@@ -330,7 +332,7 @@ function renderBody(){
     b.querySelectorAll('.pen').forEach(el=>el.onclick=()=>tapPen(+el.dataset.i,el));
   }
   if(TAB==='kitchen'){
-    b.innerHTML=`<div class="stoves">${S.stoves.map((s,i)=>{if(!s.d)return `<div class="stove"><div class="e">🍳</div>空爐子</div>`;const D=DI[s.d],DT=stT(s),left=Math.max(0,s.at+DT-t);
+    b.innerHTML=`<div class="stoves">${S.stoves.map((s,i)=>{if(!s.d)return `<div class="stove"><div class="e">${EMPTY_PAN}</div>空爐子</div>`;const D=DI[s.d],DT=stT(s),left=Math.max(0,s.at+DT-t);
       return left>0?`<div class="stove busy"><div class="e">${D.e}</div><div class="bar"><i style="width:${(1-left/DT)*100}%"></i></div>${Math.ceil(left)}s</div>`:`<div class="stove" style="background:var(--green);cursor:pointer" data-s="${i}"><div class="e">${D.e}</div>好了！點我上架</div>`;}).join('')}</div>
       ${[1,2,3,4,5].map(tr=>{const ds=Object.keys(DI).filter(d=>DI[d].tier===tr); return `<div class="sec">${TIERS[tr].n}菜單 ${S.tier<tr?'🔒':''}</div>`+ds.map(k=>{const D=DI[k],lock=S.tier<tr,ok=!lock&&Object.entries(D.in).every(([i,c])=>(S.stock[i]||0)>=c),c=dishCost(k),p=S.price[k];
         return `<div class="recipe ${lock?'lock':''}"><div class="big">${D.e}</div><div><b>${D.n}</b>${D.tag==='hot'?' 🔥':D.tag==='cold'?' 🧊':''}<div class="need">${Object.entries(D.in).map(([i,c2])=>`<span class="${(S.stock[i]||0)>=c2?'':'no'}">${ico(i)}${IT[i].n}</span>`).join(' ＋ ')}</div>
