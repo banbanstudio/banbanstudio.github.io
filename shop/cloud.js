@@ -115,8 +115,8 @@
     if (!snap.exists()) return push(true);
     const c = snap.data(), C = +c.savedAt || 0;
     if (hasM && C === M) {                               // 雲端沒被別的裝置動過
-      if (L0 !== M || sig() !== sigPushed) return push(true);
-      lastSync = Date.now(); paint(); return;
+      if (L0 !== M || (sigPushed && sig() !== sigPushed)) return push(true);   // 這台有還沒上傳的進度
+      sigPushed = sig(); pushedAt = Date.now(); lastSync = Date.now(); paint(); return;
     }
     const early = !!document.querySelector('.start');     // 還在開始畫面＝這次還沒開始玩
     if (!hasM) return isFresh() ? adopt(c) : ask(c);      // 這台裝置第一次用這個帳號
