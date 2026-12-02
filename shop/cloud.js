@@ -201,8 +201,9 @@
       ${msg}
       <label style="display:flex;gap:8px;align-items:flex-start;font-size:15px;font-weight:700;margin:10px 2px;cursor:pointer"><input type="checkbox" id="agree" style="width:22px;height:22px;flex:none;margin-top:1px" ${LS.get('mmz_consent') ? 'checked' : ''}><span>我是家長（或已取得家長同意），並同意<a href="privacy.html" target="_blank" rel="noopener">隱私權說明</a>：只會保存家長 email、小玩家暱稱和遊戲進度。</span></label>
       <div class="row" style="margin-top:6px"><button class="btn blue" id="gg" style="width:100%">🔑 用 Google 帳號登入</button></div>
-      <div class="set-note" style="text-align:center;margin:10px 0 4px">或是用 email 收一封登入信（不用設密碼）</div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="em" type="email" inputmode="email" autocomplete="email" placeholder="家長的 email" style="${INP};flex:1;min-width:200px"><button class="btn" id="sendLink">✉️ 寄登入連結</button></div>`;
+      <div style="text-align:center;margin:14px 0 6px;font-size:16px;font-weight:900">沒有 Google 帳號？用<b style="color:#b8392c">任何 email</b> 收登入信</div>
+      <div class="set-note" style="text-align:center;margin:0 0 6px">Yahoo、Hotmail、iCloud、公司信箱都可以，不用設密碼</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="em" type="email" inputmode="email" autocomplete="email" placeholder="家長的 email（任何信箱都可以）" style="${INP};flex:1;min-width:200px"><button class="btn" id="sendLink">✉️ 寄登入連結</button></div>`;
     const sync = busy ? '同步中…' : lastErr ? '⚠️ 上次同步沒成功，等一下會再試' : lastSync ? `已同步（${esc(when(lastSync))}）` : '準備同步…';
     const p = PROF.list.find(x => x.id === kid()) || {};
     return `<h2>☁️ 家長帳號</h2>
