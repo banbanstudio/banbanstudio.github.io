@@ -251,11 +251,12 @@
 
   // ------------------------------------------------------------ 帳號視窗
   const INP = 'width:100%;font-size:18px;padding:10px 12px;border-radius:12px;border:2px solid #e0c9a6;user-select:text;-webkit-user-select:text;font-family:inherit';
+  const skipLink = () => document.querySelector('.start') ? '<p style="text-align:center;margin:14px 0 2px"><a href="#" id="skip" style="font-size:16px;font-weight:900;color:#8a6d4f">先不登入，直接玩 →</a></p>' : '';
   function body() {
     const msg = (note ? `<p style="background:#e9ffe0;border-radius:12px;padding:8px 12px;font-weight:900;margin:8px 0">✅ ${esc(note)}</p>` : '')
       + (lastErr && state !== 'err' ? `<p style="background:#ffe9e5;border-radius:12px;padding:8px 12px;font-weight:900;margin:8px 0">⚠️ ${errText(lastErr)}</p>` : '');
-    if (state === 'idle' || state === 'load') return `<h2>☁️ 帳號</h2><p style="font-size:17px;text-align:center;padding:20px 0">連線中…</p>`;
-    if (state === 'err') return `<h2>☁️ 帳號</h2><div class="grand"><img src="img/banban.webp" style="height:80px" alt=""><div class="speech" style="font-size:16px">現在連不上雲端（可能沒有網路）。<br>遊戲可以照常玩，進度會存在這台裝置。</div></div><div class="row"><button class="btn" id="retry">🔄 再試一次</button></div>`;
+    if (state === 'idle' || state === 'load') return `<h2>☁️ 帳號</h2><p style="font-size:17px;text-align:center;padding:20px 0">連線中…</p>${skipLink()}`;
+    if (state === 'err') return `<h2>☁️ 帳號</h2><div class="grand"><img src="img/banban.webp" style="height:80px" alt=""><div class="speech" style="font-size:16px">現在連不上雲端（可能沒有網路）。<br>遊戲可以照常玩，進度會存在這台裝置。</div></div><div class="row"><button class="btn" id="retry">🔄 再試一次</button></div>${skipLink()}`;
     if (state === 'out') return `<h2>☁️ 帳號</h2>
       <div class="grand"><img src="img/banban.webp" style="height:80px" alt=""><div class="speech" style="font-size:15px"><b>登入後，存檔會放到雲端：</b><br>換手機、平板、電腦都能接著玩，解鎖也跟著帳號走。<br>小朋友請找爸爸媽媽幫忙登入；大人可以直接登入。<br><small>不登入也可以玩，進度只存在這台裝置。</small></div></div>
       ${msg}${pending() ? `<p style="background:#fff3c4;border-radius:12px;padding:8px 12px;font-weight:900;margin:8px 0">🔑 已收到第 ${esc(pending().by.slice(1))} 輯的解鎖連結，登入後就會解鎖全部關卡。</p>` : ''}
@@ -272,7 +273,7 @@
           <input id="em" type="email" inputmode="email" autocomplete="email" placeholder="你的 email" style="${INP};font-size:16px;padding:8px 10px">
           <button class="btn blue" id="sendLink" style="width:100%;font-size:16px">✉️ 寄登入連結給我</button>
         </div>
-      </div>`;
+      </div>${skipLink()}`;
     const sync = busy ? '同步中…' : lastErr ? '⚠️ 上次同步沒成功，等一下會再試' : lastSync ? `已同步（${esc(when(lastSync))}）` : '準備同步…';
     const p = PROF.list.find(x => x.id === kid()) || {};
     return `<h2>☁️ 帳號</h2>
@@ -289,6 +290,7 @@
     const b = document.getElementById('bAcct');
     if (b) { b.textContent = state === 'in' ? (busy ? '☁️ …' : lastErr ? '☁️ ⚠️' : '☁️ ✓') : '☁️ 登入'; b.title = state === 'in' ? '帳號（已登入）' : '登入（雲端存檔）'; }
     const s = document.getElementById('acctStart'); if (s) s.textContent = state === 'in' ? '☁️ 已登入' : '☁️ 登入';
+    startCard();
     if (panel && document.body.contains(panel)) fill();
   }
   function fill() {
@@ -318,6 +320,7 @@
     on('#syncNow', async () => { note = ''; lastErr = ''; try { await syncSave(); if (!lastErr) note = '同步完成'; } catch (e) { fail(e); } paint(); });
     on('#out', async () => { note = ''; try { await push(true); } catch (e) {} try { await fb.signOut(auth); note = '已登出。進度還留在這台裝置。'; } catch (e) { fail(e); } paint(); });
     on('#del', e => { e.preventDefault(); confirmDelete(); });
+    on('#skip', e => { e.preventDefault(); close(); const g = document.querySelector('.start #go'); if (g) g.click(); });
   }
   function close() { if (panel) { panel.remove(); panel = null; } note = ''; if (state !== 'err') lastErr = lastErr === 'load' ? '' : lastErr; }
   function openAcct() {
@@ -358,6 +361,31 @@
     const b = document.createElement('button'); b.className = 'btn ghost'; b.id = 'acctStart'; b.style.cssText = 'font-size:16px;padding:6px 14px;margin-left:6px'; b.textContent = '☁️ 登入';
     b.onclick = e => { e.stopPropagation(); openAcct(); }; stRow.insertAdjacentElement('afterend', b);
   }
+  // 2026-12-06 勝元：開始畫面改成一個登入框，兩個大按鈕「登入」「先不登入，直接玩」（登入方式不變）
+  function startCard() {
+    const st = document.querySelector('.start'), g = st && st.querySelector('#go'); if (!st || !g) return;
+    let c = document.getElementById('loginCard');
+    if (!c) {
+      c = document.createElement('div'); c.id = 'loginCard';
+      c.innerHTML = `<div class="lc-h">☁️ 登入，進度存雲端</div>
+        <div class="lc-s">換手機、平板、電腦都能接著玩，買書解鎖也跟著帳號走。<br>小朋友請找爸爸媽媽幫忙登入。</div>
+        <button class="btn blue lc-b" id="lcIn">登入</button>
+        <button class="btn red lc-b" id="lcGo"></button>
+        <div class="lc-n">不登入也能玩，進度只存在這台裝置</div>`;
+      const css = document.createElement('style');
+      css.textContent = `#loginCard{background:rgba(255,248,236,.97);border:3px solid #e0c9a6;border-radius:22px;padding:14px 18px 12px;width:min(92vw,380px);box-shadow:0 6px 0 rgba(74,58,48,.18);text-align:center;margin:6px auto 4px;position:relative;z-index:3}
+        #loginCard .lc-h{font-size:21px;font-weight:900;color:#4a3a30}#loginCard .lc-s{font-size:14px;font-weight:700;color:#6b5544;margin:4px 0 10px;line-height:1.5}
+        #loginCard .lc-b{display:block;width:100%;font-size:21px;padding:12px 0;margin:8px 0;border-radius:16px}#loginCard .lc-n{font-size:13px;color:#8a6d4f;font-weight:700}`;
+      document.head.appendChild(css);
+      g.insertAdjacentElement('beforebegin', c);
+      c.querySelector('#lcIn').onclick = e => { e.stopPropagation(); openAcct(); };
+      c.querySelector('#lcGo').onclick = e => { e.stopPropagation(); g.click(); };
+    }
+    c.querySelector('#lcGo').textContent = S.seen ? '先不登入，回到我的小攤' : '先不登入，直接玩';
+    const out = state !== 'in', a = document.getElementById('acctStart');
+    c.style.display = out ? '' : 'none'; g.style.display = out ? 'none' : ''; if (a) a.style.display = out ? 'none' : '';
+  }
+  startCard();
   const go = document.querySelector('.start #go'); if (go) go.addEventListener('click', () => { gc('shop-start-' + (S.unlock && S.unlock.by ? 'full' : 'trial')); startHit(); });
 
   // ------------------------------------------------------------ 自動同步：換天（收店）馬上傳；其餘有變動時每隔一陣子傳；切到背景時傳
