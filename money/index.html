@@ -123,7 +123,7 @@ footer{text-align:center;padding:40px 0 60px;font-size:14px;opacity:.75}
 
 <section id="music">
  <h2 class="ttl">喵喵鎮<em>的歌</em></h2>
- <p class="st">每一輯都有一首好記好唱的理財兒歌</p>
+ <p class="st">每一輯都有一首好記好唱的英文理財兒歌，邊聽邊學英文</p>
  <div class="music" id="musicList"></div>
 </section>
 
@@ -152,7 +152,7 @@ var BOOKS=[
  {n:5,t:'錢會長大也會變小',s:'錢種下去會發芽嗎？認識利息、風險，和古代大商人的眼光。',stores:{pubu:'https://www.pubu.com.tw/ebook/715181'}},
  {n:6,t:'防詐騙小偵探',s:'天上掉下來的禮物？停、看、問，喵喵鎮小偵探出動！',stores:{pubu:'https://www.pubu.com.tw/ebook/715182'}}];
 var SN={kobo:'樂天 Kobo',pubu:'Pubu',readmoo:'Readmoo',gplay:'Google Play'};
-var SONGS=[['主','喵喵鎮主題曲','a/theme.mp3'],['1','錢從哪裡來？','a/song1.mp3'],['2','需要還是想要？','a/song2.mp3'],['3','斑斑的存錢計畫','a/song3.mp3'],['4','說到做到的信用','a/song4.mp3'],['5','錢會長大也會變小','a/song5.mp3'],['6','防詐騙小偵探','a/song6.mp3'],['♪','喵喵鎮的早晨（遊戲原聲帶）','a/ost01.mp3']];
+var SONGS=[['主','Save a Little, Think a Little','喵喵鎮主題曲','a/en0.mp3'],['1','Where Does Money Come From?','錢從哪裡來？','a/en1.mp3'],['2','Need or Want?','需要還是想要？','a/en2.mp3'],['3',"Banban's Saving Plan",'斑斑的存錢計畫','a/en3.mp3'],['4','Keep Your Word','說到做到的信用','a/en4.mp3'],['5','Money Can Grow','錢會長大也會變小','a/en5.mp3'],['6','Little Detective','防詐騙小偵探','a/en6.mp3'],['♪','Open the Shop!','喵喵鎮小店長 遊戲歌','a/en7.mp3']];
 function gc(p){try{if(location.hostname.indexOf('github.io')<0)return;window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:p,title:p,event:true})}catch(e){}}
 var anyLive=false,bl='';
 BOOKS.forEach(function(b){var st=Object.keys(b.stores).filter(function(k){return /^https:\/\//.test(b.stores[k])});if(st.length)anyLive=true;
@@ -162,7 +162,7 @@ document.getElementById('bookList').innerHTML=bl;
 
 var vl='';BOOKS.forEach(function(b){vl+='<div class="vid"><video src="v/book'+b.n+'.mp4" poster="v/book'+b.n+'.jpg" controls preload="none" playsinline onplay="gc(\'理財/看短片/'+b.n+'\')"></video><b>第 '+b.n+' 輯｜'+b.t+'</b></div>'});
 document.getElementById('vidList').innerHTML=vl;
-var ml='';SONGS.forEach(function(s){ml+='<div class="trk"><span class="no">'+s[0]+'</span><div class="tx"><b>'+s[1]+'</b><audio controls preload="none" src="'+s[2]+'"></audio></div></div>'});
+var ml='';SONGS.forEach(function(s){ml+='<div class="trk"><span class="no">'+s[0]+'</span><div class="tx"><b>'+s[1]+' <small style="font-weight:normal;opacity:.7">'+s[2]+'</small></b><audio controls preload="none" src="'+s[3]+'"></audio></div></div>'});
 document.getElementById('musicList').innerHTML=ml;
 document.addEventListener('play',function(e){document.querySelectorAll('audio,video').forEach(function(m){if(m!==e.target)m.pause()})},true);
 function playV(n){var m=document.getElementById('modal'),v=document.getElementById('mv');v.src='v/book'+n+'.mp4';v.poster='v/book'+n+'.jpg';m.classList.add('on');v.play().catch(function(){});gc('理財/看短片/'+n)}
