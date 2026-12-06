@@ -1,7 +1,7 @@
 // 喵喵鎮小店長｜家長帳號與雲端存檔（2026-12-02）
 // ・不登入也能玩：進度存在這台裝置。
 // ・家長登入（Google 或 email 收信，不用密碼）後：存檔放到 Firebase，換裝置也能接著玩；解鎖跟著帳號走。
-// ・試玩（路邊攤）不用登入；點了書末連結後，要家長登入才解鎖全部關卡（mmz_pending → 登入 → S.unlock）。
+// ・試玩（路邊攤、小店）不用登入；點了書末連結後，要家長登入才解鎖全部關卡（mmz_pending → 登入 → S.unlock）。
 // ・帳號是家長的，小玩家只有暱稱和頭像。雲端只存：解鎖紀錄、小玩家暱稱、各小玩家的遊戲進度。
 // ・沒登入的玩家：按「開店」後由 Firebase 給這台裝置一個匿名編號（不含姓名、email），只記玩到第幾天、等級，用來算「有幾個人試玩」。
 // ・Firebase 載不到（沒網路）時遊戲照常，只是不同步。
@@ -48,13 +48,13 @@
     const by = LS.get('mmz_unlock_msg'); if (!by) return;
     if (document.querySelector('.modal,.cine,.start')) return setTimeout(unlockMsg, 800);
     LS.del('mmz_unlock_msg'); try { A.sfx('fanfare'); } catch (e) {}
-    grandpa(`🎉 解鎖成功！謝謝你買了《喵喵鎮理財冒險》第 ${esc(by.slice(1))} 輯！<br>現在可以把路邊攤一路升級成<b>小店、餐廳、大飯店、連鎖集團</b>，所有關卡都開放了！<br><small>解鎖已經記在帳號裡，換裝置登入也不用再點連結。</small>`);
+    grandpa(`🎉 解鎖成功！謝謝你買了《喵喵鎮理財冒險》第 ${esc(by.slice(1))} 輯！<br>現在可以把小店一路升級成<b>餐廳、大飯店、連鎖集團</b>，所有關卡都開放了！<br><small>解鎖已經記在帳號裡，換裝置登入也不用再點連結。</small>`);
   }
   function needLogin() {               // 點了書末連結但還沒登入
     if (document.getElementById('needLogin') || state === 'in') return;
     if (document.querySelector('.cine') || (panel && document.body.contains(panel))) return setTimeout(needLogin, 1500);
     const pd = pending(); if (!pd) return;
-    const m = top(modal(`<span class="x">✕</span><h2>✅ 連結正確！還差一步</h2><div class="grand"><img src="img/banban.webp" style="height:90px" alt=""><div class="speech" style="font-size:16px">收到第 ${esc(pd.by.slice(1))} 輯的解鎖連結了！<br><b>登入帳號</b>就會解鎖全部關卡（小朋友請找爸爸媽媽幫忙）：<br>・存檔放到雲端，換裝置也能接著玩<br>・解鎖跟著帳號走，以後不用再點連結<br><small>還沒登入之前，可以先玩路邊攤。</small></div></div>
+    const m = top(modal(`<span class="x">✕</span><h2>✅ 連結正確！還差一步</h2><div class="grand"><img src="img/banban.webp" style="height:90px" alt=""><div class="speech" style="font-size:16px">收到第 ${esc(pd.by.slice(1))} 輯的解鎖連結了！<br><b>登入帳號</b>就會解鎖全部關卡（小朋友請找爸爸媽媽幫忙）：<br>・存檔放到雲端，換裝置也能接著玩<br>・解鎖跟著帳號走，以後不用再點連結<br><small>還沒登入之前，可以先玩路邊攤和小店。</small></div></div>
       <div class="row"><button class="btn blue" id="lg">☁️ 登入</button><button class="btn ghost" id="lt">等一下再登入</button></div>`));
     m.id = 'needLogin';
     m.querySelector('#lg').onclick = () => { m.remove(); openAcct(); };
@@ -280,7 +280,7 @@
       <table class="ledger" style="margin:6px 0"><tr><td>登入帳號</td><td style="word-break:break-all">${esc(user.email || '（Google 帳號）')}</td></tr>
         <tr><td>現在的玩家</td><td>${esc((p.e || '🐱') + ' ' + (p.n || ''))}</td></tr>
         <tr><td>雲端存檔</td><td>${sync}</td></tr>
-        <tr><td>關卡</td><td>${S.unlock && S.unlock.by ? '🔓 已解鎖全部' : '試玩（路邊攤）'}</td></tr></table>
+        <tr><td>關卡</td><td>${S.unlock && S.unlock.by ? '🔓 已解鎖全部' : '試玩（路邊攤、小店）'}</td></tr></table>
       <p class="set-note">遊戲會自動把進度存到雲端（每次收店、離開時，以及每隔幾分鐘）。在別的裝置用同一個帳號登入，就能接著玩。</p>
       <div class="row"><button class="btn" id="syncNow">☁️ 立即同步</button><button class="btn ghost" id="out">登出</button></div>
       <p class="set-note" style="text-align:center;margin-top:14px"><a href="privacy.html" target="_blank" rel="noopener">隱私權說明</a>　｜　<a href="#" id="del" style="color:#b8392c">刪除帳號和雲端資料</a></p>`;

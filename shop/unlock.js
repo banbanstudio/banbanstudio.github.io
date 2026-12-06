@@ -1,5 +1,5 @@
 // 喵喵鎮小店長｜試玩與買書解鎖（勝元 2026-12-02）
-// 沒買書：只能玩「路邊攤」（試玩，不用登入）。買了書：點書最後一頁的連結（或掃 QR code），家長登入後解鎖全部關卡，不用打字。
+// 沒買書：可以玩「路邊攤」和「小店」（試玩，不用登入；勝元 2026-12-06 開放到第二關）。買了書：點書最後一頁的連結（或掃 QR code），家長登入後解鎖全部關卡，不用打字。
 // 連結格式：網址 + ?k=代碼（GitHub 正式版）或 #k-代碼（目前的 Claude 頁面）。每一輯一個代碼，任一輯都能解鎖全部。
 (function () {
   // 各輯代碼的 SHA-256（代碼本身只印在書上，不放在程式裡）
@@ -57,26 +57,26 @@
     const pd = pendingKey();
     if (pd) {   // 已經點過書末連結，只差家長登入
       const q = modal(`<span class="x">✕</span><h2>🔑 差一步就解鎖了！</h2>
-        <div class="grand"><img src="img/banban.webp" style="height:96px" alt=""><div class="speech" style="font-size:16px">已經收到第 ${pd.by.slice(1)} 輯的解鎖連結了！👏<br>最後一步：<b>登入帳號</b>（小朋友請找爸爸媽媽幫忙），就能把路邊攤升級成小店、一路變成斑斑飲食集團。<br><small>登入後存檔會放到雲端，換裝置也能接著玩，以後不用再點連結。</small></div></div>
-        <div class="row"><button class="btn blue" id="pwLogin">☁️ 登入</button><button class="btn ghost" id="pwOk2">繼續玩路邊攤</button></div>`);
+        <div class="grand"><img src="img/banban.webp" style="height:96px" alt=""><div class="speech" style="font-size:16px">已經收到第 ${pd.by.slice(1)} 輯的解鎖連結了！👏<br>最後一步：<b>登入帳號</b>（小朋友請找爸爸媽媽幫忙），就能把小店升級成餐廳、一路變成斑斑飲食集團。<br><small>登入後存檔會放到雲端，換裝置也能接著玩，以後不用再點連結。</small></div></div>
+        <div class="row"><button class="btn blue" id="pwLogin">☁️ 登入</button><button class="btn ghost" id="pwOk2">繼續玩小店</button></div>`);
       q.querySelector('#pwLogin').onclick = () => { q.remove(); if (window.CLOUD) CLOUD.open(); };
       q.querySelector('#pwOk2').onclick = () => q.remove();
       return;
     }
     const m = modal(`<span class="x">✕</span><h2>🔓 試玩到這裡囉！</h2>
-      <div class="grand"><img src="img/banban.webp" style="height:96px" alt=""><div class="speech" style="font-size:16px">你已經把路邊攤經營得很好了！👏<br>想把它升級成<b>小店</b>、一路變成<b>斑斑飲食集團</b>嗎？<br><br>📖 打開《喵喵鎮理財冒險》<b>任何一輯</b>的最後一頁，點「斑斑邀請你來開店」的連結（紙本書可以掃 QR code），再登入帳號（小朋友請找爸爸媽媽幫忙），就能解鎖全部關卡！<br><small>你現在的進度都會留著，解鎖後接著玩。</small></div></div>
-      <div class="row"><button class="btn" id="pwShelf">📚 看看是哪幾本書</button><button class="btn ghost" id="pwOk">繼續玩路邊攤</button></div>`);
+      <div class="grand"><img src="img/banban.webp" style="height:96px" alt=""><div class="speech" style="font-size:16px">你已經把小店經營得很好了！👏<br>想把它升級成<b>餐廳</b>、一路變成<b>斑斑飲食集團</b>嗎？<br><br>📖 打開《喵喵鎮理財冒險》<b>任何一輯</b>的最後一頁，點「斑斑邀請你來開店」的連結（紙本書可以掃 QR code），再登入帳號（小朋友請找爸爸媽媽幫忙），就能解鎖全部關卡！<br><small>你現在的進度都會留著，解鎖後接著玩。</small></div></div>
+      <div class="row"><button class="btn" id="pwShelf">📚 看看是哪幾本書</button><button class="btn ghost" id="pwOk">繼續玩小店</button></div>`);
     m.querySelector('#pwShelf').onclick = () => { m.remove(); if (window.BOOKSHELF) BOOKSHELF.open(); };
     m.querySelector('#pwOk').onclick = () => m.remove();
   }
-  // 升級成小店（第 1 級 → 第 2 級）時檢查有沒有解鎖；在原本的按鈕動作之前攔下來，錢不會被扣
+  // 升級成餐廳（第 2 級 → 第 3 級）時檢查有沒有解鎖；在原本的按鈕動作之前攔下來，錢不會被扣
   document.addEventListener('click', e => {
-    const b = e.target.closest('.modal #go'); if (!b || S.tier !== 1 || unlocked()) return;
+    const b = e.target.closest('.modal #go'); if (!b || S.tier !== 2 || unlocked()) return;
     e.stopPropagation(); e.preventDefault(); const md = b.closest('.modal'); if (md) md.remove(); paywall();
   }, true);
   // 升級清單上標示「需要解鎖」
   const up = $u('#bUp'); if (up) up.addEventListener('click', () => setTimeout(() => {
-    if (S.tier !== 1 || unlocked()) return; const g = document.querySelector('.modal #go'); if (g && !g.dataset.lk) { g.dataset.lk = 1; g.textContent = '🔓 ' + g.textContent; }
+    if (S.tier !== 2 || unlocked()) return; const g = document.querySelector('.modal #go'); if (g && !g.dataset.lk) { g.dataset.lk = 1; g.textContent = '🔓 ' + g.textContent; }
   }, 30));
   tryLink();
   window.addEventListener('hashchange', tryLink);

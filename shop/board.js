@@ -54,7 +54,7 @@
        <div class="ba-s">遊戲裡遇到的理財難題，書裡都有完整的故事。</div><button class="btn" id="baBtn">📚 看看全套 6 輯</button>`
     : `<div class="ba-k">財商漫畫《喵喵鎮理財冒險》全 6 輯${onSale ? '' : '<i>即將上市</i>'}</div>
        <div class="ba-t">買一本書，解鎖整個喵喵鎮！</div>
-       <div class="ba-s">路邊攤免費玩。任何一輯在手，小店、餐廳、大飯店到連鎖集團<b>全部開放</b>——<br>書裡讀懂理財，遊戲裡當老闆實戰。</div>
+       <div class="ba-s">路邊攤、小店免費玩。任何一輯在手，餐廳、大飯店到連鎖集團<b>全部開放</b>——<br>書裡讀懂理財，遊戲裡當老闆實戰。</div>
        <button class="btn" id="baBtn">📚 看看這套書</button>`;
   const css = document.createElement('style');
   css.textContent = `#bookAd{position:absolute;right:12px;top:62px;width:300px;margin:0!important;z-index:2;background:rgba(255,248,236,.96)!important;border:3px solid #ffc93c;border-radius:20px!important;padding:10px 14px 12px!important;box-shadow:0 6px 0 rgba(74,58,48,.18);text-align:center}
