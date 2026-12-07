@@ -112,7 +112,7 @@ footer{text-align:center;padding:26px 0 40px;opacity:.65;font-size:14px}
 
 .board{margin:22px auto 0;max-width:760px;background:#fff;border:3px solid var(--ink);border-radius:20px;padding:16px 18px;text-align:center;box-shadow:0 6px 0 var(--ink)}
 .board h2{margin:0 0 10px;font-size:22px}.board .nums{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.board .nums div{flex:1 1 150px;background:var(--cream);border-radius:14px;padding:10px 6px}
+.board .nums div{flex:1 1 120px;background:var(--cream);border-radius:14px;padding:10px 6px}
 .board b{display:block;font-size:34px;line-height:1.1;font-variant-numeric:tabular-nums}.board small{font-size:14px;opacity:.75}
 .board .big b{color:var(--or);font-size:42px}
 
@@ -205,11 +205,12 @@ document.addEventListener('DOMContentLoaded',function(){var st=document.querySel
  <div class="big"><b id="bdTotal">…</b><small>總瀏覽人次</small></div>
  <div><b id="bdSite">…</b><small>📖 看成語故事</small></div>
  <div><b id="bdGame">…</b><small>🎮 玩成語遊戲</small></div>
+ <div><b id="bdShop">…</b><small>💰 玩財商遊戲</small></div>
  <div><b id="bdHome">…</b><small>🏠 這個首頁</small></div></div>
  <div style="font-size:13px;opacity:.65;margin-top:8px">謝謝每一位來找斑斑玩的朋友！</div></div>
 <script>(function(){var C='https://chengyu.goatcounter.com/counter/',g=function(p){return fetch(C+encodeURIComponent(p)+'.json').then(function(r){return r.ok?r.json():{count:'0'}}).then(function(d){return parseInt(String(d.count).replace(/\D/g,''))||0}).catch(function(){return null})};
-Promise.all([g('TOTAL'),g('/chengyu-game/'),g('/chengyu-game/promo/'),g('/')]).then(function(a){if(a[0]==null){document.getElementById('board').style.display='none';return}var f=function(n){return n.toLocaleString('zh-TW')};
-document.getElementById('bdHome').textContent=f(a[3]||0);document.getElementById('bdTotal').textContent=f(a[0]);document.getElementById('bdGame').textContent=f(a[1]||0);document.getElementById('bdSite').textContent=f(Math.max(0,a[0]-(a[1]||0)-(a[2]||0)))})})();</script>
+Promise.all([g('TOTAL'),g('/chengyu-game/'),g('/chengyu-game/promo/'),g('/'),g('/shop/')]).then(function(a){if(a[0]==null){document.getElementById('board').style.display='none';return}var f=function(n){return n.toLocaleString('zh-TW')};
+document.getElementById('bdHome').textContent=f(a[3]||0);document.getElementById('bdTotal').textContent=f(a[0]);document.getElementById('bdGame').textContent=f(a[1]||0);document.getElementById('bdShop').textContent=f(a[4]||0);document.getElementById('bdSite').textContent=f(Math.max(0,a[0]-(a[1]||0)-(a[2]||0)-(a[4]||0)))})})();</script>
 <section id="news" style="padding-bottom:10px">
  <div class="ttlw"><img class="stk r" src="img/sticker_wave.webp" alt=""><h2 class="ttl">📣 斑斑<em>快報</em></h2></div>
  <p class="sub">最新消息都在這裡！</p>
