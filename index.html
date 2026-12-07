@@ -158,6 +158,7 @@ footer{text-align:center;padding:26px 0 40px;opacity:.65;font-size:14px}
 .songs{display:flex;flex-wrap:wrap;gap:10px}
 .sg{font:inherit;font-size:17px;cursor:pointer;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:999px;padding:8px 16px;box-shadow:0 4px 0 #0005}
 .sg.on{background:var(--yl)}
+.xact{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.xact a{text-decoration:none;color:var(--ink);background:var(--yl);border:3px solid var(--ink);border-radius:14px;padding:6px 12px;font-size:16px;box-shadow:0 4px 0 #0005}.xact a:hover{transform:translateY(-2px)}
 .giftfx{position:fixed;z-index:30;pointer-events:none;font-size:26px;animation:gfall 1.6s ease-in forwards}
 @keyframes gfall{from{transform:translate(0,0) rotate(0);opacity:1}to{transform:translate(var(--dx),160px) rotate(var(--r));opacity:0}}
 @media(max-width:820px){.xbox{grid-template-columns:1fr}.xbox .cov{max-width:240px;margin:0 auto}.adv{grid-template-columns:repeat(9,1fr)}}
@@ -221,8 +222,9 @@ document.getElementById('bdHome').textContent=f(a[3]||0);document.getElementById
  <div><h2>🎄 斑斑的聖誕小站</h2>
   <div class="xcd">距離聖誕節還有 <b id="xcdN">…</b> 天</div>
   <div class="adv" id="adv" aria-hidden="true"></div>
-  <p>斑斑存了好久的零用錢，親手做卡片送給朋友。一起來聽<b>《斑斑的聖誕禮物》</b>！</p>
-  <div class="songs"><button class="sg" data-src="audio/bgm_zh.mp3">▶ 中文版</button><button class="sg" data-src="audio/bgm_en.mp3">▶ 英文版</button><button class="sg" data-src="audio/xmas_bgm.mp3">▶ 喵喵鎮的聖誕夜（輕音樂）</button></div>
+  <p>斑斑存了好久的零用錢，親手做卡片送給朋友。一起來聽<b>《斑斑的聖誕禮物》</b>，也來做一張自己的聖誕卡！</p>
+  <div class="songs"><button class="sg" data-src="audio/bgm_zh.mp3">▶ 中文版</button><button class="sg" data-src="audio/bgm_en.mp3">▶ 英文版</button><button class="sg" data-src="audio/xc_jingle.mp3">▶ 叮叮噹</button></div>
+  <div class="xact"><a href="xmas/#music">🎶 聖誕點唱機（11 首）</a><a href="xmas/#card">💌 做斑斑聖誕卡</a><a href="xmas/#wish">🧦 聖誕許願襪</a><a href="xmas/#quiz">❓ 聖誕成語猜謎</a></div>
  </div></div></section>
 <section id="play">
  <div class="ttlw"><img class="stk l" src="img/sticker_game.webp" alt=""><h2 class="ttl">今天想<em>玩什麼</em>？</h2><img class="stk r" src="img/sticker_read.webp" alt=""></div>
@@ -308,7 +310,7 @@ document.getElementById('bdHome').textContent=f(a[3]||0);document.getElementById
 <button class="snd" id="snd" title="打開音樂" aria-label="音樂開關"><b>🔇</b><span>聽音樂</span></button>
 <footer>© 2026 斑斑工作室 · Dr. Yuan</footer>
 <script>
-/* 2026-12-02：音樂改成《斑斑的聖誕禮物》英文版、中文版輪流播（英文先）；2026-12-06：聖誕期間先播輕音樂《喵喵鎮的聖誕夜》再接兩首歌 */const BGMS=window.FEST==='xmas'?['audio/xmas_bgm.mp3','audio/bgm_en.mp3','audio/bgm_zh.mp3']:['audio/bgm_en.mp3','audio/bgm_zh.mp3'];let bgi=0;const bgm=new Audio(BGMS[0]);bgm.volume=.35;bgm.addEventListener('ended',()=>{bgi=(bgi+1)%BGMS.length;bgm.src=BGMS[bgi];bgm.play().catch(()=>{})});const pop=new Audio('audio/pop.mp3');pop.volume=.5;let snd=false;
+/* 2026-12-02：音樂改成《斑斑的聖誕禮物》英文版、中文版輪流播（英文先）；2026-12-06：聖誕期間先播輕音樂《喵喵鎮的聖誕夜》再接兩首歌；2026-12-07：穿插經典聖誕歌 */const BGMS=window.FEST==='xmas'?['audio/xmas_bgm.mp3','audio/xc_jingle.mp3','audio/bgm_en.mp3','audio/xc_wish.mp3','audio/xc_silent.mp3','audio/bgm_zh.mp3','audio/xc_deck.mp3','audio/xc_joy.mp3']:['audio/bgm_en.mp3','audio/bgm_zh.mp3'];let bgi=0;const bgm=new Audio(BGMS[0]);bgm.volume=.35;bgm.addEventListener('ended',()=>{bgi=(bgi+1)%BGMS.length;bgm.src=BGMS[bgi];bgm.play().catch(()=>{})});const pop=new Audio('audio/pop.mp3');pop.volume=.5;let snd=false;
 const sb=document.getElementById('snd');let off=false;try{off=localStorage.getItem('bbsnd')==='off'}catch(e){}
 function setSnd(v){snd=v;sb.classList.toggle('on',v);sb.innerHTML=v?'<b>🎵</b><span>音樂開</span>':'<b>🔇</b><span>聽音樂</span>';sb.title=v?'關掉音樂':'打開音樂';v?bgm.play().catch(()=>{}):bgm.pause()}
 sb.onclick=e=>{e.stopPropagation();setSnd(!snd);try{localStorage.setItem('bbsnd',snd?'on':'off')}catch(e){}};
