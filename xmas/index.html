@@ -234,8 +234,8 @@ footer{color:#fff;opacity:.85;text-align:center;padding:20px 0 40px;font-size:14
 
 /* ---------- 點唱機 ---------- */
 var SONGS=[
- ['🕯️','平安夜（斑斑合唱版）','Silent Night・經典旋律','../audio/cl_silent.mp3','經典'],
- ['🎵','平安夜（音樂盒版）','Silent Night・經典旋律','../audio/cl_silentbox.mp3','經典'],
+ ['🕯️','平安夜（鋼琴合唱版）','Silent Night・經典旋律','../audio/cl_silent.mp3?v=1208b','經典'],
+ ['🎵','平安夜（音樂盒版）','Silent Night・經典旋律','../audio/cl_silentbox.mp3?v=1208b','經典'],
  ['❄️','燭光雪夜','Candlelit Snow・英文歌','../audio/gm_silent1.mp3','新歌'],
  ['⛄','斑斑的下雪聖誕','Banban\'s Snowy Christmas・英文歌','../audio/gm_snowy.mp3','新歌'],
  ['🔔','雪橇鈴搖擺','Sleigh Bell Swing・英文歌','../audio/gm_jingle.mp3','新歌'],
@@ -247,17 +247,17 @@ var SONGS=[
  ['🛷','雪橇飛越喵喵鎮','Sleigh Ride over Meow Town・純音樂','../audio/gm_sleigh.mp3','新歌'],
  ['🔥','壁爐邊的雪夜','Snowy Night by the Fireplace・純音樂','../audio/gm_fireplace.mp3','新歌'],
  ['🎶','雪夜音樂盒','Snowy Lullaby Music Box・純音樂','../audio/gm_silentbox.mp3','新歌'],
- ['🔔','叮叮噹','Jingle Bells・經典旋律','../audio/cl_jingle.mp3','經典'],
- ['🎅','祝你聖誕快樂','We Wish You a Merry Christmas・經典旋律','../audio/cl_wish.mp3','經典'],
- ['🎁','佈置大廳','Deck the Halls・經典旋律','../audio/cl_deck.mp3','經典'],
- ['🎉','普世歡騰','Joy to the World・經典旋律','../audio/cl_joy.mp3','經典'],
- ['🌟','第一個聖誕','The First Noel・經典旋律','../audio/cl_noel.mp3','經典'],
- ['👼','天使歌唱','Hark! The Herald Angels Sing・經典旋律','../audio/cl_hark.mp3','經典'],
+ ['🔔','叮叮噹','Jingle Bells・經典旋律','../audio/cl_jingle.mp3?v=1208b','經典'],
+ ['🎅','祝你聖誕快樂','We Wish You a Merry Christmas・經典旋律','../audio/cl_wish.mp3?v=1208b','經典'],
+ ['🎁','佈置大廳','Deck the Halls・經典旋律','../audio/cl_deck.mp3?v=1208b','經典'],
+ ['🎉','普世歡騰','Joy to the World・經典旋律','../audio/cl_joy.mp3?v=1208b','經典'],
+ ['🌟','第一個聖誕','The First Noel・經典旋律','../audio/cl_noel.mp3?v=1208b','經典'],
+ ['👼','天使歌唱','Hark! The Herald Angels Sing・經典旋律','../audio/cl_hark.mp3?v=1208b','經典'],
  ['🎄','斑斑的聖誕禮物（中文版）','斑斑工作室原創','../audio/bgm_zh.mp3','原創'],
  ['🎄',"Banban's Christmas Gift（英文版）",'斑斑工作室原創','../audio/bgm_en.mp3','原創'],
  ['🌙','喵喵鎮的聖誕夜','斑斑工作室原創輕音樂','../audio/xmas_bgm.mp3','原創'],
  ['🥂','舉杯迎新年','Raise a Cup・英文歌（跨年）','../audio/gm_cup.mp3','新歌'],
- ['🥂','友誼萬歲（跨年）','Auld Lang Syne・經典旋律','../audio/cl_auld.mp3','經典']];
+ ['🥂','友誼萬歲（跨年）','Auld Lang Syne・經典旋律','../audio/cl_auld.mp3?v=1208b','經典']];
 (function(){var L=document.getElementById('list'),au=new Audio(),cur=-1,shuf=false;au.preload='none';
  SONGS.forEach(function(s,i){var li=document.createElement('li');li.innerHTML='<span class="n">'+s[0]+'</span><span>'+s[1]+'<span class="tag'+(s[4]==='經典'?' tc':s[4]==='原創'?' to':'')+'">'+s[4]+'</span><small>'+s[2]+'</small></span>';li.onclick=function(){play(i)};L.appendChild(li)});
  function ui(){[].forEach.call(L.children,function(li,i){li.classList.toggle('cur',i===cur)});document.getElementById('now').textContent=cur<0?'按 ▶ 開始播放':SONGS[cur][0]+' '+SONGS[cur][1];
@@ -402,7 +402,7 @@ var SONGS=[
  {e:'😆',t:'聖誕笑話',h:'問：雪人最怕什麼？<br><br><b>答：夏天和吹風機！</b> ☀️💨'},
  {e:'🖼',t:'手機桌布：斑斑的聖誕夜',h:'<img src="wp/wp1.jpg" alt="斑斑聖誕手機桌布"><br><a class="btn gr" href="wp/wp1.jpg" download="斑斑聖誕桌布1.jpg">⬇ 下載桌布</a>'},
  {e:'🎁',t:'成語：禮尚往來',h:'<div class="big">禮尚往來</div>收到別人的禮物，也回送禮物表達心意。<br><br>🐱 斑斑：飛飛姊姊送我圍巾，我要畫一張卡片送她！'},
- {e:'🕯️',t:'今天的歌：平安夜',h:'今天送你一首<b>平安夜（斑斑合唱版）</b>，晚上睡前聽最適合了。<br><br><button class="btn red" data-song="cl_silent">▶ 播放平安夜</button>'},
+ {e:'🕯️',t:'今天的歌：平安夜',h:'今天送你一首<b>平安夜（鋼琴合唱版）</b>，晚上睡前聽最適合了。<br><br><button class="btn red" data-song="cl_silent">▶ 播放平安夜</button>'},
  {e:'🧹',t:'今天的小任務',h:'今天幫家人做一件小事：擺碗筷、倒垃圾、幫忙摺衣服都可以。<br><br>🐱 斑斑：這是<b>不用花錢</b>，卻讓人最開心的禮物！'},
  {e:'🤔',t:'需要還是想要？',h:'買東西前，斑斑都會先問自己：這是我<b>「需要」</b>的，還是<b>「想要」</b>的？<br><br>想要的東西沒有不好，只是可以等一等、存一存再買。<br><br><a class="btn gr" href="#wish" data-close>🧦 去許願襪算算看</a>'},
  {e:'❄️',t:'成語：冰天雪地',h:'<div class="big">冰天雪地</div>到處都是冰和雪，形容天氣非常寒冷。<br><br>🐱 斑斑：冰天雪地的早上，最想躲在被窩裡！'},
