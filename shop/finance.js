@@ -99,7 +99,7 @@ const LOSS={typhoon:{ins:'storm',msg:'颱風把招牌和遮雨棚吹壞了',k:1}
 const CROPLOSS={typhoon:'颱風吹倒了田裡的作物',flood:'淹水泡壞了田裡的作物',frost:'寒害凍壞了田裡的作物',drought:'乾旱讓田裡的作物枯萎了',coldwave:'寒流凍傷了田裡的作物'};
 const RISK=['🟢 幾乎不會賠','🟢 低風險','🟡 中風險','🔴 高風險'];
 const RLAB=r=>`<span style="font-size:12px;font-weight:900">${RISK[r]||''}</span>`;
-const MOVE={boom:{all:6,s_lux:10},recession:{all:-5},stockcrash:{all:-13,s_tech:-20,s_semi:-18,s_game:-16},rateup:{BANK:5,all:-3,house:-4,s_build:-6},ratedown:{all:3,house:5,s_build:6},inflation:{house:5,MEOW:2},deflation:{house:-3,all:-2},
+const MOVE={fincrisis:{all:-25,BANK:-30,house:-10},covid:{all:-15,HOSP:15,s_tech:8,s_air:-25,FISH:-12},boom:{all:6,s_lux:10},recession:{all:-5},stockcrash:{all:-13,s_tech:-20,s_semi:-18,s_game:-16},rateup:{BANK:5,all:-3,house:-4,s_build:-6},ratedown:{all:3,house:5,s_build:6},inflation:{house:5,MEOW:2},deflation:{house:-3,all:-2},
   oil:{FISH:-8,MEOW:-3,s_energy:9,s_air:-9,s_transport:-5,s_auto:6},oildown:{FISH:6,s_energy:-7,s_air:7,s_transport:4},tourist:{FISH:5,MEOW:3,s_air:7,s_lux:6},cruise:{FISH:6,s_lux:4},visafree:{FISH:4,s_air:6},vouchers:{all:3},subsidy:{},layoff:{all:-3},newfactory:{YARN:6,all:1},
   ai:{s_tech:12,s_semi:9},smartfarm:{YARN:5,MEOW:2},electric:{POWR:5},blackout:{POWR:-7},quake:{all:-4,house:-3},typhoon:{MEOW:-3,FISH:-3},canal:{FISH:-9},portstrike:{FISH:-7},
   fxup:{FISH:-3,MEOW:2},fxdown:{FISH:4,MEOW:-2},tariffdown:{MEOW:3},foodscandal:{MEOW:-6},birdflu:{MEOW:-4},housing:{house:4,s_build:6},rentup:{house:6,s_build:3},mrt:{house:7,s_build:5,BUS:-3},bonus:{all:3},

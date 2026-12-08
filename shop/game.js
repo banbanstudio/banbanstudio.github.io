@@ -17,6 +17,10 @@ const IT = {
   wool:{n:'羊毛',e:'🧶',sell:40},alpacawool:{n:'羊駝毛',e:'☁️',sell:90},silk:{n:'蠶絲',e:'🎀',sell:130}
 };
 const CROPS=Object.keys(IT).filter(k=>IT[k].seed), MARKET=Object.keys(IT).filter(k=>IT[k].p);
+/* 2026-12-08：每天的房租水電（固定成本），依店面等級 */
+const RENT=[0,10,40,120,250,450,700,1000,1500,2200,3000];
+/* 市場分區：依食材種類，而不是依等級 */
+const MKT_SEC=[['🥚 蛋・奶',['egg','milk','duckegg','goatmilk','quailegg','cheese']],['🧂 雜貨・調味',['flour','soy','sugar','honey']],['🥩 肉舖',['pork','beef','chicken','duck']],['🐟 魚市',['fish','shrimp']]];
 const ANI = {hen:{n:'母雞',e:'🐔',buy:80,feed:'corn',make:'egg',y:3,t:20,tier:2},cow:{n:'乳牛',e:'🐄',buy:240,feed:'cabbage',make:'milk',y:3,t:30,tier:3},
   /* 2026-11-28 擴充到 10 種：只產蛋、奶、蜜、毛，不宰殺 */
   duck:{n:'鴨子',e:'🦆',buy:120,feed:'rice',make:'duckegg',y:3,t:22,tier:2},goat:{n:'山羊',e:'🐐',buy:180,feed:'carrot',make:'goatmilk',y:3,t:25,tier:2},
@@ -150,13 +154,17 @@ const VEG=['carrot','cabbage','tomato','corn','potato','garlic','berry'];
 const GRP={_veg:VEG,_meat:['pork','beef','chicken','duck'],_sea:['fish','shrimp'],_imp:['beef','duck','shrimp','sugar']};
 function pickNews(){ S.seenNews=S.seenNews||[]; let ks=Object.keys(NEWS).filter(k=>(!NEWS[k].need||S.tier>=NEWS[k].need)&&!S.seenNews.includes(k)); if(!ks.length){S.seenNews=[];ks=Object.keys(NEWS).filter(k=>!NEWS[k].need||S.tier>=NEWS[k].need);} if(Math.random()<.2)return null; const k=R(ks); S.seenNews.push(k); return k; }
 const EV=()=>S.ev?NEWS[S.ev]:null;
+/* 2026-12-08：員工年資加薪（每做滿 30 天加薪 5%，最多 +50%）＋雇主負擔勞健保・勞退（約薪水的 19%） */
+const RAISE_DAYS=30, RAISE_PCT=.05, RAISE_MAX=10, INS_RATE=.19;
+const staffYears=k=>{const h=S.staff[k];if(!h)return 0;if(h.since==null)h.since=S.day;return Math.min(RAISE_MAX,Math.floor((S.day-h.since)/RAISE_DAYS));};
+const wageOf=k=>Math.round(STAFF[k].sal*(1+RAISE_PCT*staffYears(k)));
 const evMul=k=>evMul0(k)*(window.RISK?RISK.modMkt(k,!!IT[k].seed):1);
 function evMul0(k){ const e=EV(); if(!e||!e.p)return 1; if(e.p[k])return e.p[k]; for(const g in GRP){ if(e.p[g]&&GRP[g].includes(k))return e.p[g]; } if(IT[k].seed&&e.p._seed)return e.p._seed; if(IT[k].p&&e.p._mkt)return e.p._mkt; return 1; }
 const pr=k=>Math.ceil((IT[k].seed||IT[k].p)*disc()*evMul(k));
 function arrow(k){ const m=evMul(k); return m>1?` <span style="color:#d23c2e;font-weight:900">↑${Math.round((m-1)*100)}%</span>`:m<1?` <span style="color:#2f9e58;font-weight:900">↓${Math.round((1-m)*100)}%</span>`:''; }
 function newsAffects(e){ const out=[]; if(e.p)Object.entries(e.p).forEach(([k,m])=>{const nm={_seed:'所有種子',_mkt:'市場所有食材',_veg:'蔬菜',_meat:'肉類',_sea:'海鮮',_imp:'進口食材'}[k]||IT[k].e+IT[k].n; out.push(`${nm} ${m>1?'<b style="color:#d23c2e">漲 '+Math.round((m-1)*100)+'%</b>':'<b style="color:#2f9e58">降 '+Math.round((1-m)*100)+'%</b>'}`);});
   if(e.dem)Object.entries(e.dem).forEach(([k,m])=>{const nm=k==='hot'?'熱食':k==='cold'?'冷飲冰品':DI[k].e+DI[k].n; out.push(`${nm} ${m>1?'<b style="color:#2f9e58">更好賣</b>':'<b style="color:#d23c2e">不好賣</b>'}`);});
-  if(e.spawn)out.push(e.spawn<1?'客人<b style="color:#2f9e58">變多</b>':'客人<b style="color:#d23c2e">變少</b>'); if(e.tol)out.push(e.tol>0?'客人<b style="color:#2f9e58">比較能接受高價</b>':'客人<b style="color:#d23c2e">對價錢更敏感</b>');
+  if(e.spawn)out.push(e.spawn<1?'客人<b style="color:#2f9e58">變多</b>':'客人<b style="color:#d23c2e">變少</b>'); if(e.mod&&e.mod.days)out.push(`⏳ 影響會<b style="color:#d23c2e">持續 ${e.mod.days} 天</b>`); if(e.tol)out.push(e.tol>0?'客人<b style="color:#2f9e58">比較能接受高價</b>':'客人<b style="color:#d23c2e">對價錢更敏感</b>');
   if(e.sal)out.push('員工薪水 <b style="color:#d23c2e">增加 '+Math.round((e.sal-1)*100)+'%</b>'); if(e.cook)out.push(e.cook>1?'煮菜<b style="color:#d23c2e">變慢</b>':'煮菜<b style="color:#2f9e58">變快</b>'); if(e.int)out.push('存款日利率變成 <b>'+(e.int*100).toFixed(1)+'%</b>');
   if(e.gift)out.push('<b style="color:#2f9e58">獲得 $'+e.gift+'</b>'); if(e.lose)out.push('庫存損失：'+Object.keys(e.lose).map(k=>IT[k].e+IT[k].n).join('、')); if(e.biz)out.push('分店收入 <b style="color:#d23c2e">減少</b>'); if(e.rep)out.push('人氣 '+(e.rep>0?'<b style="color:#2f9e58">+'+e.rep+'</b>':'<b style="color:#d23c2e">'+e.rep+'</b>')); return out; }
 function newsStart(){ const e=EV(); if(!e)return; if(e.gift){S.coin+=e.gift;S.today.inc+=e.gift;} if(e.rep)S.rep=Math.max(0,S.rep+e.rep); if(e.lose)Object.entries(e.lose).forEach(([k,f])=>{if(S.stock[k])S.stock[k]=Math.floor(S.stock[k]*(1-f));}); save(); }
@@ -354,14 +362,14 @@ function renderBody(){
     b.querySelectorAll('[data-p]').forEach(el=>el.onclick=()=>{const k=el.dataset.p,st=Math.max(1,Math.round(DI[k].b*.05));S.price[k]=Math.max(5,Math.min(DI[k].b*3,S.price[k]+st*(+el.dataset.v)));A.sfx('click');save();renderBody();renderScene();});
   }
   if(TAB==='market'){
-    b.innerHTML=[1,2,3,4].map(tr=>{const ks=MARKET.filter(k=>IT[k].tier===tr);if(!ks.length)return '';return `<div class="sec">${['','雜貨攤','肉舖','魚市・雞肉','高級食材'][tr]} ${S.tier<tr?`🔒 ${TIERS[tr].n}開放`:''}</div><div class="mk">${ks.map(k=>{const g=IT[k],p=pr(k),lock=S.tier<tr;return `<div class="mkc" style="${lock?'opacity:.4':''}"><div class="e">${ICO.has(k)?ico(k,1):g.e}</div><b>${g.n}</b> $${p}${arrow(k)}<br><button class="buy" data-b="${k}" data-n="1" ${!lock&&S.coin>=p?'':'disabled'}>買1</button> <button class="buy" data-b="${k}" data-n="5" ${!lock&&S.coin>=p*5?'':'disabled'}>買5</button></div>`;}).join('')}</div>`;}).join('')+(S.staff.accountant?'<p style="font-size:13px;color:#2f9e58;font-weight:900">📒 會計小荳幫你殺價：全部 9 折！</p>':'');
+    b.innerHTML=MKT_SEC.map(([nm,ks0])=>{const ks=ks0.filter(k=>IT[k]&&IT[k].p);if(!ks.length)return '';return `<div class="sec">${nm}</div><div class="mk">${ks.map(k=>{const g=IT[k],p=pr(k),lock=S.tier<g.tier;return `<div class="mkc" style="${lock?'opacity:.4':''}"><div class="e">${(ICO.has(k)||NEWICO.has(k))?ico(k,1):g.e}</div><b>${g.n}</b> $${p}${arrow(k)}<br>${lock?`<small>🔒 ${TIERS[g.tier].n}開放</small>`:`<button class="buy" data-b="${k}" data-n="1" ${S.coin>=p?'':'disabled'}>買1</button> <button class="buy" data-b="${k}" data-n="5" ${S.coin>=p*5?'':'disabled'}>買5</button>`}</div>`;}).join('')}</div>`;}).join('')+(S.staff.accountant?'<p style="font-size:13px;color:#2f9e58;font-weight:900">📒 會計小荳幫你殺價：全部 9 折！</p>':'');
     b.querySelectorAll('.buy').forEach(el=>el.onclick=()=>{const k=el.dataset.b,n=+el.dataset.n,c=pr(k)*n;if(S.coin<c)return;spend(c,'mkt');S.stock[k]=(S.stock[k]||0)+n;A.sfx('coin');floatAt(el,'-$'+c,'#d23c2e');save();render();});
   }
   if(TAB==='staff'){
-    const sal=Object.keys(S.staff).reduce((s,k)=>s+STAFF[k].sal,0);
-    b.innerHTML=`<p style="margin:2px 0 8px;font-size:14px">員工會幫你自動做事，但<b>每天收店要付薪水</b>。現在每天薪水 <b>$${sal}</b>。付不出薪水，員工會不開心，兩天沒領就離職！</p>`+
+    const sal=Object.keys(S.staff).reduce((s,k)=>s+wageOf(k),0), insT=Math.round(sal*INS_RATE);
+    b.innerHTML=`<p style="margin:2px 0 8px;font-size:14px">員工會幫你自動做事，但<b>每天收店要付薪水</b>。現在每天薪水 <b>$${sal}</b>，另外老闆還要幫員工付<b>勞保、健保和勞退</b>（約薪水的 19%）<b>$${insT}</b>。員工每做滿 ${RAISE_DAYS} 天會<b>加薪 5%</b>。付不出薪水，員工會不開心，兩天沒領就離職！</p>`+
       Object.entries(STAFF).map(([k,s])=>{const h=S.staff[k],lock=S.tier<s.tier;const mood=h?(h.unpaid?'😟 上次沒領到薪水':'😊 認真工作中'):'';
-      return `<div class="staff ${lock?'lock':''}"><img src="img/${s.who}.webp?v=20261128b" ${FB(s.e)}><div><b>${s.n}</b> ${h?`<span>${mood}</span>`:''}<br><small>${s.role}</small><br><small>簽約金 $${s.hire}・日薪 $${s.sal}</small></div>
+      return `<div class="staff ${lock?'lock':''}"><img src="img/${s.who}.webp?v=20261128b" ${FB(s.e)}><div><b>${s.n}</b> ${h?`<span>${mood}</span>`:''}<br><small>${s.role}</small><br><small>簽約金 $${s.hire}・日薪 $${h?wageOf(k):s.sal}${h&&staffYears(k)?`（年資加薪 +${staffYears(k)*5}%）`:''}＋勞健保約 $${Math.round((h?wageOf(k):s.sal)*INS_RATE)}</small></div>
       ${h?`<button class="buy" style="background:#aaa" data-f="${k}">解雇</button>`:lock?`<small>🔒${TIERS[s.tier].n}</small>`:`<button class="buy" data-h="${k}" ${S.coin>=s.hire?'':'disabled'}>聘請</button>`}</div>`;}).join('');
     b.querySelectorAll('[data-h]').forEach(el=>el.onclick=()=>hire(el.dataset.h));
     b.querySelectorAll('[data-f]').forEach(el=>el.onclick=()=>{const k=el.dataset.f;delete S.staff[k];toast(`${STAFF[k].n.split(' ')[1]}離開了……`);save();render();});
@@ -410,8 +418,8 @@ function tossDish(i){ const d=S.shelf[i]; if(!d)return; const c=Math.round(dishC
     save(); render(); };
 }
 function toShelf(i,el){ if(S.shelf.length>=T().shelf){A.sfx('bad');if(el)toast('櫃台滿了！先賣給客人');return false;} const d=S.stoves[i].d; S.shelf.push(d); S.stoves[i]={}; A.sfx('ding'); chefAct('cheer'); if(el)flyTo(el,$('#counter'),DI[d].e); collect('d:'+d,DI[d].e+DI[d].n); save(); setTimeout(render,150); return true; }
-function hire(k){ const s=STAFF[k]; if(S.coin<s.hire)return; spend(s.hire,'inv'); S.staff[k]={unpaid:0}; Q=Q.filter(c=>c.k!==s.who); A.sfx('fanfare'); A.sfx('meow',MEOW[s.who]); collect('s:'+k,s.n); save(); render();
-  grandpa(`${s.n}加入了！🎉<br>${s.role}。<br>每天收店要付 <b>$${s.sal}</b> 薪水。員工會幫你賺更多錢，但薪水也是<b>成本</b>喔。`); }
+function hire(k){ const s=STAFF[k]; if(S.coin<s.hire)return; spend(s.hire,'inv'); S.staff[k]={unpaid:0,since:S.day}; Q=Q.filter(c=>c.k!==s.who); A.sfx('fanfare'); A.sfx('meow',MEOW[s.who]); collect('s:'+k,s.n); save(); render();
+  grandpa(`${s.n}加入了！🎉<br>${s.role}。<br>每天收店要付 <b>$${s.sal}</b> 薪水，另外還要幫他付<b>勞保、健保和勞退</b>約 <b>$${Math.round(s.sal*INS_RATE)}</b>。做滿 ${RAISE_DAYS} 天會加薪。員工會幫你賺更多錢，但薪水和保險也是<b>成本</b>喔。`); }
 
 let Q=[], SEATS=[], nextCust=now()+3;
 function spawnCust(){
@@ -471,8 +479,11 @@ function staffWork(){
 
 function endDay(){
   const td=S.today; let sal=0; const quit=[];
-  Object.keys(S.staff).forEach(k=>{const s=STAFF[k],ss=Math.round(s.sal*(S.staff.hr?.9:1)*((EV()&&EV().sal)||1)*(window.RISK?RISK.modP('wage'):1)); if(S.coin>=ss){S.coin-=ss;sal+=ss;S.staff[k].unpaid=0;} else {S.staff[k].unpaid++; if(S.staff[k].unpaid>=2)quit.push(k);} });
-  quit.forEach(k=>delete S.staff[k]); td.sal=sal;
+  let ins=0; const raised=[];
+  Object.keys(S.staff).forEach(k=>{const s=STAFF[k],y0=staffYears(k),ss=Math.round(wageOf(k)*(S.staff.hr?.9:1)*((EV()&&EV().sal)||1)*(window.RISK?RISK.modP('wage'):1)),bi=Math.round(ss*INS_RATE); if(S.coin>=ss+bi){S.coin-=ss+bi;sal+=ss;ins+=bi;S.staff[k].unpaid=0;} else {S.staff[k].unpaid++; if(S.staff[k].unpaid>=2)quit.push(k);}
+    const h=S.staff[k]; if(h&&y0<RAISE_MAX&&(S.day+1-h.since)%RAISE_DAYS===0&&S.day+1>h.since)raised.push(k); });
+  quit.forEach(k=>delete S.staff[k]); td.sal=sal; td.ins=ins;
+  if(raised.length)setTimeout(()=>{const t=setInterval(()=>{if(!document.querySelector('.modal,.cine')){clearInterval(t);grandpa(`🎉 ${raised.map(k=>STAFF[k].n).join('、')} 在店裡做滿 ${RAISE_DAYS} 天了，明天起<b>加薪 ${Math.round(RAISE_PCT*100)}%</b>！<br>💡 員工越做越熟練，老闆也要依<b>年資</b>調薪，才留得住好人才。`);}},500);},600);
   if(S.staff.guard&&(td.loss||0)>0){const back=Math.round(td.loss*.3);S.coin+=back;td.loss-=back;}
   const dlv=S.staff.delivery?Math.round((150+S.rep*.4)*S.tier*(1+S.tier/3)):0; S.coin+=dlv; td.dlv=dlv;
   const FN=FIN.endDay(); const di=0, li=0;
@@ -482,9 +493,10 @@ function endDay(){
   Object.keys(C0.subs).forEach(k=>{subInc+=Math.round((S.mkt&&S.mkt[k]?S.mkt[k].p:20)*SUBS[k].mult*.02);});
   S.coin+=ovInc+subInc;
   const adv=S.staff.advisor?Math.round(Math.max(0,Math.min(FIN.worth()*.001,300000))):0; S.coin+=adv; td.adv=adv;
-  S._pas=(FN.inc||0)+ovInc+subInc; S._exp=td.seed+td.mkt+td.sal+(FN.exp||0); /* 給結局「財務自由」判斷用 */
+  const rent=RENT[S.tier]||0; S.coin-=rent; td.rent=rent;
+  S._pas=(FN.inc||0)+ovInc+subInc; S._exp=td.seed+td.mkt+td.sal+(td.ins||0)+rent+(FN.exp||0); /* 給結局「財務自由」判斷用 */
   const rFee=window.RISK?RISK.fee():0; S.coin-=rFee;
-  let profit=td.inc+br+dlv+adv+FN.net+ovInc+subInc-rFee-td.seed-td.mkt-td.sal-td.inv-(td.loss||0);
+  let profit=td.inc+br+dlv+adv+FN.net+ovInc+subInc-rFee-td.seed-td.mkt-td.sal-(td.ins||0)-rent-td.inv-(td.loss||0);
   let divOut=0; if(C0.float&&profit>0){divOut=Math.round(profit*C0.float*.3);S.coin-=divOut;profit-=divOut;}
   S.stat.streak=(profit+td.inv)>0?(S.stat.streak||0)+1:0;
   S.stat.best=Math.max(S.stat.best,profit);
@@ -497,7 +509,7 @@ function endDay(){
   S.dayT=-1; save();
   const m=modal(`<h2>📒 第 ${S.day} 天 收店結算</h2>
     <table class="ledger"><tr><td>🍽️ 賣菜收入</td><td style="color:#2f9e58">+$${td.inc}</td></tr>${br?`<tr><td>🏪 分店收入（扣租金）</td><td style="color:#2f9e58">+$${br}</td></tr>`:''}${dlv?`<tr><td>🛵 外送收入</td><td style="color:#2f9e58">+$${dlv}</td></tr>`:''}${adv?`<tr><td>📈 理財顧問收益</td><td style="color:#2f9e58">+$${adv}</td></tr>`:''}${di?`<tr><td>🏦 存款利息</td><td style="color:#2f9e58">+$${di}</td></tr>`:''}
-    <tr><td>🌱 買種子</td><td style="color:#d23c2e">−$${td.seed}</td></tr><tr><td>🛒 買材料</td><td style="color:#d23c2e">−$${td.mkt}</td></tr><tr><td>👥 員工薪水</td><td style="color:#d23c2e">−$${td.sal}</td></tr>
+    <tr><td>🌱 買種子</td><td style="color:#d23c2e">−$${td.seed}</td></tr><tr><td>🛒 買材料</td><td style="color:#d23c2e">−$${td.mkt}</td></tr><tr><td>👥 員工薪水</td><td style="color:#d23c2e">−$${td.sal}</td></tr>${td.ins?`<tr><td>🏥 勞健保・勞退（老闆負擔）</td><td style="color:#d23c2e">−$${td.ins}</td></tr>`:''}${td.rent?`<tr><td>🏠 房租・水電（固定成本）</td><td style="color:#d23c2e">−$${td.rent}</td></tr>`:''}
     <tr><td>🏗️ 投資（升級、設備、動物、裝潢、聘人）</td><td style="color:#d23c2e">−$${td.inv}</td></tr>${li?`<tr><td>🏦 貸款利息</td><td style="color:#d23c2e">−$${li}</td></tr>`:''}
     ${td.loss?`<tr><td>💥 災害、經營危機的損失（扣掉保險理賠）</td><td style="color:#d23c2e">−$${td.loss}</td></tr>`:''}${td.waste?`<tr><td>🗑️ 丟掉的菜（浪費的材料成本，已算在上面的種子、材料裡）</td><td style="color:#b0652a">$${td.waste}</td></tr>`:''}${FN.rows?`<tr><td colspan="2" style="background:#f4f8ff;font-weight:900">💼 理財收支</td></tr>${FN.rows}`:''}${ovInc?`<tr><td>🌏 海外分店（${ovRows.join('、')}）</td><td style="color:#2f9e58">+$${ovInc}</td></tr>`:''}${subInc?`<tr><td>🏛️ 子公司上繳獲利</td><td style="color:#2f9e58">+$${subInc}</td></tr>`:''}${rFee?`<tr><td>${rFee>0?'⚠️ 經營危機的額外支出（加租等）':'📝 合約固定收入'}</td><td style="color:${rFee>0?'#d23c2e':'#2f9e58'}">${rFee>0?'−':'+'}$${Math.abs(rFee)}</td></tr>`:''}${divOut?`<tr><td>🧾 發股利給外部股東（持股 ${Math.round(C0.float*100)}%）</td><td style="color:#d23c2e">−$${divOut}</td></tr>`:''}
     <tr class="sum"><td>今天${profit>=0?'賺了':'虧了'}</td><td style="color:${profit>=0?'#2f9e58':'#d23c2e'}">${profit>=0?'+':''}$${profit}</td></tr></table>
@@ -507,7 +519,7 @@ function endDay(){
     <p style="font-weight:900;text-align:center">明天天氣：${WX[wx].e} ${WX[wx].n}——${WX[wx].d}</p>${fc?`<div class="speech" style="background:#fff3c4">📢 <b>新聞快報</b>：${fc}<br><small>提早準備的老闆，就能賺到這波！</small></div>`:''}<div class="row"><button class="btn red" id="nx">開始第 ${S.day+1} 天 ☀️</button></div>`);
   A.sfx('fanfare');
   m.onclick=null;
-  m.querySelector('#nx').onclick=()=>{m.remove();S.day++;S.dayT=0;S.wx=wx;S.ev=nx;S.today={inc:0,seed:0,mkt:0,sal:0,inv:0,int:0,br:0,loss:0};newsStart();FIN.onNews();save();render();if(S.ev)setTimeout(paper,300);FIN.popNews();if(window.RISK)RISK.start();};
+  m.querySelector('#nx').onclick=()=>{m.remove();S.day++;S.dayT=0;S.wx=wx;S.ev=nx;S.today={inc:0,seed:0,mkt:0,sal:0,inv:0,int:0,br:0,loss:0};if(S.ev&&NEWS[S.ev].mod){const md=Object.assign({},NEWS[S.ev].mod);md.until=S.day+(md.days||1)-1;delete md.days;S.mods=(S.mods||[]).concat(md);}newsStart();FIN.onNews();save();render();if(S.ev)setTimeout(paper,300);FIN.popNews();if(window.RISK)RISK.start();};
 }
 
 $('#bUp').onclick=()=>{
@@ -543,7 +555,7 @@ $('#bNews').onclick=()=>paper();
 $('#bBank').onclick=()=>FIN.open('save');
 $('#bLedger').onclick=()=>{ const td=S.today;
   modal(`<span class="x">✕</span><h2>📒 帳本</h2><p style="margin:0 0 6px">今天到目前：收入 <b style="color:#2f9e58">$${td.inc}</b>　支出 <b style="color:#d23c2e">$${td.seed+td.mkt+td.inv}</b>（薪水收店時付）${td.waste?`<br>🗑️ 今天丟掉的菜，浪費了約 <b style="color:#b0652a">$${td.waste}</b> 的材料成本`:''}</p>
-  <table class="ledger"><tr><td><b>天</b></td><td><b>收入</b></td><td><b>成本＋投資</b></td><td><b>薪水</b></td><td><b>淨利</b></td></tr>${S.hist.map(h=>`<tr><td>第${h.day}天</td><td>$${h.inc+(h.br||0)}</td><td>$${h.seed+h.mkt+h.inv}</td><td>$${h.sal}</td><td style="color:${h.profit>=0?'#2f9e58':'#d23c2e'}">${h.profit}</td></tr>`).join('')||'<tr><td colspan="5">還沒有過完一天</td></tr>'}</table>`); };
+  <table class="ledger"><tr><td><b>天</b></td><td><b>收入</b></td><td><b>成本＋投資＋房租</b></td><td><b>薪水＋勞健保</b></td><td><b>淨利</b></td></tr>${S.hist.map(h=>`<tr><td>第${h.day}天</td><td>$${h.inc+(h.br||0)}</td><td>$${h.seed+h.mkt+h.inv+(h.rent||0)}</td><td>$${h.sal+(h.ins||0)}</td><td style="color:${h.profit>=0?'#2f9e58':'#d23c2e'}">${h.profit}</td></tr>`).join('')||'<tr><td colspan="5">還沒有過完一天</td></tr>'}</table>`); };
 const qp=q=>({t6:S.tier,t8:S.tier,t9:S.tier,t10:S.tier,save1:(S.fin&&(S.fin.cur||S.fin.td.length))?1:0,ins1:(S.fin&&Object.values(S.fin.ins).some(Boolean))?1:0,stock1:S.stat.stock||0,kinds:window.FIN?FIN.kinds():0,worth:window.FIN&&S.fin?FIN.worth():0,harv:S.stat.harv,sell:S.stat.sell,sell2:S.stat.sell,t2:S.tier,t3:S.tier,t4:S.tier,hire:Object.keys(S.staff).length,fox:S.stat.fox,profit:S.stat.best,br:S.branches})[q.k]||0;
 $('#bQuest').onclick=()=>{ const list=QUESTS.filter(q=>!S.qdone[q.k]).slice(0,3);
   const m=modal(`<span class="x">✕</span><h2>📋 任務</h2>${list.map(q=>{const p=Math.max(0,Math.min(q.g,qp(q)));return `<div class="quest"><b style="min-width:140px">${q.n}</b><div class="pb"><i style="width:${p/q.g*100}%"></i></div>${p>=q.g?`<button class="buy" data-q="${q.k}">領$${q.r}</button>`:`<small>🎁$${q.r}</small>`}</div>`;}).join('')||'<p>全部完成！🎉</p>'}`);
