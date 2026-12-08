@@ -1,0 +1,12 @@
+/* 2026-12-08 小店長聖誕限定活動：12/1～1/1 下雪、聖誕限定料理、活動說明 */
+(function(){
+ if(typeof XMAS!=='function'||!XMAS())return;
+ var st=document.createElement('style');st.textContent='#xsnow{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:4}#xsnow i{position:absolute;top:-16px;color:#fff;font-style:normal;text-shadow:0 0 3px #0003;animation:xfall linear infinite}@keyframes xfall{to{transform:translateY(110vh) rotate(300deg)}}.xbtn{background:#d7263d!important;color:#fff!important}.xlist{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.xlist div{background:#fff;border:2px solid #3a2e26;border-radius:12px;padding:8px;text-align:center;font-size:14px}.xlist .xbg{font-size:34px;line-height:1.3}.xlist .xbg img{width:48px;height:48px}';document.head.appendChild(st);
+ var sc=document.getElementById('scene');
+ if(sc&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var w=document.createElement('div');w.id='xsnow';var h='';for(var i=0;i<22;i++)h+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;font-size:'+(8+Math.random()*12|0)+'px;animation-duration:'+(7+Math.random()*8).toFixed(1)+'s;animation-delay:-'+(Math.random()*12).toFixed(1)+'s">❄</i>';w.innerHTML=h;if(getComputedStyle(sc).position==='static')sc.style.position='relative';sc.appendChild(w);}
+ function show(){var ds=Object.keys(DI).filter(function(d){return DI[d].xmas});
+  var m=modal('<button class="x">✕</button><h2 style="margin:0 0 6px">🎄 喵喵鎮聖誕節活動</h2><p style="margin:0">12 月 1 日到 1 月 1 日，喵喵鎮下雪了！廚房多了 <b>4 道聖誕限定料理</b>，客人特別愛點，趁節日多賺一點吧！</p><div class="xlist">'+ds.map(function(d){var D=DI[d];return '<div><div class="xbg">'+D.e+'</div><b>'+D.n+'</b><br>'+Object.keys(D.in).map(function(i){return IT[i].n}).join('＋')+'<br>'+(D.tier>1?'（'+TIERS[D.tier].n+'起）':'（路邊攤就能做）')+'</div>'}).join('')+'</div><p style="font-size:14px;margin:0 0 8px">💡 理財小提醒：節日生意好，記得算算<b>成本</b>，價錢訂得合理，才是真的賺到！</p><div class="row"><a class="btn red" href="../xmas/" target="_blank" rel="noopener">去斑斑的聖誕小站玩 🎁</a></div>');
+  try{gcEvent('小店長/聖誕活動')}catch(e){}}
+ var hud=document.querySelector('.hud .grow');if(hud){var b=document.createElement('button');b.className='ibtn xbtn';b.textContent='🎄 聖誕活動';b.onclick=show;hud.parentNode.insertBefore(b,hud.nextSibling);}
+ setTimeout(function(){try{var k='mmz_xmas_seen',d=new Date().toDateString();if(localStorage.getItem(k)===d)return;if(document.querySelector('.modal')||typeof S==='undefined'||S.day<2)return;localStorage.setItem(k,d);show()}catch(e){}},3000);
+})();

@@ -222,9 +222,9 @@ document.getElementById('bdHome').textContent=f(a[3]||0);document.getElementById
  <div><h2>🎄 斑斑的聖誕小站</h2>
   <div class="xcd">距離聖誕節還有 <b id="xcdN">…</b> 天</div>
   <div class="adv" id="adv" aria-hidden="true"></div>
-  <p>斑斑存了好久的零用錢，親手做卡片送給朋友。一起來聽<b>《斑斑的聖誕禮物》</b>，也來做一張自己的聖誕卡！</p>
+  <p>每天點一格小日曆，打開斑斑準備的聖誕禮物！還有 24 首聖誕歌、做聖誕卡、斑斑換裝、著色頁和成語短片。</p>
   <div class="songs"><button class="sg" data-src="audio/bgm_zh.mp3">▶ 中文版</button><button class="sg" data-src="audio/bgm_en.mp3">▶ 英文版</button><button class="sg" data-src="audio/xc_jingle.mp3">▶ 叮叮噹</button></div>
-  <div class="xact"><a href="xmas/#music">🎶 聖誕點唱機（11 首）</a><a href="xmas/#card">💌 做斑斑聖誕卡</a><a href="xmas/#wish">🧦 聖誕許願襪</a><a href="xmas/#quiz">❓ 聖誕成語猜謎</a></div>
+  <div class="xact"><a href="xmas/#advent">🎁 今天的禮物</a><a href="xmas/#music">🎶 聖誕點唱機（24 首）</a><a href="xmas/#card">💌 做聖誕卡</a><a href="xmas/#dress">🎅 斑斑換裝</a><a href="xmas/#color">🖍 著色頁</a><a href="xmas/#video">🎬 成語短片</a><a href="xmas/#wish">🧦 許願襪</a><a href="xmas/#quiz">❓ 成語猜謎</a><a href="shop/">🍪 小店長聖誕活動</a></div>
  </div></div></section>
 <section id="play">
  <div class="ttlw"><img class="stk l" src="img/sticker_game.webp" alt=""><h2 class="ttl">今天想<em>玩什麼</em>？</h2><img class="stk r" src="img/sticker_read.webp" alt=""></div>
@@ -349,7 +349,7 @@ if(location.hash==='#teaser')setTimeout(open,600);})();
  if(window.FEST!=='xmas')return;
  var t=new Date(d.getFullYear(),11,25),n=Math.max(0,Math.ceil((t-new Date(d.getFullYear(),m-1,day))/864e5));
  document.getElementById('xcdN').textContent=n;if(n===0)document.querySelector('.xcd').innerHTML='🎁 今天是聖誕節！聖誕快樂！';
- var a='';for(var k=1;k<=25;k++){a+='<i class="'+(k<day?'on':k===day?'today':'')+'">'+(k===25?'🎄':k<day?'★':k)+'</i>'}document.getElementById('adv').innerHTML=a;
+ var a='';for(var k=1;k<=25;k++){a+='<i class="'+(k<day?'on':k===day?'today':'')+'">'+(k===25?'🎄':k<day?'★':k)+'</i>'}document.getElementById('adv').innerHTML=a;var av=document.getElementById('adv');av.style.cursor='pointer';av.removeAttribute('aria-hidden');av.title='點一下打開今天的禮物';av.onclick=function(){location.href='xmas/#advent'};
  var cur=null,cb=null;document.querySelectorAll('.sg').forEach(function(b){var lbl=b.textContent;b.dataset.l=lbl;b.onclick=function(){
   if(cb===b&&cur&&!cur.paused){cur.pause();b.classList.remove('on');b.textContent=lbl;return}
   if(cur){cur.pause();cb.classList.remove('on');cb.textContent=cb.dataset.l}
