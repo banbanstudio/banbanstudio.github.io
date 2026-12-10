@@ -1,4 +1,4 @@
-// 喵喵鎮小店長｜開始畫面的「人次看板」與斑斑工作室連結（2026-12-02）
+// 喵喵鎮小店長｜開始畫面的「人次看板」與斑斑工作室連結（2026-12-02）；2026-12-10 加成語闖關遊戲連結
 // 人次＝GoatCounter 記到的 /shop/ 頁面瀏覽次數（不放 cookie、不辨識個人）。
 (function () {
   const st = document.querySelector('.start'); if (!st || document.getElementById('stFoot')) return;
@@ -6,6 +6,7 @@
   const bar = document.createElement('div'); bar.id = 'stFoot';
   bar.style.cssText = 'position:absolute;left:12px;top:12px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;z-index:2';   // 左上角：工作室按鈕在上、人次在下
   bar.innerHTML = `<a id="toSite" href="https://banbanstudio.github.io/" target="_blank" rel="noopener"><img src="img/expr/banban_happy.webp" alt=""><span><small>更多書和遊戲都在這裡</small><b>斑斑工作室 ↗</b></span></a>
+    <a id="toCy" href="https://yuan0520.github.io/chengyu-game/" target="_blank" rel="noopener" style="${pill}">🎮 玩斑斑成語闖關遊戲 ↗</a>
     <span id="vc" hidden style="${pill}">👀 已有 <b id="vcn" style="color:#ef6351;font-size:17px"></b> 人次來玩</span>`;
   const css = document.createElement('style');
   css.textContent = `    #toSite{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(#ffd86b,#ffb93c);color:#4a3a30;border:3px solid #fff;border-radius:999px;padding:4px 20px 4px 6px;text-decoration:none;box-shadow:0 5px 0 #c98a16,0 8px 18px rgba(0,0,0,.25);animation:toSitePulse 2.4s ease-in-out infinite;white-space:nowrap}
@@ -21,6 +22,7 @@
   st.appendChild(bar);
   bar.addEventListener('pointerdown', e => e.stopPropagation());
   bar.querySelector('#toSite').addEventListener('click', () => { try { window.gcEvent && gcEvent('shop-to-site'); } catch (e) {} });
+  bar.querySelector('#toCy').addEventListener('click', () => { try { window.gcEvent && gcEvent('shop-to-chengyu'); } catch (e) {} });
   try {
     if (location.hostname.indexOf('github.io') >= 0) fetch('https://chengyu.goatcounter.com/counter/' + encodeURIComponent('/shop/') + '.json')
       .then(r => r.ok ? r.json() : null).then(d => {

@@ -421,14 +421,16 @@ function toShelf(i,el){ if(S.shelf.length>=T().shelf){A.sfx('bad');if(el)toast('
 function hire(k){ const s=STAFF[k]; if(S.coin<s.hire)return; spend(s.hire,'inv'); S.staff[k]={unpaid:0,since:S.day}; Q=Q.filter(c=>c.k!==s.who); A.sfx('fanfare'); A.sfx('meow',MEOW[s.who]); collect('s:'+k,s.n); save(); render();
   grandpa(`${s.n}加入了！🎉<br>${s.role}。<br>每天收店要付 <b>$${s.sal}</b> 薪水，另外還要幫他付<b>勞保、健保和勞退</b>約 <b>$${Math.round(s.sal*INS_RATE)}</b>。做滿 ${RAISE_DAYS} 天會加薪。員工會幫你賺更多錢，但薪水和保險也是<b>成本</b>喔。`); }
 
-let Q=[], SEATS=[], nextCust=now()+3;
+/* 2026-12-10 新手放慢（玩家反應開頭節奏太快）：路邊攤前幾天客人比較有耐心、來得比較慢，之後慢慢恢復 */
+function EASE(){ if(S.tier>1)return{pat:1,gap:1}; const d=S.day||1; return d<=2?{pat:1.8,gap:1.5}:d<=4?{pat:1.5,gap:1.3}:d<=7?{pat:1.3,gap:1.15}:{pat:1.15,gap:1}; }
+let Q=[], SEATS=[], nextCust=now()+6;
 function spawnCust(){
   const hiredWho=Object.keys(S.staff).map(k=>STAFF[k].who);
   const pool=[...Object.keys(CATS).filter(k=>!hiredWho.includes(k)).map(k=>({k,img:1,...CATS[k]})),...Object.entries(NPCS).filter(([k,v])=>!v.tier||S.tier>=v.tier).map(([k,v])=>({k,...v}))].filter(c=>!Q.some(q=>q.k===c.k)&&!SEATS.some(s=>s&&s.k===c.k));
   if(!pool.length)return; let c=R(pool); if(c.vip&&Math.random()<.6){const nv=pool.filter(x=>!x.vip);if(nv.length)c=R(nv);}
   const m=menu(); const w=m.map(d=>{let x=1+DI[d].tier*.3; if(S.wx==='hot'&&DI[d].tag==='cold')x*=3; if(S.wx==='cold'&&DI[d].tag==='hot')x*=3; if(S.wx==='rain'&&DI[d].tag==='hot')x*=2; if(S.shelf.includes(d)||canMake(d))x*=2.5; if(DI[d].xmas)x*=2.2; const e=EV(); if(e&&e.dem){ if(e.dem[d])x*=e.dem[d]; if(DI[d].tag&&e.dem[DI[d].tag])x*=e.dem[DI[d].tag]; } return x;});
   let r=Math.random()*w.reduce((a,b)=>a+b,0),want=m[0]; for(let i=0;i<m.length;i++){r-=w[i];if(r<=0){want=m[i];break;}}
-  Q.push({...c,pat:c.pat*(S.staff.cashier?1.25:1),want,born:now(),id:Math.random()}); if(c.img)A.sfx('meow',MEOW[c.k]); else A.sfx('pop'); collect('u:'+c.k,(c.e||'')+c.n);
+  Q.push({...c,pat:c.pat*(S.staff.cashier?1.25:1)*EASE().pat,want,born:now(),id:Math.random()}); if(c.img)A.sfx('meow',MEOW[c.k]); else A.sfx('pop'); collect('u:'+c.k,(c.e||'')+c.n);
   if(c.vip)toast(c.vipMsg||'👑 網紅孔雀姐姐來了！讓她滿意，人氣大增！');
 }
 function moodOf(c){ const left=1-(now()-c.born)/c.pat; return left<.3?'angry':left<.6?'wait':S.shelf.includes(c.want)?'wow':'normal'; }
@@ -661,7 +663,7 @@ function loop(){
     if(window.RIVAL&&RIVAL.flush)RIVAL.flush(); /* 對手新聞、倒閉法庭、結局：照順序一個一個跳出來 */
     if(S.dayT>=0){ S.dayT+=dt; if(S.dayT>=DAY_LEN) endDay(); }
     const rate=T().spawn*(S.wx==='rain'?1.4:1)*(window.RISK?RISK.modP('spawn'):1)*((EV()&&EV().spawn)||1)*Math.max(.6,1-S.rep/600)*(window.RIVAL?RIVAL.spawn():1)*(S.staff.marketing?.8:1);
-    if(t>=nextCust&&Q.length<T().queue){ spawnCust(); nextCust=t+rate+Math.random()*3; }
+    if(t>=nextCust&&Q.length<T().queue){ spawnCust(); nextCust=t+(rate+Math.random()*3)*EASE().gap; }
     Q.slice().forEach(c=>{ if(t-c.born>c.pat){ const el=document.querySelector(`.cust[data-id="${c.id}"]`); if(el){emo(el,'💢');say(el,'等太久了，哼！');} G3.setExitMood(c.id,'angry'); chefAct('sad'); A.sfx('bad'); S.rep=Math.max(0,S.rep-1); Q=Q.filter(x=>x!==c); renderQueue(); } });
     if(!fox&&t>nextFox) showFox();
     staffT+=dt; if(staffT>1.6){ staffT=0; staffWork(); }
