@@ -167,7 +167,13 @@ footer{text-align:center;padding:26px 0 40px;opacity:.65;font-size:14px}
 .xact{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.xact a{text-decoration:none;color:var(--ink);background:var(--yl);border:3px solid var(--ink);border-radius:14px;padding:6px 12px;font-size:16px;box-shadow:0 4px 0 #0005}.xact a:hover{transform:translateY(-2px)}
 .giftfx{position:fixed;z-index:30;pointer-events:none;font-size:26px;animation:gfall 1.6s ease-in forwards}
 @keyframes gfall{from{transform:translate(0,0) rotate(0);opacity:1}to{transform:translate(var(--dx),160px) rotate(var(--r));opacity:0}}
-@media(max-width:820px){.xbox{grid-template-columns:1fr}.xbox .cov{max-width:240px;margin:0 auto}.adv{grid-template-columns:repeat(9,1fr)}}
+.wpgift{display:flex;gap:14px;align-items:center;margin-top:14px;background:#ffffff1f;border:2px dashed #ffffffaa;border-radius:18px;padding:10px 12px}
+.wpgift img{width:180px;height:auto;flex:none;border-radius:12px;border:3px solid #fff;display:block}.wpgift b{display:block;font-size:19px}.wpgift span{display:block;font-size:15px;opacity:.95;margin:2px 0 8px}
+.wpgift .dl{display:inline-block;text-decoration:none;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:999px;padding:5px 14px;font-size:16px;box-shadow:0 4px 0 #0005}
+.mate{position:relative}.msay{position:absolute;left:50%;top:-8px;transform:translate(-50%,-100%);width:max-content;max-width:170px;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:4px 10px;font-size:14px;line-height:1.4;z-index:6;pointer-events:none;animation:msay 2.8s ease forwards}
+.msay:after{content:"";position:absolute;left:50%;bottom:-17px;margin-left:-8px;border:8px solid transparent;border-top:9px solid var(--ink)}
+@keyframes msay{0%{opacity:0;margin-top:8px}12%{opacity:1;margin-top:0}85%{opacity:1}100%{opacity:0}}
+@media(max-width:820px){.msay{top:4px;transform:translateX(-50%);max-width:94%;font-size:13px}.xbox{grid-template-columns:1fr}.wpgift{flex-direction:column;text-align:center}.wpgift img{width:100%;max-width:320px}.xbox .cov{max-width:240px;margin:0 auto}.adv{grid-template-columns:repeat(9,1fr)}}
 </style><script>window.goatcounter={path:function(){return location.pathname||"/"}}</script><script data-goatcounter="https://chengyu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>window.gcEvent=function(p){try{if(location.hostname.indexOf("github.io")<0)return;var f=function(){window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:p,title:p,event:true});};window.goatcounter&&window.goatcounter.count?f():setTimeout(f,1500);}catch(e){}};
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.href,s=/pubu\.com\.tw/.test(h)?'Pubu':/kobo\.com/.test(h)?'Kobo':/amazon\./.test(h)?'Kindle':/chengyu-game/.test(h)?'遊戲':'';if(!s)return;if(s==='遊戲'){gcEvent('官網/點遊戲');return}gcEvent('點購書/'+s+'/官網');gcEvent('點購書/全部');gcEvent('點購書/官網');},true);</script>
@@ -179,7 +185,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
  <nav class="top w2"><a class="logo" href="./"><img src="banban.jpg" alt="斑斑">斑斑工作室</a>
   <div class="navb"><a href="#board">👀 人次</a><a href="#news">📣 快報</a><a href="#play">🎈 玩什麼</a><a href="#friends">🐾 認識朋友</a><a href="#club">💬 朋友圈</a><a href="#parents">👨‍👩‍👧 給爸媽</a></div></nav>
  <div class="htext">
-  <a class="xban" href="money/"><span class="cv"><img src="money/c/book1.webp" alt=""><img src="money/c/book2.webp" alt=""><img src="money/c/book6.webp" alt=""></span><span><small>🎄 聖誕重磅推出・Pubu 已開賣</small><b>斑斑出書了！《喵喵鎮理財冒險》全 6 輯</b></span><span class="gx">馬上看 ▶</span></a>
+  <a class="xban" href="money/"><span class="cv"><img src="money/c/book1.webp" alt=""><img src="money/c/book2.webp" alt=""><img src="money/c/book6.webp" alt=""></span><span><small>🎄 聖誕重磅推出・Pubu、Kobo 都買得到</small><b>斑斑出書了！《喵喵鎮理財冒險》全 6 輯</b></span><span class="gx">馬上看 ▶</span></a>
   <h1 class="hello"><span>歡</span><span>迎</span><span>光</span><span>臨</span><br>斑斑的世界！</h1>
   <div class="lead">這裡有好笑的<b>成語漫畫</b>、好玩的<b>闖關遊戲</b>，還有一整個<b>喵喵鎮</b>的貓咪朋友在等你！</div>
   <div class="bigbtns"><a class="bb game" href="https://yuan0520.github.io/chengyu-game/" target="_blank">🎮 去玩遊戲</a><a class="bb book" href="chengyu/">📚 看故事書</a><a class="bb" style="background:#d7263d;box-shadow:0 7px 0 #9e1527" href="money/">🎄 理財新書</a></div>
@@ -231,6 +237,7 @@ document.getElementById('bdHome').textContent=f(a[3]||0);document.getElementById
   <p>每天點一格小日曆，打開斑斑準備的聖誕禮物！還有 24 首聖誕歌、做聖誕卡、斑斑換裝、著色頁和成語短片。</p>
   <div class="songs"><button class="sg" data-src="audio/bgm_zh.mp3">▶ 中文版</button><button class="sg" data-src="audio/bgm_en.mp3">▶ 英文版</button><button class="sg" data-src="audio/xc_jingle.mp3">▶ 叮叮噹</button></div>
   <div class="xact"><a href="xmas/#advent">🎁 今天的禮物</a><a href="xmas/#music">🎶 聖誕點唱機（24 首）</a><a href="xmas/#card">💌 做聖誕卡</a><a href="xmas/#dress">🎅 斑斑換裝</a><a href="xmas/#color">🖍 著色頁</a><a href="xmas/#video">🎬 成語短片</a><a href="xmas/#wish">🧦 許願襪</a><a href="xmas/#quiz">❓ 成語猜謎</a><a href="shop/">🍪 小店長聖誕活動</a></div>
+  <div class="wpgift"><img src="img/wallpaper_xmas.jpg" alt="斑斑、飛飛和嘟嘟在壁爐旁拆聖誕禮物" loading="lazy" width="1200" height="800"><div><b>🎁 斑斑送你一張電腦桌布！</b><span>斑斑、飛飛和嘟嘟在壁爐旁拆禮物，放在電腦上，每天都有聖誕節的感覺。</span><a class="dl" href="xmas/wp/wp_desktop.jpg" download="斑斑聖誕電腦桌布.jpg">⬇ 下載桌布</a></div></div>
  </div></div></section>
 <section id="play">
  <div class="ttlw"><img class="stk l" src="img/sticker_game.webp" alt=""><h2 class="ttl">今天想<em>玩什麼</em>？</h2><img class="stk r" src="img/sticker_read.webp" alt=""></div>
@@ -242,7 +249,7 @@ document.getElementById('bdHome').textContent=f(a[3]||0);document.getElementById
    <span class="go" style="background:#d7263d">看 6 輯・短片・兒歌 ▶</span></div></a>
   <a class="tk c2" href="https://store.line.me/stickershop/author/6874524/zh-Hant" target="_blank" rel="noopener"><span class="badge">🆕 新貼圖上架</span>
    <div class="pic" style="background-image:url(img/card_stickers.jpg)"></div>
-   <div class="bd"><h3>斑斑 LINE 貼圖</h3><p>白目日常對話、斑斑與好友們新上架！四隻貓一起鬥嘴耍廢，聊天有梗又熱鬧。</p>
+   <div class="bd"><h3>斑斑 LINE 貼圖</h3><p>羊年賀歲篇新上架！四隻貓一起拜年，三羊開泰、喜氣羊羊，過年傳祝福剛剛好。</p>
    <span class="go" style="background:#06c755">去 LINE 小舖 ▶</span></div></a>
   <a class="tk c1" href="chengyu/"><span class="badge">📚 15 本漫畫電子書</span>
    <div class="pic" style="background-image:url(img/card_book.jpg)"></div>
@@ -363,6 +370,9 @@ if(location.hash==='#teaser')setTimeout(open,600);})();
   cur=new Audio(b.dataset.src);cur.volume=.6;cb=b;cur.play().catch(function(){});b.classList.add('on');b.textContent='⏸ 暫停';
   cur.onended=function(){b.classList.remove('on');b.textContent=lbl};try{gcEvent('聖誕小站/'+lbl)}catch(e){}}});
  sb.addEventListener('click',function(){if(snd&&cur){cur.pause();if(cb){cb.classList.remove('on');cb.textContent=cb.dataset.l}}});
+ /* 2026-12-13 聖誕台詞泡泡：點角色會說一句聖誕的話 */
+ var SAY={'斑斑':['🎅 聖誕快樂！今天開禮物了嗎？','🎁 我的聖誕襪要裝滿罐罐！'],'飛飛':['🧣 我織了一條圍巾要送斑斑！','⭐ 一起來掛聖誕星星吧～'],'丁丁':['😴 聖誕老公公來了再叫我……','☕ 熱可可最棒了，嗯。'],'嘟嘟':['🦖 我想要一隻恐龍玩偶！','⛄ 我們去堆雪人好不好？'],'來財':['💰 禮物預算我早就算好了！','🧾 送禮前先比比價，聰明！']};
+ document.querySelectorAll('.mate').forEach(function(mt){var nm=(mt.querySelector('b')||{}).textContent,L=SAY[nm],c=0;if(!L)return;mt.addEventListener('click',function(){var o=mt.querySelector('.msay');if(o)o.remove();var s=document.createElement('span');s.className='msay';s.textContent=L[c++%L.length];mt.appendChild(s);setTimeout(function(){s.remove()},2900)})});
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  var bb=document.querySelector('.mate img[alt="斑斑"]');if(bb)bb.parentNode.addEventListener('click',function(e){var r=bb.getBoundingClientRect(),G=['🎁','❄️','⭐','🎁','❄️','🔔'];
   for(var i=0;i<8;i++){var s=document.createElement('span');s.className='giftfx';s.textContent=G[i%G.length];s.style.left=(r.left+r.width/2-13)+'px';s.style.top=(r.top+10)+'px';s.style.setProperty('--dx',(Math.random()*180-90).toFixed(0)+'px');s.style.setProperty('--r',(Math.random()*360-180).toFixed(0)+'deg');s.style.animationDelay=(i*.05)+'s';document.body.appendChild(s);setTimeout(function(x){return function(){x.remove()}}(s),2000)}});

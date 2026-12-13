@@ -80,7 +80,7 @@ footer{text-align:center;padding:40px 0 60px;font-size:14px;opacity:.75}
    <span class="badge" id="hBadge">🎄 聖誕重磅推出</span>
    <h1><span id="hTitle">斑斑出書了！</span><small>《喵喵鎮理財冒險》全 6 輯</small></h1>
    <p class="sub" id="hSub">今年聖誕，送孩子一份會長大的禮物——看漫畫、開小店，從小學會和錢做好朋友。</p>
-   <div class="status" id="hStatus"><i></i><span>Pubu 已開賣・Kobo 等書店陸續上架</span></div>
+   <div class="status" id="hStatus"><i></i><span>Pubu、樂天 Kobo 都已開賣</span></div>
    <div class="btns">
     <a class="bb g" href="../shop/" target="_blank" rel="noopener" data-gc="理財/點試玩">🎮 免費試玩小店長</a>
     <a class="bb o" href="#books">🛒 看 6 輯・馬上買</a>
@@ -145,12 +145,12 @@ footer{text-align:center;padding:40px 0 60px;font-size:14px;opacity:.75}
 <script>
 /* 書上架後把網址填進 stores（例：kobo:'https://…'），按鈕就會出現；沒填的顯示「上架中」 */
 var BOOKS=[
- {n:1,t:'錢從哪裡來？',s:'零用錢不是天上掉下來的！跟著斑斑穿越古代市集，看錢怎麼誕生。',stores:{pubu:'https://www.pubu.com.tw/ebook/715177'}},
- {n:2,t:'需要還是想要？',s:'扭蛋、玩具、限量貼紙……斑斑教你先按下「等一下」鍵。',stores:{pubu:'https://www.pubu.com.tw/ebook/715178'}},
- {n:3,t:'斑斑的存錢計畫',s:'想要腳踏車？存、花、分享三個罐子，讓夢想一步步長大。',stores:{pubu:'https://www.pubu.com.tw/ebook/715179'}},
- {n:4,t:'說到做到的信用',s:'借了要還、答應要做到，信用比黃金還值錢。',stores:{pubu:'https://www.pubu.com.tw/ebook/715180'}},
- {n:5,t:'錢會長大也會變小',s:'錢種下去會發芽嗎？認識利息、風險，和古代大商人的眼光。',stores:{pubu:'https://www.pubu.com.tw/ebook/715181'}},
- {n:6,t:'防詐騙小偵探',s:'天上掉下來的禮物？停、看、問，喵喵鎮小偵探出動！',stores:{pubu:'https://www.pubu.com.tw/ebook/715182'}}];
+ {n:1,t:'錢從哪裡來？',s:'零用錢不是天上掉下來的！跟著斑斑穿越古代市集，看錢怎麼誕生。',stores:{pubu:'https://www.pubu.com.tw/ebook/715177',kobo:'https://www.kobo.com/tw/zh/search?query=%E5%96%B5%E5%96%B5%E9%8E%AE%E7%90%86%E8%B2%A1%E5%86%92%E9%9A%AA'}},
+ {n:2,t:'需要還是想要？',s:'扭蛋、玩具、限量貼紙……斑斑教你先按下「等一下」鍵。',stores:{pubu:'https://www.pubu.com.tw/ebook/715178',kobo:'https://www.kobo.com/tw/zh/search?query=%E5%96%B5%E5%96%B5%E9%8E%AE%E7%90%86%E8%B2%A1%E5%86%92%E9%9A%AA'}},
+ {n:3,t:'斑斑的存錢計畫',s:'想要腳踏車？存、花、分享三個罐子，讓夢想一步步長大。',stores:{pubu:'https://www.pubu.com.tw/ebook/715179',kobo:'https://www.kobo.com/tw/zh/search?query=%E5%96%B5%E5%96%B5%E9%8E%AE%E7%90%86%E8%B2%A1%E5%86%92%E9%9A%AA'}},
+ {n:4,t:'說到做到的信用',s:'借了要還、答應要做到，信用比黃金還值錢。',stores:{pubu:'https://www.pubu.com.tw/ebook/715180',kobo:'https://www.kobo.com/tw/zh/search?query=%E5%96%B5%E5%96%B5%E9%8E%AE%E7%90%86%E8%B2%A1%E5%86%92%E9%9A%AA'}},
+ {n:5,t:'錢會長大也會變小',s:'錢種下去會發芽嗎？認識利息、風險，和古代大商人的眼光。',stores:{pubu:'https://www.pubu.com.tw/ebook/715181',kobo:'https://www.kobo.com/tw/zh/search?query=%E5%96%B5%E5%96%B5%E9%8E%AE%E7%90%86%E8%B2%A1%E5%86%92%E9%9A%AA'}},
+ {n:6,t:'防詐騙小偵探',s:'天上掉下來的禮物？停、看、問，喵喵鎮小偵探出動！',stores:{pubu:'https://www.pubu.com.tw/ebook/715182',kobo:'https://www.kobo.com/tw/zh/search?query=%E5%96%B5%E5%96%B5%E9%8E%AE%E7%90%86%E8%B2%A1%E5%86%92%E9%9A%AA'}}];
 var SN={kobo:'樂天 Kobo',pubu:'Pubu',readmoo:'Readmoo',gplay:'Google Play'};
 var SONGS=[['主','Save a Little, Think a Little','喵喵鎮主題曲','a/en0.mp3'],['1','Where Does Money Come From?','錢從哪裡來？','a/en1.mp3'],['2','Need or Want?','需要還是想要？','a/en2.mp3'],['3',"Banban's Saving Plan",'斑斑的存錢計畫','a/en3.mp3'],['4','Keep Your Word','說到做到的信用','a/en4.mp3'],['5','Money Can Grow','錢會長大也會變小','a/en5.mp3'],['6','Little Detective','防詐騙小偵探','a/en6.mp3'],['♪','Open the Shop!','喵喵鎮小店長 遊戲歌','a/en7.mp3']];
 function gc(p){try{if(location.hostname.indexOf('github.io')<0)return;window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:p,title:p,event:true})}catch(e){}}
