@@ -102,6 +102,13 @@ p{font-size:18px;margin:0 0 14px}
 @media(max-width:760px){.album{grid-template-columns:1fr}.album>img{max-width:260px;margin:0 auto}}
 footer{text-align:center;padding:40px 0 60px;font-size:14px;opacity:.75}
 @media(max-width:760px){.hgrid,.media{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,1fr)}.navb{display:none}.hero{padding-bottom:56px}}
+.listen{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fff;border:3px solid var(--ink);border-radius:22px;padding:14px;margin:16px 0;box-shadow:0 5px 0 #00000018}
+.listen video{width:min(300px,100%);aspect-ratio:9/16;border-radius:16px;background:#000;display:block}
+.listen .lt{flex:1;min-width:220px}.listen .lt b{display:block;font-size:20px;margin-bottom:6px}
+.ear{font-family:inherit;font-size:15px;border:2px solid var(--or);background:#fff3ee;color:#c2410c;border-radius:999px;padding:3px 12px;cursor:pointer;margin:0 0 8px}
+.ear.on{background:var(--or);color:#fff}
+.comic{max-width:720px;margin:0 auto}.cp{margin:0 0 18px;border-radius:18px;overflow:hidden;background:#fff;border:3px dashed #e6cfae;min-height:120px;display:grid;place-items:center;text-align:center;padding:0}.cp img{width:100%;display:block}.cp .ph{padding:24px;font-size:16px;opacity:.75}
+.mvbox{max-width:860px;margin:10px auto 18px}.mvbox video{width:100%;aspect-ratio:16/9;border-radius:18px;border:3px solid var(--ink);background:#000;display:block}
 </style>
 <script>window.goatcounter={path:function(){return location.pathname||"/"}}</script><script data-goatcounter="https://chengyu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head><body>
@@ -124,6 +131,7 @@ footer{text-align:center;padding:40px 0 60px;font-size:14px;opacity:.75}
 
 <div class="tabs" role="tablist">
  <button class="tab on" data-p="kid" role="tab">🧒 親子共讀版</button>
+ <button class="tab" data-p="comic" role="tab">📖 漫畫版</button>
  <button class="tab" data-p="adult" role="tab">📰 大人完整版</button>
  <button class="tab" data-p="media" role="tab">🎬 影音</button>
  <button class="tab" data-p="music" role="tab">🎵 胖奇之歌</button>
@@ -134,30 +142,38 @@ footer{text-align:center;padding:40px 0 60px;font-size:14px;opacity:.75}
 <!-- ===================== 親子共讀版 ===================== -->
 <div class="pane kid on" id="kid">
 <section>
+ <div class="listen"><video src="../video/punch_story.mp4" poster="../video/punch_story.jpg" controls preload="none" playsinline></video>
+  <div class="lt"><b>🎬 先看斑斑說故事（伴讀短片，約 1 分鐘）</b>插圖＋斑斑旁白＋字幕，可以和孩子一起看。看完再往下一段一段讀，每段都能按「🔊 聽斑斑唸」。<br><button class="ear" id="earAll">▶ 從頭唸給我聽（全部 6 段）</button></div></div>
  <div class="say"><img src="../../banban.jpg" alt="斑斑"><p>大家好，我是斑斑！今天我要說一個真實的故事，主角是住在日本的一隻小猴子，牠的名字叫做 <b>Punch</b>，台灣的朋友都叫牠「<b>胖奇</b>」。爸爸媽媽可以陪小朋友一起看喔。</p></div>
+ <button class="ear" data-a="1">🔊 聽斑斑唸</button>
 
  <h2>① 一出生，就少了一個<em>擁抱</em></h2>
+ <button class="ear" data-a="2">🔊 聽斑斑唸</button>
  <div class="scene"><div class="pic" data-img="punch_kid_01.jpg"><div class="ph"><b>🍼</b>插圖繪製中：保育員的手拿著小奶瓶，餵剛出生的小猴</div></div></div>
  <p>胖奇是一隻日本獼猴，2025 年夏天在日本的市川市動植物園出生。那年夏天好熱好熱，猴媽媽沒有辦法照顧牠。</p>
  <p>小猴子剛出生的時候，最需要的就是緊緊抱住媽媽。沒有媽媽怎麼辦呢？動物園的保育員叔叔阿姨們決定：「我們來當牠的家人！」他們一口一口用奶瓶餵胖奇，陪牠一天一天長大。</p>
 
  <h2>② 一隻橘色的<em>玩偶媽媽</em></h2>
+ <button class="ear" data-a="3">🔊 聽斑斑唸</button>
  <div class="scene"><div class="pic" data-img="punch_kid_02.jpg"><div class="ph"><b>🧸</b>插圖繪製中：小猴緊緊抱著橘色長毛的紅毛猩猩玩偶</div></div></div>
  <p>保育員試了毛巾、試了好多種玩偶，最後找到一隻毛長長、橘色的紅毛猩猩玩偶。毛長長的很好抓，看起來也有點像猴子。胖奇一抱住它，就不肯放手了。</p>
  <p>睡覺抱著、走路拖著、害怕的時候更要抱緊緊。這隻玩偶，就是胖奇的「玩偶媽媽」。</p>
 
  <h2>③ 走進猴山，好緊張！</h2>
+ <button class="ear" data-a="4">🔊 聽斑斑唸</button>
  <div class="scene"><div class="pic" data-img="punch_kid_03.jpg"><div class="ph"><b>⛰️</b>插圖繪製中：胖奇拖著玩偶，第一次走進大大的猴山</div></div></div>
  <p>2026 年 1 月，胖奇搬進「猴山」，那裡住著大約 60 隻猴子。可是牠還不懂猴子的規矩，常常被大猴子推開。胖奇只好抱著玩偶，自己坐在一旁。</p>
  <p>有人把影片放到網路上，全世界好多人看了都好心疼，大家一起說：「<b>胖奇，加油！</b>」</p>
  <div class="say"><img src="../../banban.jpg" alt="斑斑"><p>斑斑第一天上學的時候，也是抱著書包不敢說話。新環境會害怕，是很正常的事喔！</p></div>
 
  <h2>④ 交到朋友了！</h2>
+ <button class="ear" data-a="5">🔊 聽斑斑唸</button>
  <div class="scene"><div class="pic" data-img="punch_kid_04.jpg"><div class="ph"><b>🐒</b>插圖繪製中：胖奇開心地趴在另一隻猴子的背上「騎猴背」</div></div></div>
  <p>慢慢地，有猴子願意抱抱胖奇、幫牠理毛，還讓牠趴在背上「騎猴背」！胖奇越來越少抱玩偶，越來越常跟大家玩在一起。</p>
  <p>2026 年 7 月，胖奇一歲生日，全世界的朋友寄了大約 <b>2,500 張</b>生日卡給牠。到了秋天，已經長大一點的胖奇，還會抱著更小的小猴子、幫牠理毛——以前被照顧的牠，現在也會照顧別人了。</p>
 
  <h2>⑤ 說再見的時候</h2>
+ <button class="ear" data-a="6">🔊 聽斑斑唸</button>
  <div class="scene"><div class="pic" data-img="punch_kid_05.jpg"><div class="ph"><b>🌼</b>插圖繪製中：玩偶靜靜坐在花朵和生日卡旁邊，天空有一道溫柔的光</div></div></div>
  <p>2026 年 12 月，胖奇生病了。醫生和保育員很努力、很努力地照顧牠，可是 12 月 11 日，胖奇還是離開了。那時候牠大約 1 歲 4 個月。</p>
  <p>保育員把那隻陪了牠一輩子的玩偶，輕輕地放在牠身邊。好多人帶著花和蘋果來動物園，跟胖奇說謝謝、說再見。</p>
@@ -171,6 +187,29 @@ footer{text-align:center;padding:40px 0 60px;font-size:14px;opacity:.75}
    <li>胖奇長大後也會照顧更小的猴子。你曾經照顧過誰嗎？</li>
    <li>如果可以送胖奇一張卡片，你想畫什麼、寫什麼？</li>
   </ol>
+ </div>
+</section>
+</div>
+
+<!-- ===================== 漫畫版 ===================== -->
+<div class="pane" id="comic">
+<section>
+ <h2>📖 漫畫伴讀：斑斑和朋友帶你讀<em>胖奇的故事</em></h2>
+ <p>斑斑、飛飛、丁丁、嘟嘟和小荳當解說員，照時間順序一格一格陪你讀完胖奇的一生，最後一起聊聊最觸動人心的地方。</p>
+ <div class="comic">
+  <div class="cp" data-c="01"><div class="ph"><b>斑斑暖心報・漫畫伴讀</b><br>漫畫繪製中</div></div>
+  <div class="cp" data-c="02"><div class="ph"><b>2025 年 7 月 26 日｜胖奇出生</b><br>漫畫繪製中</div></div>
+  <div class="cp" data-c="03"><div class="ph"><b>找一個「玩偶媽媽」</b><br>漫畫繪製中</div></div>
+  <div class="cp" data-c="04"><div class="ph"><b>2026 年 1 月 19 日｜搬進猴山</b><br>漫畫繪製中</div></div>
+  <div class="cp" data-c="05"><div class="ph"><b>2026 年 2 月｜影片傳遍全世界</b><br>漫畫繪製中</div></div>
+  <div class="cp" data-c="06"><div class="ph"><b>大猴子在欺負牠嗎？</b><br>漫畫繪製中</div></div>
+  <div class="cp" data-c="07"><div class="ph"><b>2026 年 2 月底｜交到朋友了！</b><br>漫畫繪製中</div></div>
+  <div class="cp" data-c="08"><div class="ph"><b>2026 年 7 月｜一歲生日</b><br>漫畫繪製中</div></div>
+  <div class="cp" data-c="09"><div class="ph"><b>2026 年 11 月｜當起小哥哥</b><br>漫畫繪製中</div></div>
+  <div class="cp" data-c="10"><div class="ph"><b>2026 年 12 月 11 日｜說再見</b><br>漫畫繪製中</div></div>
+  <div class="cp" data-c="11"><div class="ph"><b>觸動人心之處（上）</b><br>漫畫繪製中</div></div>
+  <div class="cp" data-c="12"><div class="ph"><b>觸動人心之處（下）</b><br>漫畫繪製中</div></div>
+  <div class="cp" data-c="13"><div class="ph"><b>斑斑暖心報・萬物有靈</b><br>漫畫繪製中</div></div>
  </div>
 </section>
 </div>
@@ -262,7 +301,7 @@ footer{text-align:center;padding:40px 0 60px;font-size:14px;opacity:.75}
   <div class="xpost"><blockquote class="twitter-tweet" data-lang="zh-tw" data-dnt="true"><p lang="ja" dir="ltr">（胖奇離世公告，點下方日期看原貼文）</p>— 市川市動植物園（公式） (@ichikawa_zoo) <a href="https://x.com/ichikawa_zoo/status/2131301307634118886">2026年12月11日</a></blockquote>
    <p class="cap">動物園官方 X：胖奇離世公告（2026/12/11）</p></div>
  </div>
- <div class="note">🎵 斑斑工作室為胖奇做了一張英文兒歌專輯，到「<a href="#music" onclick="document.querySelector('[data-p=music]').click();return false">🎵 胖奇之歌</a>」分頁就能聽。親子短片還在製作中，完成後會放在這裡。</div>
+ <div class="note">🎵 斑斑工作室為胖奇做了一張英文兒歌專輯，到「<a href="#music" onclick="document.querySelector('[data-p=music]').click();return false">🎵 胖奇之歌</a>」分頁就能聽。和孩子一起看的伴讀短片，在「🧒 親子共讀版」最上面；6 首歌串成的 MV 在「🎵 胖奇之歌」。</div>
 </section>
 </div>
 
@@ -271,6 +310,7 @@ footer{text-align:center;padding:40px 0 60px;font-size:14px;opacity:.75}
 <section>
  <h2>🎵 斑斑工作室送給胖奇的<em>歌</em></h2>
  <p>斑斑音樂工作室為胖奇寫了一張英文兒歌專輯，6 首歌照著時間順序，唱出牠從出生、抱著玩偶長大、交到朋友，到溫柔告別的一生。每首都附英文歌詞，按「📝 英文歌詞」就能打開，適合親子一起聽、一起唱，也可以邊聽邊練英文。</p>
+ <div class="mvbox"><video src="../video/punch_mv.mp4" poster="../img/punch_album.jpg" controls preload="none" playsinline></video><p class="cap">胖奇之歌 MV（6 首完整版，約 13 分鐘）</p></div>
  <div class="album">
   <img src="../img/punch_album.jpg" alt="專輯封面：小獼猴抱著橘色紅毛猩猩玩偶，坐在夕陽下的岩石上" width="600" height="600" loading="lazy">
   <div>
@@ -309,7 +349,7 @@ footer{text-align:center;padding:40px 0 60px;font-size:14px;opacity:.75}
  function show(p){tabs.forEach(function(t){t.classList.toggle('on',t.dataset.p===p)});document.querySelectorAll('.pane').forEach(function(x){x.classList.toggle('on',x.id===p)});
   if(p==='media'&&!window._xw){window._xw=1;var s=document.createElement('script');s.async=1;s.src='https://platform.twitter.com/widgets.js';document.body.appendChild(s)}}
  tabs.forEach(function(t){t.addEventListener('click',function(){show(t.dataset.p);try{history.replaceState(null,'','#'+t.dataset.p)}catch(e){};window.scrollTo({top:document.querySelector('.tabs').offsetTop,behavior:'smooth'})})});
- var h=(location.hash||'').slice(1);if(h==='adult'||h==='media'||h==='music')show(h);
+ var h=(location.hash||'').slice(1);if(h==='adult'||h==='media'||h==='music'||h==='comic')show(h);
  /* 背景音樂與胖奇之歌 */
  var bg=document.getElementById('bgmA'),bb=document.getElementById('bgm'),sa=document.getElementById('songA'),cur=null;
  bg.volume=.45;
@@ -324,5 +364,16 @@ footer{text-align:center;padding:40px 0 60px;font-size:14px;opacity:.75}
  /* 夜間出圖完成後，把圖放進 ../img/，這裡會自動換上 */
  document.querySelectorAll('.pic[data-img]').forEach(function(d){var i=new Image();var al=d.textContent.trim().replace('插圖繪製中：','');i.onload=function(){d.innerHTML='';i.alt=al;d.appendChild(i)};i.src='../img/'+d.dataset.img});
 })();
+
+(function(){var a=new Audio(),cur=0,all=false,base='../audio/punch_n';
+ function reset(){document.querySelectorAll('.ear').forEach(function(b){b.classList.remove('on')})}
+ function play(i){reset();var bg=document.getElementById('bgmA'),bb=document.getElementById('bgm');if(bg&&!bg.paused&&bb)bb.click();var sa=document.getElementById('songA');if(sa)sa.pause();cur=i;a.src=base+i+'.mp3';a.play().catch(function(){});var b=document.querySelector('.ear[data-a="'+i+'"]');if(b){b.classList.add('on');if(all)b.scrollIntoView({behavior:'smooth',block:'center'})}}
+ a.onended=function(){reset();if(all&&cur<6)play(cur+1);else{all=false;document.getElementById('earAll').textContent='▶ 從頭唸給我聽（全部 6 段）'}};
+ document.querySelectorAll('.ear[data-a]').forEach(function(b){b.onclick=function(){all=false;if(cur==+b.dataset.a&&!a.paused){a.pause();reset();return}play(+b.dataset.a)}});
+ var ab=document.getElementById('earAll');ab.onclick=function(){if(all){all=false;a.pause();reset();ab.textContent='▶ 從頭唸給我聽（全部 6 段）';return}all=true;ab.textContent='⏸ 停止';play(1)};
+ document.addEventListener('play',function(e){var t=e.target;if(t.tagName==='VIDEO'||t.id==='songA'||t.id==='bgmA'){if(!a.paused){a.pause();reset();all=false;document.getElementById('earAll').textContent='▶ 從頭唸給我聽（全部 6 段）'}}if(t.tagName==='VIDEO'){var bg=document.getElementById('bgmA'),bb=document.getElementById('bgm'),sa=document.getElementById('songA');if(bg&&!bg.paused&&bb)bb.click();if(sa&&!sa.paused)sa.pause();document.querySelectorAll('video').forEach(function(v){if(v!==t)v.pause()})}},true);
+})();
+
+document.querySelectorAll('.cp[data-c]').forEach(function(d){var i=new Image();var al=d.textContent.replace('漫畫繪製中','').trim();i.onload=function(){d.innerHTML='';d.style.border='0';i.alt='漫畫：'+al;d.appendChild(i)};i.src='../img/comic/punchcomic_p'+d.dataset.c+'.jpg'});
 </script>
 </body></html>
