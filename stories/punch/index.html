@@ -21,7 +21,7 @@ nav.top{position:relative;z-index:3;display:flex;justify-content:space-between;a
 h1{font-size:clamp(30px,5.2vw,50px);line-height:1.25;margin:14px 0 10px;text-shadow:0 3px 0 #0004}
 h1 small{display:block;font-size:.46em;opacity:.95;margin-top:6px}
 .meta{font-size:15px;opacity:.95}
-.heroart{width:100%;border-radius:26px;border:4px solid #fff;box-shadow:0 12px 24px #0005;background:#fde9cf;display:block}
+.heroart{width:100%;height:auto;border-radius:26px;border:4px solid #fff;box-shadow:0 12px 24px #0005;background:#fde9cf;display:block}
 .tabs{position:sticky;top:0;z-index:10;background:var(--cream);padding:10px 0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;border-bottom:2px dashed #e6cfae}
 .tab{font-family:inherit;font-size:17px;padding:8px 18px;border-radius:999px;border:3px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
 .tab.on{background:var(--or);border-color:var(--or);color:#fff;box-shadow:0 4px 0 #d4502f}
@@ -76,6 +76,21 @@ p{font-size:18px;margin:0 0 14px}
 .next{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:28px 0 0}
 .bb{display:inline-flex;align-items:center;gap:6px;font-size:18px;text-decoration:none;color:#fff;padding:10px 20px;border-radius:22px;border:3px solid #fff;box-shadow:0 6px 0 #0002}
 .bb.o{background:var(--or)}.bb.g{background:var(--gr)}.bb.p{background:var(--pu)}
+.bgm{position:fixed;right:14px;bottom:14px;z-index:20;font-family:inherit;font-size:16px;padding:10px 16px;border-radius:999px;border:3px solid var(--ink);background:var(--yl);color:var(--ink);cursor:pointer;box-shadow:0 5px 0 #c99a00}
+.bgm.on{background:var(--or);color:#fff;border-color:var(--or);box-shadow:0 5px 0 #d4502f}
+.album{display:grid;grid-template-columns:220px 1fr;gap:18px;background:#fff;border:3px solid var(--ink);border-radius:22px;padding:16px;margin:16px 0;box-shadow:0 5px 0 #00000018}
+.album>img{width:100%;border-radius:16px;display:block}
+.album h3{margin:0 0 4px}
+.album .sub{font-size:15px;opacity:.8;margin:0 0 10px}
+.trk{list-style:none;margin:0;padding:0}
+.trk li{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px dashed #e6cfae;font-size:16px}
+.trk li:first-child{border-top:0}
+.trk .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--yl);display:grid;place-items:center;font-size:14px}
+.trk .t{flex:1;min-width:0}
+.trk .t small{display:block;font-size:13px;opacity:.7}
+.trk button{flex:none;font-family:inherit;font-size:15px;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.trk li.on button{background:var(--or);border-color:var(--or);color:#fff}
+@media(max-width:760px){.album{grid-template-columns:1fr}.album>img{max-width:260px;margin:0 auto}}
 footer{text-align:center;padding:40px 0 60px;font-size:14px;opacity:.75}
 @media(max-width:760px){.hgrid,.media{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,1fr)}.navb{display:none}.hero{padding-bottom:56px}}
 </style>
@@ -92,43 +107,8 @@ footer{text-align:center;padding:40px 0 60px;font-size:14px;opacity:.75}
    <p class="meta">日本・千葉縣市川市動植物園｜2025 年 7 月 26 日 ～ 2026 年 12 月 11 日<br>斑斑暖心報編輯部・2026 年 12 月 14 日</p>
   </div>
   <div>
-   <!-- 封面插圖：夜間出圖完成後換成 ../img/punch_cover.jpg -->
-   <svg class="heroart" viewBox="0 0 600 420" role="img" aria-label="斑斑畫風插圖：一隻小獼猴緊緊抱著橘色的紅毛猩猩玩偶，坐在溫暖的夕陽下">
-    <defs><radialGradient id="sun" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#fbc98a"/></radialGradient></defs>
-    <rect width="600" height="420" fill="url(#sun)"/>
-    <circle cx="470" cy="110" r="58" fill="#ffe28a" opacity=".9"/>
-    <path d="M0 330 Q150 280 300 318 T600 300 V420 H0Z" fill="#c99b6d"/>
-    <path d="M0 360 Q200 330 360 356 T600 350 V420 H0Z" fill="#a87b52"/>
-    <!-- plush orangutan -->
-    <g transform="translate(300 250)">
-     <ellipse cx="22" cy="52" rx="92" ry="78" fill="#e0742f"/>
-     <g fill="#c85f22"><path d="M-62 10 q-20 30 -8 70" stroke="#c85f22" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M104 14 q22 34 6 74" stroke="#c85f22" stroke-width="14" fill="none" stroke-linecap="round"/></g>
-     <g stroke="#f19a52" stroke-width="5" stroke-linecap="round" fill="none"><path d="M-40 30 l-8 18"/><path d="M-10 70 l-6 18"/><path d="M60 40 l8 18"/><path d="M80 90 l6 16"/><path d="M20 100 l0 18"/></g>
-     <circle cx="70" cy="-30" r="52" fill="#e0742f"/>
-     <ellipse cx="74" cy="-22" rx="34" ry="30" fill="#f3c08e"/>
-     <circle cx="62" cy="-30" r="5" fill="#3a2e26"/><circle cx="86" cy="-30" r="5" fill="#3a2e26"/>
-     <path d="M66 -12 q8 6 16 0" stroke="#3a2e26" stroke-width="3" fill="none" stroke-linecap="round"/>
-     <g stroke="#f19a52" stroke-width="5" stroke-linecap="round"><path d="M40 -76 l-6 -12"/><path d="M70 -82 l0 -14"/><path d="M98 -74 l6 -12"/></g>
-    </g>
-    <!-- baby macaque -->
-    <g transform="translate(250 230)">
-     <ellipse cx="0" cy="70" rx="58" ry="62" fill="#9d8b7a"/>
-     <circle cx="-4" cy="-6" r="56" fill="#a8968a"/>
-     <circle cx="-56" cy="-4" r="16" fill="#e9a3a0"/><circle cx="48" cy="-4" r="16" fill="#e9a3a0"/>
-     <path d="M-34 -30 q30 -26 60 0 q8 30 -4 50 q-26 16 -52 0 q-12 -20 -4 -50Z" fill="#f2b6ad"/>
-     <ellipse cx="-16" cy="-12" rx="6" ry="8" fill="#3a2e26"/><ellipse cx="12" cy="-12" rx="6" ry="8" fill="#3a2e26"/>
-     <circle cx="-14" cy="-15" r="2" fill="#fff"/><circle cx="14" cy="-15" r="2" fill="#fff"/>
-     <path d="M-6 8 q4 4 8 0" stroke="#7a4b45" stroke-width="3" fill="none" stroke-linecap="round"/>
-     <ellipse cx="-30" cy="6" rx="8" ry="5" fill="#ff9aa2" opacity=".6"/><ellipse cx="26" cy="6" rx="8" ry="5" fill="#ff9aa2" opacity=".6"/>
-     <path d="M-30 -58 q10 -12 18 -2 q8 -12 18 0" stroke="#8d7b6e" stroke-width="5" fill="none" stroke-linecap="round"/>
-     <!-- arms hugging -->
-     <path d="M20 50 q60 -6 90 30" stroke="#9d8b7a" stroke-width="22" fill="none" stroke-linecap="round"/>
-     <path d="M10 92 q60 10 92 -6" stroke="#9d8b7a" stroke-width="20" fill="none" stroke-linecap="round"/>
-     <circle cx="112" cy="82" r="12" fill="#f2b6ad"/><circle cx="104" cy="86" r="11" fill="#f2b6ad"/>
-    </g>
-    <g fill="#ff7a59" opacity=".85"><path d="M90 90 c-10 -14 -30 -2 -20 12 l20 18 l20 -18 c10 -14 -10 -26 -20 -12z"/><path d="M140 150 c-6 -8 -18 -1 -12 7 l12 11 l12 -11 c6 -8 -6 -15 -12 -7z" opacity=".7"/></g>
-   </svg>
-   <p class="cap" style="color:#fff;opacity:.9">斑斑畫風插圖（暫用版）</p>
+   <img class="heroart" src="../img/punch_cover.jpg" alt="斑斑畫風插圖：一隻小獼猴緊緊抱著橘色的紅毛猩猩玩偶，坐在溫暖的夕陽下" width="1200" height="840">
+   <p class="cap" style="color:#fff;opacity:.9">插圖：斑斑工作室</p>
   </div>
  </div>
 </div></div>
@@ -137,6 +117,7 @@ footer{text-align:center;padding:40px 0 60px;font-size:14px;opacity:.75}
  <button class="tab on" data-p="kid" role="tab">🧒 親子共讀版</button>
  <button class="tab" data-p="adult" role="tab">📰 大人完整版</button>
  <button class="tab" data-p="media" role="tab">🎬 影音</button>
+ <button class="tab" data-p="music" role="tab">🎵 胖奇之歌</button>
 </div>
 
 <div class="w">
@@ -272,7 +253,32 @@ footer{text-align:center;padding:40px 0 60px;font-size:14px;opacity:.75}
   <div class="xpost"><blockquote class="twitter-tweet" data-lang="zh-tw" data-dnt="true"><p lang="ja" dir="ltr">（胖奇離世公告，點下方日期看原貼文）</p>— 市川市動植物園（公式） (@ichikawa_zoo) <a href="https://x.com/ichikawa_zoo/status/2131301307634118886">2026年12月11日</a></blockquote>
    <p class="cap">動物園官方 X：胖奇離世公告（2026/12/11）</p></div>
  </div>
- <div class="note">🎨 斑斑工作室也正在用插圖製作一支「胖奇的故事」親子短片，完成後會放在這裡。</div>
+ <div class="note">🎵 斑斑工作室為胖奇做了一張英文兒歌專輯，到「<a href="#music" onclick="document.querySelector('[data-p=music]').click();return false">🎵 胖奇之歌</a>」分頁就能聽。親子短片還在製作中，完成後會放在這裡。</div>
+</section>
+</div>
+
+<!-- ===================== 胖奇之歌 ===================== -->
+<div class="pane" id="music">
+<section>
+ <h2>🎵 斑斑工作室送給胖奇的<em>歌</em></h2>
+ <p>斑斑音樂工作室為胖奇寫了一張英文兒歌專輯，6 首歌照著時間順序，唱出牠從出生、抱著玩偶長大、交到朋友，到溫柔告別的一生。適合親子一起聽，也可以邊聽邊練英文。</p>
+ <div class="album">
+  <img src="../img/punch_album.jpg" alt="專輯封面：小獼猴抱著橘色紅毛猩猩玩偶，坐在夕陽下的岩石上" width="600" height="600" loading="lazy">
+  <div>
+   <h3>Little Punch: A Life of Love</h3>
+   <p class="sub">胖奇的一生・英文兒歌專輯｜6 首・約 12 分鐘｜斑斑音樂工作室</p>
+   <ul class="trk" id="trk">
+   <li data-src="../audio/punch_song_01.mp3"><span class="n">1</span><span class="t">Born in the Summer Heat<small>夏天出生，保育員用奶瓶把胖奇養大</small></span><span style="font-size:14px;opacity:.7">2:04</span><button type="button">▶ 播放</button></li>
+   <li data-src="../audio/punch_song_02.mp3"><span class="n">2</span><span class="t">My Orange Friend<small>橘色紅毛猩猩玩偶，就是胖奇的「媽媽」</small></span><span style="font-size:14px;opacity:.7">2:01</span><button type="button">▶ 播放</button></li>
+   <li data-src="../audio/punch_song_03.mp3"><span class="n">3</span><span class="t">Hang In There, Punch<small>走進猴山被推開，全世界一起幫牠加油</small></span><span style="font-size:14px;opacity:.7">2:10</span><button type="button">▶ 播放</button></li>
+   <li data-src="../audio/punch_song_04.mp3"><span class="n">4</span><span class="t">Piggyback Ride<small>交到朋友，開心地騎在猴背上</small></span><span style="font-size:14px;opacity:.7">2:05</span><button type="button">▶ 播放</button></li>
+   <li data-src="../audio/punch_song_05.mp3"><span class="n">5</span><span class="t">Little Big Brother<small>一歲了，換胖奇照顧更小的小猴</small></span><span style="font-size:14px;opacity:.7">2:00</span><button type="button">▶ 播放</button></li>
+   <li data-src="../audio/punch_song_06.mp3"><span class="n">6</span><span class="t">Goodbye, Little Punch<small>溫柔的告別：謝謝你教會我們愛</small></span><span style="font-size:14px;opacity:.7">2:00</span><button type="button">▶ 播放</button></li>
+   </ul>
+  </div>
+ </div>
+ <div class="heart"><h3>🎧 這一頁的背景音樂</h3><p>《抱著玩偶長大的小猴》：一段像擁抱一樣溫柔的音樂盒與吉他小品，也是斑斑工作室為胖奇做的。按右下角的「🎵 背景音樂」就能邊讀邊聽。</p></div>
+ <p style="font-size:14px;opacity:.75">歌曲與插圖為斑斑工作室原創，用 AI 工具輔助製作。</p>
 </section>
 </div>
 
@@ -282,6 +288,10 @@ footer{text-align:center;padding:40px 0 60px;font-size:14px;opacity:.75}
 </div>
 </div>
 
+<button class="bgm" id="bgm" type="button" aria-pressed="false">🎵 背景音樂</button>
+<audio id="bgmA" src="../audio/punch_bgm.mp3" loop preload="none"></audio>
+<audio id="songA" preload="none"></audio>
+
 <footer>© 2026 斑斑工作室 Banban Studio・<a href="../../">回首頁</a></footer>
 
 <script>
@@ -290,7 +300,18 @@ footer{text-align:center;padding:40px 0 60px;font-size:14px;opacity:.75}
  function show(p){tabs.forEach(function(t){t.classList.toggle('on',t.dataset.p===p)});document.querySelectorAll('.pane').forEach(function(x){x.classList.toggle('on',x.id===p)});
   if(p==='media'&&!window._xw){window._xw=1;var s=document.createElement('script');s.async=1;s.src='https://platform.twitter.com/widgets.js';document.body.appendChild(s)}}
  tabs.forEach(function(t){t.addEventListener('click',function(){show(t.dataset.p);try{history.replaceState(null,'','#'+t.dataset.p)}catch(e){};window.scrollTo({top:document.querySelector('.tabs').offsetTop,behavior:'smooth'})})});
- var h=(location.hash||'').slice(1);if(h==='adult'||h==='media')show(h);
+ var h=(location.hash||'').slice(1);if(h==='adult'||h==='media'||h==='music')show(h);
+ /* 背景音樂與胖奇之歌 */
+ var bg=document.getElementById('bgmA'),bb=document.getElementById('bgm'),sa=document.getElementById('songA'),cur=null;
+ bg.volume=.45;
+ function bgOn(on){if(on){bg.play().catch(function(){})}else{bg.pause()}bb.classList.toggle('on',on);bb.setAttribute('aria-pressed',on);bb.textContent=on?'⏸ 背景音樂':'🎵 背景音樂'}
+ bb.addEventListener('click',function(){bgOn(bg.paused)});
+ function mark(li){document.querySelectorAll('#trk li').forEach(function(x){x.classList.toggle('on',x===li);x.querySelector('button').textContent=x===li?'⏸ 暫停':'▶ 播放'})}
+ document.querySelectorAll('#trk li').forEach(function(li){li.querySelector('button').addEventListener('click',function(){
+  if(cur===li&&!sa.paused){sa.pause();mark(null);return}
+  if(cur!==li){sa.src=li.dataset.src;cur=li}
+  bgOn(false);sa.play().catch(function(){});mark(li)})});
+ sa.addEventListener('ended',function(){var n=cur&&cur.nextElementSibling;if(n){n.querySelector('button').click()}else{mark(null);cur=null}});
  /* 夜間出圖完成後，把圖放進 ../img/，這裡會自動換上 */
  document.querySelectorAll('.pic[data-img]').forEach(function(d){var i=new Image();var al=d.textContent.trim().replace('插圖繪製中：','');i.onload=function(){d.innerHTML='';i.alt=al;d.appendChild(i)};i.src='../img/'+d.dataset.img});
 })();
