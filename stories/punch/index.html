@@ -109,6 +109,14 @@ footer{text-align:center;padding:40px 0 60px;font-size:14px;opacity:.75}
 .ear.on{background:var(--or);color:#fff}
 .comic{max-width:720px;margin:0 auto}.cp{margin:0 0 18px;border-radius:18px;overflow:hidden;background:#fff;border:3px dashed #e6cfae;min-height:120px;display:grid;place-items:center;text-align:center;padding:0}.cp img{width:100%;display:block}.cp .ph{padding:24px;font-size:16px;opacity:.75}
 .mvbox{max-width:860px;margin:10px auto 18px}.mvbox video{width:100%;aspect-ratio:16/9;border-radius:18px;border:3px solid var(--ink);background:#000;display:block}
+.cmt{background:#fff;border:3px solid var(--ink);border-radius:22px;padding:18px;margin:26px 0 10px;box-shadow:0 5px 0 #00000018}
+.cmt h2{margin-top:0}.cmt form{display:grid;gap:10px;margin:12px 0 6px}
+.cmt input,.cmt textarea{font-family:inherit;font-size:16px;border:2px solid #e6cfae;border-radius:14px;padding:10px 12px;background:var(--cream);color:var(--ink);width:100%;box-sizing:border-box}
+.cmt textarea{min-height:96px;resize:vertical}.cmt .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cmt .send{font-family:inherit;font-size:17px;border:0;border-radius:999px;padding:8px 22px;background:var(--or);color:#fff;box-shadow:0 4px 0 #d4502f;cursor:pointer}.cmt .send:disabled{opacity:.5;cursor:default}
+.cmt .hint{font-size:13px;opacity:.7}.cmt .msg{font-size:15px;min-height:1.4em}.cmt .msg.err{color:var(--red)}.cmt .msg.ok{color:var(--gr)}
+.cl{list-style:none;padding:0;margin:14px 0 0}.cl li{border-top:2px dashed #f0dcc0;padding:10px 2px}.cl .who{font-weight:bold}.cl .when{font-size:13px;opacity:.6;margin-left:8px}
+.cl .tx{white-space:pre-wrap;word-break:break-word;margin:4px 0 0}.cl .rp{font-size:12px;opacity:.55;margin-left:8px;color:inherit}.cl .empty{opacity:.7;border:0}
 </style>
 <script>window.goatcounter={path:function(){return location.pathname||"/"}}</script><script data-goatcounter="https://chengyu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head><body>
@@ -331,6 +339,19 @@ footer{text-align:center;padding:40px 0 60px;font-size:14px;opacity:.75}
 </section>
 </div>
 
+<section class="cmt" id="talk">
+ <h2>💌 寫給胖奇的<em>留言</em></h2>
+ <p>讀完胖奇的故事，你想對牠、對照顧牠的保育員，或是對一起讀故事的家人說什麼？留下一句話吧。</p>
+ <form id="cf" autocomplete="off">
+  <input id="cn" maxlength="20" placeholder="暱稱（例：小芸媽媽、小三的阿哲）" required>
+  <textarea id="ct" maxlength="300" placeholder="想說的話（最多 300 字）" required></textarea>
+  <div class="row"><button class="send" id="cs" type="submit">送出留言</button><span class="hint" id="cc">0 / 300</span></div>
+  <p class="hint">請用暱稱，不要寫孩子的全名、學校、電話或網址。留言會公開在這一頁；不友善或廣告留言會被系統擋下或由斑斑工作室刪除。</p>
+  <p class="msg" id="cm"></p>
+ </form>
+ <ul class="cl" id="cl"><li class="empty">留言載入中…</li></ul>
+</section>
+
 <div class="next">
  <a class="bb o" href="../">🐾 看更多暖心故事</a>
  <a class="bb g" href="../../">🏠 回斑斑工作室</a>
@@ -375,5 +396,41 @@ footer{text-align:center;padding:40px 0 60px;font-size:14px;opacity:.75}
 })();
 
 document.querySelectorAll('.cp[data-c]').forEach(function(d){var i=new Image();var al=d.textContent.replace('漫畫繪製中','').trim();i.onload=function(){d.innerHTML='';d.style.border='0';i.alt='漫畫：'+al;d.appendChild(i)};i.src='../img/comic/punchcomic_p'+d.dataset.c+'.jpg'});
+</script>
+<script type="module">
+/* 胖奇留言區（2026-12-14）：免登入填暱稱、送出即顯示；Firebase banban-shop 匿名登入＋Firestore（story_comments/punch/items）。
+   過濾：網址、電話、常見髒話與廣告字（前端擋一次，Firestore 規則再擋一次）。刪留言：Firebase 主控台 → Firestore → story_comments → punch → items。 */
+const CFG={apiKey:'AIzaSyAWRliVPehFnRTX1kJAHOrNleDN7IgXc54',authDomain:'banban-shop.firebaseapp.com',projectId:'banban-shop',storageBucket:'banban-shop.firebasestorage.app',messagingSenderId:'1009889827409',appId:'1:1009889827409:web:f4ad96586fba4453863670'};
+const SDK='https://www.gstatic.com/firebasejs/11.0.2/',STORY='punch';
+const BAD=/(https?:|www[.]|[.](com|net|org|tw|cc|me|io|xyz|top)\b|line[.]me|t[.]me|加賴|加line|加我line|私訊|代儲|娛樂城|博弈|賭博|百家樂|約砲|色情|porn|幹你|幹拎|幹您|操你|靠北|靠杯|王八蛋|白痴|白癡|智障|腦殘|去死|賤人|婊子|雞掰|機掰|他媽的|你媽的|三小|fuck|shit|bitch)/i;
+const PHONE=/\d[\d\s-]{7,}\d/;
+const $=id=>document.getElementById(id),list=$('cl'),msg=$('cm'),btn=$('cs');
+const say=(t,c)=>{msg.textContent=t;msg.className='msg'+(c?' '+c:'')};
+$('ct').addEventListener('input',e=>{$('cc').textContent=e.target.value.length+' / 300'});
+function fmt(d){if(!d)return'剛剛';const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'/'+p(d.getMonth()+1)+'/'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())}
+function item(c,id){const li=document.createElement('li');const w=document.createElement('span');w.className='who';w.textContent=c.name;const t=document.createElement('span');t.className='when';t.textContent=fmt(c.ts&&c.ts.toDate?c.ts.toDate():c.ts);
+ const r=document.createElement('a');r.className='rp';r.textContent='檢舉';r.href='mailto:banbanstudio.tw@gmail.com?subject='+encodeURIComponent('檢舉胖奇頁留言 '+(id||''))+'&body='+encodeURIComponent('留言：'+c.name+'：'+c.text.slice(0,80));
+ const p=document.createElement('p');p.className='tx';p.textContent=c.text;li.append(w,t,r,p);return li}
+function render(rows){list.innerHTML='';if(!rows.length){const li=document.createElement('li');li.className='empty';li.textContent='還沒有人留言，當第一個寫給胖奇的人吧！';list.append(li);return}rows.forEach(r=>list.append(item(r.d,r.id)))}
+let fb=null;
+async function boot(){const [A,U,F]=await Promise.all([import(SDK+'firebase-app.js'),import(SDK+'firebase-auth.js'),import(SDK+'firebase-firestore-lite.js')]);
+ const app=A.getApps().find(a=>a.name==='stories')||A.initializeApp(CFG,'stories');fb={U,F,auth:U.getAuth(app),db:F.getFirestore(app)};
+ const col=F.collection(fb.db,'story_comments',STORY,'items');fb.col=col;await load()}
+async function load(){const F=fb.F;const qs=await F.getDocs(F.query(fb.col,F.orderBy('ts','desc'),F.limit(100)));render(qs.docs.map(x=>({id:x.id,d:x.data()})))}
+const ready=boot().catch(e=>{console.warn('[talk]',e);list.innerHTML='<li class="empty">留言區暫時載入不了，請稍後再來看看。</li>'});
+$('cf').addEventListener('submit',async e=>{e.preventDefault();
+ const name=$('cn').value.trim().replace(/\s+/g,' '),text=$('ct').value.trim().replace(/\n{3,}/g,'\n\n');
+ if(!name||!text)return say('請填暱稱和想說的話。','err');
+ if(BAD.test(name+' '+text))return say('留言裡有網址、聯絡方式或不友善的字，請修改後再送出。','err');
+ if(PHONE.test(name+' '+text))return say('請不要留電話或一長串數字喔。','err');
+ let last=0;try{last=+localStorage.getItem('bb_talk_t')||0}catch(x){}
+ if(Date.now()-last<60000)return say('留言太快了，休息一分鐘再寫吧。','err');
+ btn.disabled=true;say('送出中…');
+ try{await ready;if(!fb)throw new Error('offline');const {U,F}=fb;if(!fb.auth.currentUser)await U.signInAnonymously(fb.auth);
+  await F.addDoc(fb.col,{name,text,ts:F.serverTimestamp(),uid:fb.auth.currentUser.uid});
+  try{localStorage.setItem('bb_talk_t',Date.now())}catch(x){}
+  $('ct').value='';$('cc').textContent='0 / 300';say('謝謝你！留言已經貼上去了。','ok');await load()}
+ catch(err){console.warn('[talk]',err);say('送出失敗，可能是網路不穩或留言內容被擋下，請稍後再試。','err')}
+ finally{btn.disabled=false}});
 </script>
 </body></html>
