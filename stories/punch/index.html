@@ -90,6 +90,15 @@ p{font-size:18px;margin:0 0 14px}
 .trk .t small{display:block;font-size:13px;opacity:.7}
 .trk button{flex:none;font-family:inherit;font-size:15px;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
 .trk li.on button{background:var(--or);border-color:var(--or);color:#fff}
+.trk li{flex-wrap:wrap}
+.ly{flex-basis:100%;margin:2px 0 4px 36px}
+.ly summary{cursor:pointer;font-size:14px;color:#8b5a8c;list-style:none;display:inline-block;padding:1px 10px;border:2px solid #d9c3da;border-radius:999px}
+.ly summary::-webkit-details-marker{display:none}
+.ly[open] summary{background:#8b5a8c;color:#fff;border-color:#8b5a8c}
+.ly div{background:var(--soft);border-radius:14px;padding:10px 14px;margin-top:8px;columns:2;column-gap:24px}
+.ly p{font-size:15px;line-height:1.7;margin:0 0 10px;break-inside:avoid}
+.ly i{display:block;font-style:normal;font-size:12px;color:#d4502f;letter-spacing:.5px}
+@media(max-width:760px){.ly{margin-left:0}.ly div{columns:1}}
 @media(max-width:760px){.album{grid-template-columns:1fr}.album>img{max-width:260px;margin:0 auto}}
 footer{text-align:center;padding:40px 0 60px;font-size:14px;opacity:.75}
 @media(max-width:760px){.hgrid,.media{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,1fr)}.navb{display:none}.hero{padding-bottom:56px}}
@@ -261,19 +270,19 @@ footer{text-align:center;padding:40px 0 60px;font-size:14px;opacity:.75}
 <div class="pane" id="music">
 <section>
  <h2>🎵 斑斑工作室送給胖奇的<em>歌</em></h2>
- <p>斑斑音樂工作室為胖奇寫了一張英文兒歌專輯，6 首歌照著時間順序，唱出牠從出生、抱著玩偶長大、交到朋友，到溫柔告別的一生。適合親子一起聽，也可以邊聽邊練英文。</p>
+ <p>斑斑音樂工作室為胖奇寫了一張英文兒歌專輯，6 首歌照著時間順序，唱出牠從出生、抱著玩偶長大、交到朋友，到溫柔告別的一生。每首都附英文歌詞，按「📝 英文歌詞」就能打開，適合親子一起聽、一起唱，也可以邊聽邊練英文。</p>
  <div class="album">
   <img src="../img/punch_album.jpg" alt="專輯封面：小獼猴抱著橘色紅毛猩猩玩偶，坐在夕陽下的岩石上" width="600" height="600" loading="lazy">
   <div>
    <h3>Little Punch: A Life of Love</h3>
    <p class="sub">胖奇的一生・英文兒歌專輯｜6 首・約 12 分鐘｜斑斑音樂工作室</p>
    <ul class="trk" id="trk">
-   <li data-src="../audio/punch_song_01.mp3"><span class="n">1</span><span class="t">Born in the Summer Heat<small>夏天出生，保育員用奶瓶把胖奇養大</small></span><span style="font-size:14px;opacity:.7">2:04</span><button type="button">▶ 播放</button></li>
-   <li data-src="../audio/punch_song_02.mp3"><span class="n">2</span><span class="t">My Orange Friend<small>橘色紅毛猩猩玩偶，就是胖奇的「媽媽」</small></span><span style="font-size:14px;opacity:.7">2:01</span><button type="button">▶ 播放</button></li>
-   <li data-src="../audio/punch_song_03.mp3"><span class="n">3</span><span class="t">Hang In There, Punch<small>走進猴山被推開，全世界一起幫牠加油</small></span><span style="font-size:14px;opacity:.7">2:10</span><button type="button">▶ 播放</button></li>
-   <li data-src="../audio/punch_song_04.mp3"><span class="n">4</span><span class="t">Piggyback Ride<small>交到朋友，開心地騎在猴背上</small></span><span style="font-size:14px;opacity:.7">2:05</span><button type="button">▶ 播放</button></li>
-   <li data-src="../audio/punch_song_05.mp3"><span class="n">5</span><span class="t">Little Big Brother<small>一歲了，換胖奇照顧更小的小猴</small></span><span style="font-size:14px;opacity:.7">2:00</span><button type="button">▶ 播放</button></li>
-   <li data-src="../audio/punch_song_06.mp3"><span class="n">6</span><span class="t">Goodbye, Little Punch<small>溫柔的告別：謝謝你教會我們愛</small></span><span style="font-size:14px;opacity:.7">2:00</span><button type="button">▶ 播放</button></li>
+   <li data-src="../audio/punch_song_01.mp3"><span class="n">1</span><span class="t">Born in the Summer Heat<small>夏天出生，保育員用奶瓶把胖奇養大</small></span><span style="font-size:14px;opacity:.7">2:04</span><button type="button">▶ 播放</button><details class="ly"><summary>📝 英文歌詞</summary><div><p><i>Verse 1</i>A summer sun was burning bright<br>The day a tiny monkey came to light<br>His mama couldn&#x27;t hold him near<br>So kind hands whispered, &quot;We are here&quot;</p><p><i>Chorus</i>Little Punch, little Punch<br>Drinking milk one sip at a time<br>Someone&#x27;s watching over you<br>Day and night, you&#x27;ll be fine</p><p><i>Verse 2</i>A bottle warm, a blanket soft<br>Gentle hands that never stopped<br>Through the night they kept him warm<br>Safe and sound from every storm</p><p><i>Chorus</i>Little Punch, little Punch<br>Drinking milk one sip at a time<br>Someone&#x27;s watching over you<br>Day and night, you&#x27;ll be fine</p><p><i>Bridge</i>Every heart begins so small<br>Needing someone, most of all</p><p><i>Final Chorus</i>Little Punch, little Punch<br>Growing stronger every day<br>Someone&#x27;s watching over you<br>Love will always find a way</p></div></details></li>
+   <li data-src="../audio/punch_song_02.mp3"><span class="n">2</span><span class="t">My Orange Friend<small>橘色紅毛猩猩玩偶，就是胖奇的「媽媽」</small></span><span style="font-size:14px;opacity:.7">2:01</span><button type="button">▶ 播放</button><details class="ly"><summary>📝 英文歌詞</summary><div><p><i>Verse 1</i>They tried a towel, they tried a bear<br>But nothing felt like someone there<br>Then came a friend with long orange hair<br>And Punch held on without a care</p><p><i>Chorus</i>My orange friend, my orange friend<br>You hold me tight until the end<br>When I&#x27;m afraid, when I&#x27;m alone<br>In your arms I feel at home</p><p><i>Verse 2</i>I drag you here, I drag you there<br>Up the rocks and everywhere<br>You never talk, you never sing<br>But you mean almost everything</p><p><i>Chorus</i>My orange friend, my orange friend<br>You hold me tight until the end<br>When I&#x27;m afraid, when I&#x27;m alone<br>In your arms I feel at home</p><p><i>Bridge</i>Do you have a teddy too<br>One that&#x27;s always there for you</p><p><i>Final Chorus</i>My orange friend, my orange friend<br>You hold me tight until the end<br>Hug me close and I&#x27;ll hug you<br>Best friends, me and you</p></div></details></li>
+   <li data-src="../audio/punch_song_03.mp3"><span class="n">3</span><span class="t">Hang In There, Punch<small>走進猴山被推開，全世界一起幫牠加油</small></span><span style="font-size:14px;opacity:.7">2:10</span><button type="button">▶ 播放</button><details class="ly"><summary>📝 英文歌詞</summary><div><p><i>Verse 1</i>Monkey Mountain, big and tall<br>Sixty monkeys, big and small<br>Punch walked in with his orange friend<br>Wondering where the path would end</p><p><i>Verse 2</i>Bigger monkeys pushed him away<br>He sat alone on a rainy day<br>But far away, across the sea<br>People cheered so warm and free</p><p><i>Chorus</i>Hang in there, Punch, hang in there<br>The whole wide world is cheering everywhere<br>Every step, every try<br>One day you will touch the sky</p><p><i>Bridge</i>New places can be scary<br>New faces can be strange<br>But little by little<br>Brave hearts learn to change</p><p><i>Final Chorus</i>Hang in there, Punch, hang in there<br>The whole wide world is cheering everywhere<br>Every step, every try<br>Hold your head up high</p></div></details></li>
+   <li data-src="../audio/punch_song_04.mp3"><span class="n">4</span><span class="t">Piggyback Ride<small>交到朋友，開心地騎在猴背上</small></span><span style="font-size:14px;opacity:.7">2:05</span><button type="button">▶ 播放</button><details class="ly"><summary>📝 英文歌詞</summary><div><p><i>Verse 1</i>One sunny day, a friend came near<br>Combed his fur from tail to ear<br>&quot;Hop on my back,&quot; the friend said, &quot;Ride!&quot;<br>And Punch went bouncing side by side</p><p><i>Chorus</i>Piggyback, piggyback ride<br>Friends right here by my side<br>Up the hill and round we go<br>Now I&#x27;m not alone, I know</p><p><i>Verse 2</i>He played with Momo in the sun<br>Chasing, tumbling, having fun<br>His orange friend sat by the tree<br>Smiling as he ran so free</p><p><i>Chorus</i>Piggyback, piggyback ride<br>Friends right here by my side<br>Up the hill and round we go<br>Now I&#x27;m not alone, I know</p><p><i>Bridge</i>A friend can be a hand to hold<br>A friend can make you feel so bold</p><p><i>Final Chorus</i>Piggyback, piggyback ride<br>Friends right here by my side<br>Laugh out loud and say hello<br>Now I&#x27;m not alone, I know</p></div></details></li>
+   <li data-src="../audio/punch_song_05.mp3"><span class="n">5</span><span class="t">Little Big Brother<small>一歲了，換胖奇照顧更小的小猴</small></span><span style="font-size:14px;opacity:.7">2:00</span><button type="button">▶ 播放</button><details class="ly"><summary>📝 英文歌詞</summary><div><p><i>Verse 1</i>Birthday cards from far and wide<br>Two thousand wishes, side by side<br>One year old and growing tall<br>Punch had learned to love them all</p><p><i>Verse 2</i>Then came a baby, oh so small<br>Too little to climb the wall<br>Punch held him close and combed his hair<br>Just like someone once did there</p><p><i>Chorus</i>Little big brother, gentle and kind<br>Leaving the lonely days behind<br>The love you got, you give away<br>That&#x27;s how love grows every day</p><p><i>Bridge</i>Someone hugged me when I was small<br>Now I can hug the smallest of all</p><p><i>Final Chorus</i>Little big brother, gentle and kind<br>Leaving the lonely days behind<br>The love you got, you give away<br>That&#x27;s how love grows every day</p></div></details></li>
+   <li data-src="../audio/punch_song_06.mp3"><span class="n">6</span><span class="t">Goodbye, Little Punch<small>溫柔的告別：謝謝你教會我們愛</small></span><span style="font-size:14px;opacity:.7">2:00</span><button type="button">▶ 播放</button><details class="ly"><summary>📝 英文歌詞</summary><div><p><i>Verse 1</i>The winter came, the days grew cold<br>Little Punch felt tired and old<br>Kind hands tried with all their might<br>And held him gently through the night</p><p><i>Verse 2</i>His orange friend sat by his side<br>The very friend who&#x27;d been his guide<br>Flowers came and apples too<br>Letters saying, &quot;We love you&quot;</p><p><i>Chorus</i>Goodbye, little Punch<br>Thank you for the love you showed<br>Every little life is precious<br>Every heart deserves a home</p><p><i>Bridge</i>When you see a star tonight<br>Hug someone and hold on tight</p><p><i>Final Chorus</i>Goodbye, little Punch<br>Thank you for the love you showed<br>Every little life is precious<br>Every heart can find its home</p></div></details></li>
    </ul>
   </div>
  </div>
@@ -306,12 +315,12 @@ footer{text-align:center;padding:40px 0 60px;font-size:14px;opacity:.75}
  bg.volume=.45;
  function bgOn(on){if(on){bg.play().catch(function(){})}else{bg.pause()}bb.classList.toggle('on',on);bb.setAttribute('aria-pressed',on);bb.textContent=on?'⏸ 背景音樂':'🎵 背景音樂'}
  bb.addEventListener('click',function(){bgOn(bg.paused)});
- function mark(li){document.querySelectorAll('#trk li').forEach(function(x){x.classList.toggle('on',x===li);x.querySelector('button').textContent=x===li?'⏸ 暫停':'▶ 播放'})}
- document.querySelectorAll('#trk li').forEach(function(li){li.querySelector('button').addEventListener('click',function(){
+ function mark(li){document.querySelectorAll('#trk li').forEach(function(x){x.classList.toggle('on',x===li);x.querySelector(':scope>button').textContent=x===li?'⏸ 暫停':'▶ 播放'})}
+ document.querySelectorAll('#trk li').forEach(function(li){li.querySelector(':scope>button').addEventListener('click',function(){
   if(cur===li&&!sa.paused){sa.pause();mark(null);return}
   if(cur!==li){sa.src=li.dataset.src;cur=li}
-  bgOn(false);sa.play().catch(function(){});mark(li)})});
- sa.addEventListener('ended',function(){var n=cur&&cur.nextElementSibling;if(n){n.querySelector('button').click()}else{mark(null);cur=null}});
+  bgOn(false);sa.play().catch(function(){});mark(li);var dl=li.querySelector('.ly');if(dl)dl.open=true})});
+ sa.addEventListener('ended',function(){var n=cur&&cur.nextElementSibling;if(n){n.querySelector(':scope>button').click()}else{mark(null);cur=null}});
  /* 夜間出圖完成後，把圖放進 ../img/，這裡會自動換上 */
  document.querySelectorAll('.pic[data-img]').forEach(function(d){var i=new Image();var al=d.textContent.trim().replace('插圖繪製中：','');i.onload=function(){d.innerHTML='';i.alt=al;d.appendChild(i)};i.src='../img/'+d.dataset.img});
 })();
