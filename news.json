@@ -4,104 +4,139 @@
   "icon": "📖",
   "t": "胖奇的故事有漫畫版和伴讀短片了！",
   "s": "斑斑和朋友當解說員的 13 格漫畫、斑斑唸給你聽的伴讀短片，還有 6 首歌串成的胖奇之歌 MV。",
-  "link": "stories/punch/#comic"
+  "link": "stories/punch/#comic",
+  "t_en": "Punch's story now has a comic and a read-along video!",
+  "s_en": "A 13-panel comic with Banban and friends as your guides, a read-along video narrated by Banban, and a music video featuring all six Punch songs."
  },
  {
   "d": "2026-12-14",
   "icon": "🎵",
   "t": "斑斑音樂工作室新專輯：Little Punch: A Life of Love",
   "s": "6 首英文兒歌，唱出小猴胖奇從出生、抱著玩偶長大到溫柔告別的一生。在暖心報第 1 期就能聽。",
-  "link": "stories/punch/#music"
+  "link": "stories/punch/#music",
+  "t_en": "New from Banban Music: Little Punch: A Life of Love",
+  "s_en": "Six English songs for kids that follow Punch the little monkey — from his first days, to growing up hugging his plush toy, to a gentle goodbye."
  },
  {
   "d": "2026-12-14",
   "icon": "🐾",
   "t": "新專欄開張！斑斑暖心報・萬物有靈",
   "s": "第 1 期：抱著玩偶長大的小猴胖奇。親子共讀版＋大人完整版＋影音，和孩子一起讀真實的動物故事。",
-  "link": "stories/punch/"
+  "link": "stories/punch/",
+  "t_en": "New column: Banban's Warm Tales",
+  "s_en": "True animal stories to read with your kids. Issue 1 is Punch, the baby monkey who grew up hugging a plush toy."
  },
  {
   "d": "2026-12-13",
   "icon": "🐑",
   "t": "新 LINE 貼圖上架：斑斑成語・羊年賀歲篇！",
   "s": "斑斑、飛飛、丁丁、嘟嘟四隻貓一起拜年，三羊開泰、喜氣羊羊、大發羊財，40 句賀歲成語附白話台詞。",
-  "link": "https://store.line.me/stickershop/product/38687562/zh-Hant"
+  "link": "https://store.line.me/stickershop/product/38687562/zh-Hant",
+  "t_en": "New LINE stickers: Year of the Goat",
+  "s_en": "Banban, Feifei, Dingding and Dudu send their New Year wishes in 40 festive stickers.",
+  "link_en": "https://store.line.me/stickershop/product/38687562/en"
  },
  {
   "d": "2026-12-13",
   "icon": "🖼",
   "t": "斑斑送你一張聖誕電腦桌布！",
   "s": "斑斑、飛飛和嘟嘟在壁爐旁拆禮物，下載放在電腦上，天天過聖誕！",
-  "link": "#xmas"
+  "link": "#xmas",
+  "t_en": "A free Christmas wallpaper from Banban!",
+  "s_en": "Banban, Feifei and Dudu unwrapping presents by the fireplace. Download it and keep Christmas on your desktop all season."
  },
  {
   "d": "2026-12-12",
   "icon": "📚",
   "t": "《喵喵鎮理財冒險》全 6 輯，Kobo 也買得到了！",
   "s": "第一輯到第六輯都在樂天 Kobo 上架囉，Pubu、Kobo 選你喜歡的看。",
-  "link": "money/"
+  "link": "money/",
+  "t_en": "Meow Town Money Adventures is now on Kobo",
+  "s_en": "All six volumes of our Chinese-language comic series about money are available on Kobo and Pubu."
  },
  {
   "d": "2026-12-11",
   "icon": "💌",
   "t": "新 LINE 貼圖上架：斑斑成語・戀愛日常篇！",
   "s": "一見鍾情、朝思暮想、言歸於好、白頭偕老，40 句成語陪你說出心裡話，每張都附白話台詞。",
-  "link": "https://store.line.me/stickershop/product/38627199/zh-Hant"
+  "link": "https://store.line.me/stickershop/product/38627199/zh-Hant",
+  "t_en": "New LINE stickers: Love & Everyday Life",
+  "s_en": "From love at first sight to growing old together — 40 stickers to say what's on your mind.",
+  "link_en": "https://store.line.me/stickershop/product/38627199/en"
  },
  {
   "d": "2026-12-11",
   "icon": "🎥",
   "t": "新的成語短片：亡羊補牢、塞翁失馬、掩耳盜鈴！",
   "s": "補羊圈的牧羊人、丟了馬的老爺爺、摀住耳朵的小偷，一分鐘看懂一個成語！",
-  "link": "https://www.youtube.com/@banbanstudio_tw/shorts"
+  "link": "https://www.youtube.com/@banbanstudio_tw/shorts",
+  "t_en": "Three new idiom cartoons on YouTube",
+  "s_en": "More one-minute cartoons that explain classic Chinese sayings (in Chinese)."
  },
  {
   "d": "2026-12-07",
   "icon": "🐾",
   "t": "兩組新 LINE 貼圖上架：白目日常對話＋斑斑與好友們！",
   "s": "斑斑和姊姊飛飛的白目鬥嘴，還有斑斑、飛飛、丁丁、嘟嘟四貓同框，40 張聊天貼圖，群組最熱鬧。",
-  "link": "https://store.line.me/stickershop/author/6874524/zh-Hant"
+  "link": "https://store.line.me/stickershop/author/6874524/zh-Hant",
+  "t_en": "Two new LINE sticker sets: Sibling Banter + Banban & Friends",
+  "s_en": "Banban squabbling with his big sister Feifei, plus all four cats together — 40 stickers made for lively group chats.",
+  "link_en": "https://store.line.me/stickershop/author/6874524/en"
  },
  {
   "d": "2026-12-06",
   "icon": "🎶",
   "t": "斑斑的聖誕歌來了！",
   "s": "《斑斑的聖誕禮物》中文版、英文版都能聽，還有暖暖的《喵喵鎮的聖誕夜》，點進來一起唱！",
-  "link": "#xmas"
+  "link": "#xmas",
+  "t_en": "Banban's Christmas songs are here!",
+  "s_en": "Listen to “Banban's Christmas Gift” in English or Chinese, plus the cozy instrumental “Christmas Eve in Meow Town.” Come sing along!"
  },
  {
   "d": "2026-12-06",
   "icon": "💬",
   "t": "兩組新 LINE 貼圖上架：姐弟情深篇＋打工人損友篇！",
   "s": "斑斑和姊姊飛飛的暖心日常，還有四隻貓損友的發薪、月底沒錢、加班日常，24 句成語聊天剛剛好。",
-  "link": "https://store.line.me/stickershop/author/6874524/zh-Hant"
+  "link": "https://store.line.me/stickershop/author/6874524/zh-Hant",
+  "t_en": "Two new LINE sticker sets: Sibling Love + Office Buddies",
+  "s_en": "Sweet moments between Banban and Feifei, plus four cat coworkers living for payday, broke by the end of the month and stuck working late.",
+  "link_en": "https://store.line.me/stickershop/author/6874524/en"
  },
  {
   "d": "2026-12-06",
   "icon": "🎄",
   "t": "聖誕重磅推出：《喵喵鎮理財冒險》全 6 輯！",
   "s": "斑斑出書了！看漫畫、開小店，從小學會和錢做好朋友。Pubu 已開賣，Kobo 等書店陸續上架。",
-  "link": "money/"
+  "link": "money/",
+  "t_en": "Banban's first book series: Meow Town Money Adventures",
+  "s_en": "Six volumes of comics that help kids understand money, published in Traditional Chinese."
  },
  {
   "d": "2026-12-06",
   "icon": "🎮",
   "t": "《喵喵鎮小店長》免費試玩開放！",
   "s": "從路邊攤開到小店都免費，讀完一本書就能解鎖全部關卡。",
-  "link": "shop/"
+  "link": "shop/",
+  "t_en": "Little Shopkeeper of Meow Town is free to try!",
+  "s_en": "Start with a tiny street stall and grow it into a real shop — a money game for kids (in Chinese)."
  },
  {
   "d": "2026-12-04",
   "icon": "🎥",
   "t": "新的成語短片：愚公移山、狐假虎威、對牛彈琴！",
   "s": "挖山的老爺爺、裝威風的狐狸、聽不懂音樂的牛，一分鐘看懂一個成語！",
-  "link": "https://www.youtube.com/@banbanstudio_tw/shorts"
+  "link": "https://www.youtube.com/@banbanstudio_tw/shorts",
+  "t_en": "Three new idiom cartoons on YouTube",
+  "s_en": "More one-minute cartoons that explain classic Chinese sayings (in Chinese)."
  },
  {
   "d": "2026-12-04",
   "icon": "🎅",
   "t": "斑斑 LINE 貼圖：聖誕跨年篇＋生活日常篇",
   "s": "斑斑戴上聖誕帽，32 個成語陪你倒數 2027；還有 40 句天天用得到的成語貼圖！",
-  "link": "https://store.line.me/stickershop/author/6874524/zh-Hant"
+  "link": "https://store.line.me/stickershop/author/6874524/zh-Hant",
+  "t_en": "Banban LINE stickers: Christmas & New Year + Everyday",
+  "s_en": "Banban in a Santa hat counting down to 2027, plus 40 stickers for every day of the year.",
+  "link_en": "https://store.line.me/stickershop/author/6874524/en"
  }
 ]

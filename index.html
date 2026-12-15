@@ -7,6 +7,9 @@
 <meta property="og:url" content="https://banbanstudio.github.io/"><meta property="og:image" content="https://banbanstudio.github.io/img/hero_town.jpg"><meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://banbanstudio.github.io/#org", "name": "斑斑工作室", "alternateName": ["Banban Studio", "斑斑工作室 Banban Studio", "Dr. Yuan"], "url": "https://banbanstudio.github.io/", "logo": "https://banbanstudio.github.io/img/avatar.png", "description": "斑斑工作室以挪威森林貓斑斑為主角，製作兒童成語漫畫《成語原來是這樣來的》、兒童財商漫畫《喵喵鎮理財冒險》與學習遊戲。", "sameAs": ["https://www.facebook.com/banbanstudio.tw", "https://www.instagram.com/banbanstudio.tw/", "https://www.youtube.com/@banbanstudio_tw", "https://yuan0520.github.io/chengyu-game/"]}, {"@type": "WebSite", "@id": "https://banbanstudio.github.io/#site", "name": "斑斑工作室 Banban Studio", "alternateName": "斑斑工作室", "url": "https://banbanstudio.github.io/", "inLanguage": "zh-Hant", "publisher": {"@id": "https://banbanstudio.github.io/#org"}}]}</script>
+<script>/* 2026-12-15 中英雙語：第一次依瀏覽器語言（zh 開頭用中文，其他英文），之後記住使用者選擇（localStorage bblang） */
+(function(){var l;try{l=localStorage.getItem('bblang')}catch(e){}if(l!=='zh'&&l!=='en')l=/^zh/i.test(navigator.language||'')?'zh':'en';window.LANG=l;var h=document.documentElement;h.lang=l==='en'?'en':'zh-Hant';h.classList.add('l-'+l);setTimeout(function(){h.classList.add('i18n')},2500)})();
+window.T=function(zh,en){return window.LANG==='en'?en:zh};</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
 <style>
@@ -24,6 +27,12 @@ a{color:inherit}
 nav.top{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:14px 0}
 .logo{display:flex;align-items:center;gap:10px;font-size:24px;text-decoration:none;color:#fff;text-shadow:0 3px 0 #2d7fc9}
 .logo img{width:52px;height:52px;border-radius:50%;border:4px solid #fff;object-fit:cover;box-shadow:0 4px 0 #2d7fc9}
+html.l-en:not(.i18n) body{opacity:0}
+.navr{display:flex;align-items:center}
+.lang{margin-left:10px;font:inherit;font-size:16px;cursor:pointer;background:#fff;color:var(--ink);border:0;padding:6px 12px;border-radius:999px;box-shadow:0 4px 0 #2d7fc9;white-space:nowrap}
+.lang span{opacity:.45}.l-zh .lang [data-l=zh],.l-en .lang [data-l=en]{opacity:1;font-weight:700;color:var(--or)}
+.l-en .htext .hello{font-size:clamp(32px,3.8vw,54px)}.l-en .bubble2{max-width:360px}
+.l-en .xban b,.l-en .sban b{white-space:normal}
 .navb a{margin-left:8px;text-decoration:none;background:#fff;padding:6px 14px;border-radius:999px;font-size:16px;box-shadow:0 4px 0 #2d7fc9}
 .hero{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:10px;padding:10px 0 0}
 .hello{font-size:clamp(34px,6vw,64px);line-height:1.2;margin:0;color:#fff;text-shadow:0 5px 0 #2d7fc9,0 8px 18px #2d7fc955}
@@ -185,16 +194,16 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 </head><body>
 
 <div class="hero2">
- <video class="bgart dvid" autoplay muted loop playsinline preload="auto" poster="img/hero_poster.jpg" aria-label="斑斑和喵喵鎮的朋友們在山坡上歡迎你"><source src="img/hero_loop.mp4" type="video/mp4"></video>
- <img class="bgart mimg" src="img/hero_town_m.jpg" alt="斑斑和喵喵鎮的朋友們在山坡上歡迎你">
- <nav class="top w2"><a class="logo" href="./"><img src="banban.jpg" alt="斑斑">斑斑工作室</a>
-  <div class="navb"><a href="#board">👀 人次</a><a href="#news">📣 快報</a><a href="#play">🎈 玩什麼</a><a href="stories/">🐾 暖心報</a><a href="#friends">🐾 認識朋友</a><a href="#club">💬 朋友圈</a><a href="#parents">👨‍👩‍👧 給爸媽</a></div></nav>
+ <video class="bgart dvid" autoplay muted loop playsinline preload="auto" poster="img/hero_poster.jpg" aria-label="斑斑和喵喵鎮的朋友們在山坡上歡迎你" data-en-aria-label="Banban and friends from Meow Town waving hello on a grassy hill"><source src="img/hero_loop.mp4" type="video/mp4"></video>
+ <img class="bgart mimg" src="img/hero_town_m.jpg" alt="斑斑和喵喵鎮的朋友們在山坡上歡迎你" data-en-alt="Banban and friends from Meow Town waving hello on a grassy hill">
+ <nav class="top w2"><a class="logo" href="./"><img src="banban.jpg" alt="斑斑" data-en-alt="Banban"><span data-en="Banban Studio">斑斑工作室</span></a><div class="navr">
+  <div class="navb"><a href="#board" data-en="👀 Visits">👀 人次</a><a href="#news" data-en="📣 News">📣 快報</a><a href="#play" data-en="🎈 Play">🎈 玩什麼</a><a href="stories/" data-en="🐾 Warm Tales">🐾 暖心報</a><a href="#friends" data-en="🐾 Friends">🐾 認識朋友</a><a href="#club" data-en="💬 Join Us">💬 朋友圈</a><a href="#parents" data-en="👨‍👩‍👧 Parents">👨‍👩‍👧 給爸媽</a></div><button class="lang" id="langBtn" type="button" aria-label="切換語言 Switch language"><span data-l="zh">中</span>／<span data-l="en">EN</span></button></div></nav>
  <div class="htext">
-  <a class="xban" href="money/"><span class="cv"><img src="money/c/book1.webp" alt=""><img src="money/c/book2.webp" alt=""><img src="money/c/book6.webp" alt=""></span><span><small>🎄 聖誕重磅推出・Pubu、Kobo 都買得到</small><b>斑斑出書了！《喵喵鎮理財冒險》全 6 輯</b></span><span class="gx">馬上看 ▶</span></a>
-  <a class="sban" href="stories/punch/"><img src="img/card_stories.jpg" alt="小獼猴胖奇抱著橘色紅毛猩猩玩偶"><span><small>🐾 新專欄・斑斑暖心報｜🎵 附英文兒歌專輯</small><b>抱著玩偶長大的小猴胖奇</b></span><span class="gx">讀故事 ▶</span></a>
-  <h1 class="hello"><span>歡</span><span>迎</span><span>光</span><span>臨</span><br>斑斑的世界！</h1>
-  <div class="lead">這裡有好笑的<b>成語漫畫</b>、好玩的<b>闖關遊戲</b>，還有一整個<b>喵喵鎮</b>的貓咪朋友在等你！</div>
-  <div class="bigbtns"><a class="bb game" href="https://yuan0520.github.io/chengyu-game/" target="_blank">🎮 去玩遊戲</a><a class="bb book" href="chengyu/">📚 看故事書</a><a class="bb" style="background:#d7263d;box-shadow:0 7px 0 #9e1527" href="money/">🎄 理財新書</a><a class="bb" style="background:#8b5a8c;box-shadow:0 7px 0 #5f3a60" href="stories/">🐾 暖心報</a></div>
+  <a class="xban" href="money/"><span class="cv"><img src="money/c/book1.webp" alt=""><img src="money/c/book2.webp" alt=""><img src="money/c/book6.webp" alt=""></span><span><small data-en="🎄 New for Christmas · Meow Town Money Adventures (in Chinese)">🎄 聖誕重磅推出・Pubu、Kobo 都買得到</small><b data-en="Banban's first book series is here!">斑斑出書了！《喵喵鎮理財冒險》全 6 輯</b></span><span class="gx" data-en="Take a look ▶">馬上看 ▶</span></a>
+  <a class="sban" href="stories/punch/"><img src="img/card_stories.jpg" alt="小獼猴胖奇抱著橘色紅毛猩猩玩偶" data-en-alt="Punch the baby macaque hugging an orange orangutan plush"><span><small data-en="🐾 New column · 🎵 with an English kids' album">🐾 新專欄・斑斑暖心報｜🎵 附英文兒歌專輯</small><b data-en="Punch, the monkey and his plush toy">抱著玩偶長大的小猴胖奇</b></span><span class="gx" data-en="Read ▶">讀故事 ▶</span></a>
+  <h1 class="hello" data-en="<span>Welcome</span> <span>to</span><br>Banban's World!"><span>歡</span><span>迎</span><span>光</span><span>臨</span><br>斑斑的世界！</h1>
+  <div class="lead" data-en="Funny <b>comics</b>, playful <b>games</b>, catchy <b>songs</b> — and a whole town of cat friends in <b>Meow Town</b> waiting to meet you!">這裡有好笑的<b>成語漫畫</b>、好玩的<b>闖關遊戲</b>，還有一整個<b>喵喵鎮</b>的貓咪朋友在等你！</div>
+  <div class="bigbtns"><a class="bb game" href="https://yuan0520.github.io/chengyu-game/" target="_blank" data-en="🎮 Play games">🎮 去玩遊戲</a><a class="bb book" href="chengyu/" data-en="📚 Comic books">📚 看故事書</a><a class="bb" style="background:#d7263d;box-shadow:0 7px 0 #9e1527" href="money/" data-en="🎄 New books">🎄 理財新書</a><a class="bb" style="background:#8b5a8c;box-shadow:0 7px 0 #5f3a60" href="stories/" data-en="🐾 Warm Tales">🐾 暖心報</a></div>
  </div>
   <div class="bubble2" id="say" onclick="location.href='money/'" style="cursor:pointer"></div>
   <div class="wave"></div>
@@ -206,12 +215,13 @@ var ny=!xmas&&(/ny=1/.test(q)||(!off&&((m===12&&day>=27)||(m===1&&day<=5))));win
 /* 每週換一句斑斑的話 */
 var L=['一三五晚上 8 點，有新的成語短片喔！','今天要闖幾關呢？喵～','看完一個成語，就多一個好朋友！','小店長在準備開店了，等等我！','你最喜歡哪個成語？告訴斑斑！','天氣變冷了，記得穿暖暖再來玩！'];
 var wk=Math.floor((d-new Date(2026,10,16))/6048e5);var say=document.getElementById('say');
-say.textContent=xmas?(day>=24?'聖誕快樂！':'聖誕禮物在這裡！')+'斑斑出書了 📚':ny?(m===12?'新年快到囉！一起倒數 🎉':'新年快樂！今年也一起加油 🎉'):L[((wk%L.length)+L.length)%L.length];
+var LE=['How many levels will you beat today? Meow~','Every story brings a new friend!','The little shopkeeper is almost ready to open!','Which song is your favorite? Tell Banban!','It\'s getting chilly — bundle up and come play!','Come say hi to everyone in Meow Town!'];
+window.bbSay=function(){var en=window.LANG==='en',A=en?LE:L;say.textContent=xmas?(en?(day>=24?'Merry Christmas! ':'Christmas is here! ')+'Banban has a new book 📚':(day>=24?'聖誕快樂！':'聖誕禮物在這裡！')+'斑斑出書了 📚'):ny?(en?(m===12?'New Year\'s almost here! Let\'s count down 🎉':'Happy New Year! Let\'s make it a great one 🎉'):(m===12?'新年快到囉！一起倒數 🎉':'新年快樂！今年也一起加油 🎉')):A[((wk%A.length)+A.length)%A.length]};bbSay();
 if(!xmas&&!ny)return;var R=document.documentElement;R.classList.add('fest',xmas?'xmas':'ny');
 var v=document.querySelector('.hero2 .dvid'),im=document.querySelector('.hero2 .mimg');
 var P=xmas?'img/hero_xmas.jpg':'img/hero_newyear.jpg',A=xmas?'下雪的喵喵鎮，斑斑戴聖誕帽和朋友們在聖誕樹旁歡迎你':'跨年夜的喵喵鎮放煙火，斑斑和朋友們戴派對帽一起歡呼';
 try{v.pause();v.querySelectorAll('source').forEach(function(x){x.remove()});v.poster=P;v.load()}catch(e){}
-im.src=P;im.alt=A;
+var AE=xmas?'Snowy Meow Town: Banban in a Santa hat with friends by the Christmas tree':'New Year\'s Eve fireworks over Meow Town, with Banban and friends cheering in party hats';im.src=P;im.alt=A;im.dataset.enAlt=AE;try{v.setAttribute('aria-label',A);v.dataset.enAriaLabel=AE}catch(e){}
 var C=['#ffd54a','#ff7eb6','#7fd3ff','#b48cff','#8ef0a0','#fff'];
 var sn=document.createElement('div');sn.className='snow';sn.setAttribute('aria-hidden','true');var h='';
 for(var k=0;k<36;k++){h+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;font-size:'+(8+Math.random()*16).toFixed(0)+'px;opacity:'+(.5+Math.random()*.5).toFixed(2)+';animation-duration:'+(7+Math.random()*9).toFixed(1)+'s;animation-delay:-'+(Math.random()*14).toFixed(1)+'s'+(ny?';color:'+C[k%C.length]:'')+'">'+(xmas?(k%3?'●':'❄'):(k%2?'✦':'■'))+'</i>'}
@@ -220,140 +230,144 @@ document.addEventListener('DOMContentLoaded',function(){var st=document.querySel
 })();</script>
 
 <div class="w">
-<div class="board" id="board"><h2>👀 斑斑瀏覽人次看板</h2><div class="nums">
- <div class="big"><b id="bdTotal">…</b><small>總瀏覽人次</small></div>
- <div><b id="bdSite">…</b><small>📖 看成語故事</small></div>
- <div><b id="bdGame">…</b><small>🎮 玩成語遊戲</small></div>
- <div><b id="bdShop">…</b><small>💰 玩財商遊戲</small></div>
- <div><b id="bdHome">…</b><small>🏠 這個首頁</small></div></div>
- <div style="font-size:13px;opacity:.65;margin-top:8px">謝謝每一位來找斑斑玩的朋友！</div></div>
+<div class="board" id="board"><h2 data-en="👀 Banban's Visitor Board">👀 斑斑瀏覽人次看板</h2><div class="nums">
+ <div class="big"><b id="bdTotal">…</b><small data-en="Total visits">總瀏覽人次</small></div>
+ <div><b id="bdSite">…</b><small data-en="📖 Idiom stories">📖 看成語故事</small></div>
+ <div><b id="bdGame">…</b><small data-en="🎮 Idiom game">🎮 玩成語遊戲</small></div>
+ <div><b id="bdShop">…</b><small data-en="💰 Money game">💰 玩財商遊戲</small></div>
+ <div><b id="bdHome">…</b><small data-en="🏠 This page">🏠 這個首頁</small></div></div>
+ <div style="font-size:13px;opacity:.65;margin-top:8px" data-en="Thank you to every friend who comes to play with Banban!">謝謝每一位來找斑斑玩的朋友！</div></div>
 <script>(function(){var C='https://chengyu.goatcounter.com/counter/',g=function(p){return fetch(C+encodeURIComponent(p)+'.json').then(function(r){return r.ok?r.json():{count:'0'}}).then(function(d){return parseInt(String(d.count).replace(/\D/g,''))||0}).catch(function(){return null})};
 Promise.all([g('TOTAL'),g('/chengyu-game/'),g('/chengyu-game/promo/'),g('/'),g('/shop/')]).then(function(a){if(a[0]==null){document.getElementById('board').style.display='none';return}var f=function(n){return n.toLocaleString('zh-TW')};
 document.getElementById('bdHome').textContent=f(a[3]||0);document.getElementById('bdTotal').textContent=f(a[0]);document.getElementById('bdGame').textContent=f(a[1]||0);document.getElementById('bdShop').textContent=f(a[4]||0);document.getElementById('bdSite').textContent=f(Math.max(0,a[0]-(a[1]||0)-(a[2]||0)-(a[4]||0)))})})();</script>
 <section id="news" style="padding-bottom:10px">
- <div class="ttlw"><img class="stk r" src="img/sticker_wave.webp" alt=""><h2 class="ttl">📣 斑斑<em>快報</em></h2></div>
- <p class="sub">最新消息都在這裡！</p>
+ <div class="ttlw"><img class="stk r" src="img/sticker_wave.webp" alt=""><h2 class="ttl" data-en="📣 Banban <em>News</em>">📣 斑斑<em>快報</em></h2></div>
+ <p class="sub" data-en="Everything new, all in one place!">最新消息都在這裡！</p>
  <div class="news" id="newsList"></div>
 </section>
-<section id="xmas" aria-label="斑斑的聖誕小站"><div class="xbox">
- <img class="cov" src="img/xmas_song.jpg" alt="斑斑抱著親手做的聖誕卡片，和喵喵鎮的朋友在雪地裡" loading="lazy">
- <div><h2>🎄 斑斑的聖誕小站</h2>
+<section id="xmas" aria-label="斑斑的聖誕小站" data-en-aria-label="Banban's Christmas Corner"><div class="xbox">
+ <img class="cov" src="img/xmas_song.jpg" alt="斑斑抱著親手做的聖誕卡片，和喵喵鎮的朋友在雪地裡" data-en-alt="Banban holding a handmade Christmas card with Meow Town friends in the snow" loading="lazy">
+ <div><h2 data-en="🎄 Banban's Christmas Corner">🎄 斑斑的聖誕小站</h2>
   <div class="xcd">距離聖誕節還有 <b id="xcdN">…</b> 天</div>
   <div class="adv" id="adv" aria-hidden="true"></div>
-  <p>每天點一格小日曆，打開斑斑準備的聖誕禮物！還有 24 首聖誕歌、做聖誕卡、斑斑換裝、著色頁和成語短片。</p>
-  <div class="songs"><button class="sg" data-src="audio/bgm_zh.mp3">▶ 中文版</button><button class="sg" data-src="audio/bgm_en.mp3">▶ 英文版</button><button class="sg" data-src="audio/xc_jingle.mp3">▶ 叮叮噹</button></div>
-  <div class="xact"><a href="xmas/#advent">🎁 今天的禮物</a><a href="xmas/#music">🎶 聖誕點唱機（24 首）</a><a href="xmas/#card">💌 做聖誕卡</a><a href="xmas/#dress">🎅 斑斑換裝</a><a href="xmas/#color">🖍 著色頁</a><a href="xmas/#video">🎬 成語短片</a><a href="xmas/#wish">🧦 許願襪</a><a href="xmas/#quiz">❓ 成語猜謎</a><a href="shop/">🍪 小店長聖誕活動</a></div>
-  <div class="wpgift"><img src="img/wallpaper_xmas.jpg" alt="斑斑、飛飛和嘟嘟在壁爐旁拆聖誕禮物" loading="lazy" width="1200" height="800"><div><b>🎁 斑斑送你一張電腦桌布！</b><span>斑斑、飛飛和嘟嘟在壁爐旁拆禮物，放在電腦上，每天都有聖誕節的感覺。</span><a class="dl" href="xmas/wp/wp_desktop.jpg" download="斑斑聖誕電腦桌布.jpg">⬇ 下載桌布</a></div></div>
+  <p data-en="Tap a door on the little calendar each day to open a gift from Banban! There are also 24 Christmas songs, card making, dress-up, coloring pages and short cartoons.">每天點一格小日曆，打開斑斑準備的聖誕禮物！還有 24 首聖誕歌、做聖誕卡、斑斑換裝、著色頁和成語短片。</p>
+  <div class="songs"><button class="sg" data-src="audio/bgm_zh.mp3" data-en="▶ In Chinese">▶ 中文版</button><button class="sg" data-src="audio/bgm_en.mp3" data-en="▶ In English">▶ 英文版</button><button class="sg" data-src="audio/xc_jingle.mp3" data-en="▶ Jingle Bells">▶ 叮叮噹</button></div>
+  <div class="xact"><a href="xmas/#advent" data-en="🎁 Today's gift">🎁 今天的禮物</a><a href="xmas/#music" data-en="🎶 Christmas jukebox (24 songs)">🎶 聖誕點唱機（24 首）</a><a href="xmas/#card" data-en="💌 Make a card">💌 做聖誕卡</a><a href="xmas/#dress" data-en="🎅 Dress up Banban">🎅 斑斑換裝</a><a href="xmas/#color" data-en="🖍 Coloring pages">🖍 著色頁</a><a href="xmas/#video" data-en="🎬 Idiom cartoons">🎬 成語短片</a><a href="xmas/#wish" data-en="🧦 Wish stocking">🧦 許願襪</a><a href="xmas/#quiz" data-en="❓ Idiom riddles">❓ 成語猜謎</a><a href="shop/" data-en="🍪 Shopkeeper Christmas event">🍪 小店長聖誕活動</a></div>
+  <div class="wpgift"><img src="img/wallpaper_xmas.jpg" alt="斑斑、飛飛和嘟嘟在壁爐旁拆聖誕禮物" data-en-alt="Banban, Feifei and Dudu unwrapping presents by the fireplace" loading="lazy" width="1200" height="800"><div><b data-en="🎁 A free desktop wallpaper from Banban!">🎁 斑斑送你一張電腦桌布！</b><span data-en="Banban, Feifei and Dudu unwrapping presents by the fireplace — a little Christmas on your screen every day.">斑斑、飛飛和嘟嘟在壁爐旁拆禮物，放在電腦上，每天都有聖誕節的感覺。</span><a class="dl" href="xmas/wp/wp_desktop.jpg" download="斑斑聖誕電腦桌布.jpg" data-en-download="Banban-Christmas-wallpaper.jpg" data-en="⬇ Download">⬇ 下載桌布</a></div></div>
  </div></div></section>
 <section id="play">
- <div class="ttlw"><img class="stk l" src="img/sticker_game.webp" alt=""><h2 class="ttl">今天想<em>玩什麼</em>？</h2><img class="stk r" src="img/sticker_read.webp" alt=""></div>
- <p class="sub">點一張卡片，開始你的冒險！</p>
+ <div class="ttlw"><img class="stk l" src="img/sticker_game.webp" alt=""><h2 class="ttl" data-en="What shall we <em>play</em> today?">今天想<em>玩什麼</em>？</h2><img class="stk r" src="img/sticker_read.webp" alt=""></div>
+ <p class="sub" data-en="Pick a card and start your adventure!">點一張卡片，開始你的冒險！</p>
  <div class="tickets">
-  <a class="tk c3" href="money/"><span class="badge">🎄 聖誕重磅推出</span>
+  <a class="tk c3" href="money/"><span class="badge" data-en="🎄 New">🎄 聖誕重磅推出</span>
    <div class="pic" style="background-image:url(img/card_money.jpg)"></div>
-   <div class="bd"><h3>喵喵鎮理財冒險</h3><p>斑斑出書了！全 6 輯，看漫畫、開小店，從小學會和錢做好朋友。</p>
-   <span class="go" style="background:#d7263d">看 6 輯・短片・兒歌 ▶</span></div></a>
-  <a class="tk c4" href="stories/"><span class="badge">🆕 新專欄</span>
+   <div class="bd"><h3 data-en="Meow Town Money Adventures">喵喵鎮理財冒險</h3><p data-en="A six-volume comic series that helps kids make friends with money, published in Traditional Chinese.">斑斑出書了！全 6 輯，看漫畫、開小店，從小學會和錢做好朋友。</p>
+   <span class="go" style="background:#d7263d" data-en="See the books ▶">看 6 輯・短片・兒歌 ▶</span></div></a>
+  <a class="tk c4" href="stories/"><span class="badge" data-en="🆕 New column">🆕 新專欄</span>
    <div class="pic" style="background-image:url(img/card_stories.jpg)"></div>
-   <div class="bd"><h3>斑斑暖心報・萬物有靈</h3><p>第 1 期：抱著玩偶長大的小猴胖奇（漫畫版、伴讀短片、英文兒歌 MV）。和孩子一起讀真實的動物故事。</p>
-   <span class="go" style="background:#8b5a8c">讀故事 ▶</span></div></a>
-  <a class="tk c2" href="https://store.line.me/stickershop/author/6874524/zh-Hant" target="_blank" rel="noopener"><span class="badge">🆕 新貼圖上架</span>
+   <div class="bd"><h3 data-en="Banban's Warm Tales">斑斑暖心報・萬物有靈</h3><p data-en="True animal stories to share with your kids. Issue 1: Punch, the baby monkey who grew up hugging a plush toy — with a comic, a read-along video and an album of English songs.">第 1 期：抱著玩偶長大的小猴胖奇（漫畫版、伴讀短片、英文兒歌 MV）。和孩子一起讀真實的動物故事。</p>
+   <span class="go" style="background:#8b5a8c" data-en="Read the story ▶">讀故事 ▶</span></div></a>
+  <a class="tk c2" href="https://store.line.me/stickershop/author/6874524/zh-Hant" data-en-href="https://store.line.me/stickershop/author/6874524/en" target="_blank" rel="noopener"><span class="badge" data-en="🆕 New stickers">🆕 新貼圖上架</span>
    <div class="pic" style="background-image:url(img/card_stickers.jpg)"></div>
-   <div class="bd"><h3>斑斑 LINE 貼圖</h3><p>羊年賀歲篇新上架！四隻貓一起拜年，三羊開泰、喜氣羊羊，過年傳祝福剛剛好。</p>
-   <span class="go" style="background:#06c755">去 LINE 小舖 ▶</span></div></a>
-  <a class="tk c1" href="chengyu/"><span class="badge">📚 15 本漫畫電子書</span>
+   <div class="bd"><h3 data-en="Banban LINE Stickers">斑斑 LINE 貼圖</h3><p data-en="Just out: the Year of the Goat set! Four cats sending New Year wishes — perfect for holiday group chats.">羊年賀歲篇新上架！四隻貓一起拜年，三羊開泰、喜氣羊羊，過年傳祝福剛剛好。</p>
+   <span class="go" style="background:#06c755" data-en="Visit the LINE Store ▶">去 LINE 小舖 ▶</span></div></a>
+  <a class="tk c1" href="chengyu/"><span class="badge" data-en="📚 15 e-books">📚 15 本漫畫電子書</span>
    <div class="pic" style="background-image:url(img/card_book.jpg)"></div>
-   <div class="bd"><h3>成語原來是這樣來的</h3><p>一個成語一頁漫畫，看完笑一笑，成語就記住了！</p>
-   <span class="go" style="background:var(--or)">看書・買書 ▶</span></div></a>
-  <a class="tk c2" href="https://yuan0520.github.io/chengyu-game/" target="_blank"><span class="badge">🎮 免費玩</span>
+   <div class="bd"><h3 data-en="The Stories Behind Chinese Idioms">成語原來是這樣來的</h3><p data-en="One idiom, one funny comic page — a 15-volume series in Traditional Chinese.">一個成語一頁漫畫，看完笑一笑，成語就記住了！</p>
+   <span class="go" style="background:var(--or)" data-en="See the series ▶">看書・買書 ▶</span></div></a>
+  <a class="tk c2" href="https://yuan0520.github.io/chengyu-game/" target="_blank"><span class="badge" data-en="🎮 Free">🎮 免費玩</span>
    <div class="pic" style="background-image:url(img/card_game.jpg)"></div>
-   <div class="bd"><h3>成語闖關遊戲</h3><p>穿越到古代，480 關成語大挑戰！</p>
-   <span class="go" style="background:var(--gr)">馬上玩 ▶</span></div></a>
-  <a class="tk c4" href="shop/" target="_blank" rel="noopener"><span class="badge">🎮 免費試玩</span>
+   <div class="bd"><h3 data-en="Idiom Quest">成語闖關遊戲</h3><p data-en="Travel back to ancient China and take on 480 levels of idiom puzzles (in Chinese).">穿越到古代，480 關成語大挑戰！</p>
+   <span class="go" style="background:var(--gr)" data-en="Play now ▶">馬上玩 ▶</span></div></a>
+  <a class="tk c4" href="shop/" target="_blank" rel="noopener"><span class="badge" data-en="🎮 Free to try">🎮 免費試玩</span>
    <div class="pic" style="background-image:url(img/card_shop.jpg)"></div>
-   <div class="bd"><h3>喵喵鎮小店長</h3><p>從路邊攤開到斑斑飲食集團！讀完一本書，換你當老闆。</p>
-   <span class="go" style="background:#9b7bff">馬上開店 ▶</span></div></a>
+   <div class="bd"><h3 data-en="Little Shopkeeper of Meow Town">喵喵鎮小店長</h3><p data-en="Grow a tiny street stall into Banban's own restaurant group — and learn how money works along the way.">從路邊攤開到斑斑飲食集團！讀完一本書，換你當老闆。</p>
+   <span class="go" style="background:#9b7bff" data-en="Open your shop ▶">馬上開店 ▶</span></div></a>
  </div>
 </section>
 </div>
 
 <div class="town"><div class="w">
 <section id="friends">
- <div class="ttlw"><img class="stk r" id="stkWinter" src="img/sticker_snowman.webp" alt="" style="display:none"><h2 class="ttl">認識<em>喵喵鎮</em>的朋友</h2></div>
- <p class="sub">點點看，他們會跳起來喔！</p>
+ <div class="ttlw"><img class="stk r" id="stkWinter" src="img/sticker_snowman.webp" alt="" style="display:none"><h2 class="ttl" data-en="Meet the friends of <em>Meow Town</em>">認識<em>喵喵鎮</em>的朋友</h2></div>
+ <p class="sub" data-en="Give them a tap — they'll jump!">點點看，他們會跳起來喔！</p>
  <div class="cast">
-  <div class="mate"><img src="img/banban.webp" alt="斑斑"><b>斑斑</b><small>愛冒險的挪威森林貓，什麼都想試試看</small></div>
-  <div class="mate"><img src="img/feifei.webp" alt="飛飛"><b>飛飛</b><small>斑斑的姊姊，沉穩又溫柔</small></div>
-  <div class="mate"><img src="img/dingding.webp" alt="丁丁"><b>丁丁</b><small>英國短毛貓，總是一臉睏睏、酷酷的</small></div>
-  <div class="mate"><img src="img/dudu.webp" alt="嘟嘟"><b>嘟嘟</b><small>布偶貓小弟弟，天真又愛撒嬌</small></div>
-  <div class="mate"><img src="img/laicai.webp" alt="來財"><b>來財</b><small>聰明的藍貓，很會算錢，脾氣有點急</small></div>
+  <div class="mate"><img src="img/banban.webp" alt="斑斑" data-en-alt="Banban"><b data-en="Banban">斑斑</b><small data-en="An adventurous Norwegian Forest Cat who wants to try everything">愛冒險的挪威森林貓，什麼都想試試看</small></div>
+  <div class="mate"><img src="img/feifei.webp" alt="飛飛" data-en-alt="Feifei"><b data-en="Feifei">飛飛</b><small data-en="Banban's big sister — calm, steady and kind">斑斑的姊姊，沉穩又溫柔</small></div>
+  <div class="mate"><img src="img/dingding.webp" alt="丁丁" data-en-alt="Dingding"><b data-en="Dingding">丁丁</b><small data-en="A British Shorthair who always looks sleepy (and very cool)">英國短毛貓，總是一臉睏睏、酷酷的</small></div>
+  <div class="mate"><img src="img/dudu.webp" alt="嘟嘟" data-en-alt="Dudu"><b data-en="Dudu">嘟嘟</b><small data-en="The littlest one, a Ragdoll — sweet, curious and a bit of a cuddle bug">布偶貓小弟弟，天真又愛撒嬌</small></div>
+  <div class="mate"><img src="img/laicai.webp" alt="來財" data-en-alt="Laicai"><b data-en="Laicai">來財</b><small data-en="A clever blue cat who's great with numbers — and a little impatient">聰明的藍貓，很會算錢，脾氣有點急</small></div>
  </div>
 </section>
 </div></div>
 
 <div class="w">
 <section id="parents"><div class="parents">
- <div><h2>👨‍👩‍👧 給爸爸媽媽</h2>
- <p class="q">好的學習，應該讓孩子自己想翻下一頁。</p>
- <p>斑斑工作室由作者 Dr. Yuan 創立，用漫畫、故事和遊戲，把成語典故、做人的道理、錢該怎麼用，變成孩子自己想讀、想玩的內容。主角斑斑，就是我們家真的那隻挪威森林貓。</p>
- <p style="background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:10px 14px"><b>📚 《成語原來是這樣來的》全 15 輯電子書</b>：480 個成語、每個一頁四格漫畫＋成語卡，書末附小測驗與練習本。<br><a href="https://www.pubu.com.tw/store/dryuan" target="_blank" rel="noopener">Pubu</a>・<a href="https://www.kobo.com/tw/zh/search?query=%E6%88%90%E8%AA%9E%E5%8E%9F%E4%BE%86%E6%98%AF%E9%80%99%E6%A8%A3%E4%BE%86%E7%9A%84" target="_blank" rel="noopener">樂天 Kobo</a>・<a href="https://www.amazon.com/s?k=%E6%88%90%E8%AA%9E%E5%8E%9F%E4%BE%86%E6%98%AF%E9%80%99%E6%A8%A3%E4%BE%86%E7%9A%84&i=digital-text" target="_blank" rel="noopener">Amazon Kindle</a>・<a href="chengyu/">看各輯介紹與成語查詢 ›</a></p>
+ <div><h2 data-en="👨‍👩‍👧 For Parents">👨‍👩‍👧 給爸爸媽媽</h2>
+ <p class="q" data-en="Great learning makes kids want to turn the page on their own.">好的學習，應該讓孩子自己想翻下一頁。</p>
+ <p data-en="Banban Studio was founded by author Dr. Yuan. Through comics, stories, songs and games, we turn old sayings, good values and everyday money sense into things kids actually want to read and play. Our star, Banban, is our very own Norwegian Forest Cat.">斑斑工作室由作者 Dr. Yuan 創立，用漫畫、故事和遊戲，把成語典故、做人的道理、錢該怎麼用，變成孩子自己想讀、想玩的內容。主角斑斑，就是我們家真的那隻挪威森林貓。</p>
+ <p style="background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:10px 14px"><span data-en="<b>📚 The Stories Behind Chinese Idioms</b>: a 15-volume Chinese-language e-book series with 480 idioms, each told as a one-page comic.<br>"><b>📚 《成語原來是這樣來的》全 15 輯電子書</b>：480 個成語、每個一頁四格漫畫＋成語卡，書末附小測驗與練習本。<br></span><a href="https://www.pubu.com.tw/store/dryuan" target="_blank" rel="noopener">Pubu</a>・<a href="https://www.kobo.com/tw/zh/search?query=%E6%88%90%E8%AA%9E%E5%8E%9F%E4%BE%86%E6%98%AF%E9%80%99%E6%A8%A3%E4%BE%86%E7%9A%84" target="_blank" rel="noopener" data-en="Kobo">樂天 Kobo</a>・<a href="https://www.amazon.com/s?k=%E6%88%90%E8%AA%9E%E5%8E%9F%E4%BE%86%E6%98%AF%E9%80%99%E6%A8%A3%E4%BE%86%E7%9A%84&i=digital-text" target="_blank" rel="noopener">Amazon Kindle</a>・<a href="chengyu/" data-en="About the series ›">看各輯介紹與成語查詢 ›</a></p>
  <div class="vals">
-  <div><b>有根有據</b>每個成語都查出處，理財觀念都對照生活。</div>
-  <div><b>好笑好記</b>一頁一個故事，先笑出來，再記起來。</div>
-  <div><b>讀玩合一</b>書和遊戲同一群角色，讀完再玩、玩完再讀。</div>
-  <div><b>親子共讀</b>孩子自己能讀，也適合一起讀、一起聊。</div>
+  <div data-en="<b>Well researched</b>Every idiom is traced to its source, and every money lesson ties back to real life."><b>有根有據</b>每個成語都查出處，理財觀念都對照生活。</div>
+  <div data-en="<b>Fun to remember</b>One story per page: laugh first, and it sticks."><b>好笑好記</b>一頁一個故事，先笑出來，再記起來。</div>
+  <div data-en="<b>Read, then play</b>Books and games share the same characters, so kids happily go back and forth."><b>讀玩合一</b>書和遊戲同一群角色，讀完再玩、玩完再讀。</div>
+  <div data-en="<b>Made for families</b>Easy for kids to read alone, and just as good to read and talk about together."><b>親子共讀</b>孩子自己能讀，也適合一起讀、一起聊。</div>
  </div>
- <div class="what"><span>📚 兒童漫畫電子書</span><span>🎮 學習遊戲</span><span>🎬 一分鐘短影音</span><span>📝 學習單</span></div>
+ <div class="what"><span data-en="📚 Kids' comic e-books">📚 兒童漫畫電子書</span><span data-en="🎮 Learning games">🎮 學習遊戲</span><span data-en="🎬 One-minute videos">🎬 一分鐘短影音</span><span data-en="📝 Worksheets">📝 學習單</span></div>
  </div>
- <img class="pimg" src="img/parents.jpg" alt="親子一起看斑斑的漫畫">
+ <img class="pimg" src="img/parents.jpg" alt="親子一起看斑斑的漫畫" data-en-alt="A parent and child reading a Banban comic together">
 </div></section>
 
 
 <section id="club" class="club">
- <h2 class="ttl">斑斑<em>朋友圈</em></h2>
- <p class="sub">加斑斑當朋友、揪朋友一起玩，也來說說你們家的讀書心得！</p>
+ <h2 class="ttl" data-en="Join <em>Banban's Circle</em>">斑斑<em>朋友圈</em></h2>
+ <p class="sub" data-en="Follow Banban, bring your friends, and tell us what your family has been reading!">加斑斑當朋友、揪朋友一起玩，也來說說你們家的讀書心得！</p>
  <div class="g3">
-  <div class="cbox"><h3>🐾 加斑斑當朋友</h3><p>追蹤斑斑，每週有新的一分鐘成語短片、喵喵鎮理財小故事和斑斑音樂。</p>
+  <div class="cbox"><h3 data-en="🐾 Follow Banban">🐾 加斑斑當朋友</h3><p data-en="New one-minute cartoons, little Meow Town stories and Banban's music every week.">追蹤斑斑，每週有新的一分鐘成語短片、喵喵鎮理財小故事和斑斑音樂。</p>
    <div class="sbtn"><a href="https://www.youtube.com/@banbanstudio_tw?sub_confirmation=1" target="_blank" rel="noopener" style="background:#e33b2e">▶️ YouTube</a><a href="https://www.instagram.com/banbanstudio.tw/" target="_blank" rel="noopener" style="background:#c13584">📷 Instagram</a><a href="https://www.threads.com/@banbanstudio.tw" target="_blank" rel="noopener" style="background:#3a2e26">🧵 Threads</a><a href="https://www.tiktok.com/@banbanstudio.tw" target="_blank" rel="noopener" style="background:#1fb5bd">🎵 TikTok</a><a href="https://www.facebook.com/banbanstudio.tw" target="_blank" rel="noopener" style="background:#1877f2">📘 Facebook</a></div>
-   <p class="cnote">社群平台要滿 13 歲才能註冊，小朋友請和爸爸媽媽一起看喔。</p></div>
-  <div class="cbox"><h3>🎈 揪朋友一起玩</h3><p>把斑斑分享給同學的爸媽、班級群組，大家一起比賽闖關！</p>
-   <div class="sbtn"><a id="shLine" target="_blank" rel="noopener" style="background:#06c755">LINE 分享</a><a id="shFb" target="_blank" rel="noopener" style="background:#1877f2">Facebook</a><button id="shCopy" style="background:var(--or)">🔗 複製連結</button></div>
-   <p class="cnote" id="shMsg">分享的是斑斑官網連結，不會帶出你的任何個人資料。</p></div>
-  <div class="cbox"><h3>💬 分享使用心得</h3><p>孩子最喜歡哪個成語？玩到第幾關？寫給斑斑，我們會挑出來放在下面的心得牆。</p>
-   <div class="sbtn"><a id="rvMail" href="mailto:banbanstudio.tw@gmail.com?subject=%E6%96%91%E6%96%91%E5%BF%83%E5%BE%97%E5%88%86%E4%BA%AB&body=%E6%9A%B1%E7%A8%B1%EF%BC%88%E6%9C%83%E5%88%8A%E7%99%BB%E5%9C%A8%E7%B6%B2%E7%AB%99%EF%BC%8C%E8%AB%8B%E4%B8%8D%E8%A6%81%E5%AF%AB%E5%AD%A9%E5%AD%90%E5%85%A8%E5%90%8D%EF%BC%89%EF%BC%9A%0A%E8%BA%AB%E5%88%86%EF%BC%88%E4%BE%8B%EF%BC%9A%E5%B0%8F%E4%B8%89%E5%AA%BD%E5%AA%BD%E3%80%81%E5%9C%8B%E5%B0%8F%E8%80%81%E5%B8%AB%EF%BC%89%EF%BC%9A%0A%E5%BF%83%E5%BE%97%EF%BC%88%E8%AE%80%E4%BA%86%E5%93%AA%E4%B8%80%E8%BC%AF%E3%80%81%E7%8E%A9%E4%BA%86%E9%81%8A%E6%88%B2%E3%80%81%E5%AD%A9%E5%AD%90%E7%9A%84%E5%8F%8D%E6%87%89%E9%83%BD%E5%8F%AF%E4%BB%A5%EF%BC%89%EF%BC%9A%0A%0A%E2%96%A1%20%E5%90%8C%E6%84%8F%E6%96%91%E6%96%91%E5%B7%A5%E4%BD%9C%E5%AE%A4%E6%8A%8A%E4%BB%A5%E4%B8%8A%E6%9A%B1%E7%A8%B1%E5%92%8C%E5%BF%83%E5%BE%97%E5%88%8A%E7%99%BB%E5%9C%A8%E5%AE%98%E7%B6%B2%E8%88%87%E7%A4%BE%E7%BE%A4%EF%BC%88%E5%90%8C%E6%84%8F%E8%AB%8B%E6%8A%8A%20%E2%96%A1%20%E6%94%B9%E6%88%90%20%E2%9C%94%EF%BC%89%0A" style="background:var(--gr)">✉️ 寫心得給斑斑</a><a href="https://www.threads.com/@banbanstudio.tw" target="_blank" rel="noopener" style="background:#3a2e26">在 Threads 留言</a></div>
-   <p class="cnote">只刊登暱稱，不刊孩子全名、學校和照片；每則心得都先由斑斑工作室看過才上牆。</p></div>
+   <p class="cnote" data-en="Social media accounts are for ages 13 and up — kids, please watch with a grown-up.">社群平台要滿 13 歲才能註冊，小朋友請和爸爸媽媽一起看喔。</p></div>
+  <div class="cbox"><h3 data-en="🎈 Bring a friend">🎈 揪朋友一起玩</h3><p data-en="Share Banban with your class group chat or other parents, and see who gets furthest in the games!">把斑斑分享給同學的爸媽、班級群組，大家一起比賽闖關！</p>
+   <div class="sbtn"><a id="shLine" target="_blank" rel="noopener" style="background:#06c755" data-en="Share on LINE">LINE 分享</a><a id="shFb" target="_blank" rel="noopener" style="background:#1877f2">Facebook</a><button id="shCopy" style="background:var(--or)" data-en="🔗 Copy link">🔗 複製連結</button></div>
+   <p class="cnote" id="shMsg" data-en="You're only sharing the Banban Studio link — none of your personal info.">分享的是斑斑官網連結，不會帶出你的任何個人資料。</p></div>
+  <div class="cbox"><h3 data-en="💬 Tell us your story">💬 分享使用心得</h3><p data-en="Which story did your child love most? How far did they get in the game? Write to Banban — we may feature your note on the wall below.">孩子最喜歡哪個成語？玩到第幾關？寫給斑斑，我們會挑出來放在下面的心得牆。</p>
+   <div class="sbtn"><a id="rvMail" data-en-href="mailto:banbanstudio.tw@gmail.com?subject=A%20note%20for%20Banban&amp;body=Nickname%20(we%20may%20post%20it%20on%20our%20site%20%E2%80%94%20please%20don't%20use%20your%20child's%20full%20name)%3A%0AWho%20you%20are%20(e.g.%20parent%20of%20a%208-year-old%2C%20teacher)%3A%0AYour%20story%3A%0A%0A%5B%20%5D%20I%20agree%20that%20Banban%20Studio%20may%20post%20my%20nickname%20and%20note%20on%20its%20website%20and%20social%20media%20(change%20%5B%20%5D%20to%20%5Bx%5D%20to%20agree)%0A" href="mailto:banbanstudio.tw@gmail.com?subject=%E6%96%91%E6%96%91%E5%BF%83%E5%BE%97%E5%88%86%E4%BA%AB&body=%E6%9A%B1%E7%A8%B1%EF%BC%88%E6%9C%83%E5%88%8A%E7%99%BB%E5%9C%A8%E7%B6%B2%E7%AB%99%EF%BC%8C%E8%AB%8B%E4%B8%8D%E8%A6%81%E5%AF%AB%E5%AD%A9%E5%AD%90%E5%85%A8%E5%90%8D%EF%BC%89%EF%BC%9A%0A%E8%BA%AB%E5%88%86%EF%BC%88%E4%BE%8B%EF%BC%9A%E5%B0%8F%E4%B8%89%E5%AA%BD%E5%AA%BD%E3%80%81%E5%9C%8B%E5%B0%8F%E8%80%81%E5%B8%AB%EF%BC%89%EF%BC%9A%0A%E5%BF%83%E5%BE%97%EF%BC%88%E8%AE%80%E4%BA%86%E5%93%AA%E4%B8%80%E8%BC%AF%E3%80%81%E7%8E%A9%E4%BA%86%E9%81%8A%E6%88%B2%E3%80%81%E5%AD%A9%E5%AD%90%E7%9A%84%E5%8F%8D%E6%87%89%E9%83%BD%E5%8F%AF%E4%BB%A5%EF%BC%89%EF%BC%9A%0A%0A%E2%96%A1%20%E5%90%8C%E6%84%8F%E6%96%91%E6%96%91%E5%B7%A5%E4%BD%9C%E5%AE%A4%E6%8A%8A%E4%BB%A5%E4%B8%8A%E6%9A%B1%E7%A8%B1%E5%92%8C%E5%BF%83%E5%BE%97%E5%88%8A%E7%99%BB%E5%9C%A8%E5%AE%98%E7%B6%B2%E8%88%87%E7%A4%BE%E7%BE%A4%EF%BC%88%E5%90%8C%E6%84%8F%E8%AB%8B%E6%8A%8A%20%E2%96%A1%20%E6%94%B9%E6%88%90%20%E2%9C%94%EF%BC%89%0A" style="background:var(--gr)" data-en="✉️ Write to Banban">✉️ 寫心得給斑斑</a><a href="https://www.threads.com/@banbanstudio.tw" target="_blank" rel="noopener" style="background:#3a2e26" data-en="Comment on Threads">在 Threads 留言</a></div>
+   <p class="cnote" data-en="We only post nicknames — never children's full names, schools or photos. Banban Studio reads every note before it goes up.">只刊登暱稱，不刊孩子全名、學校和照片；每則心得都先由斑斑工作室看過才上牆。</p></div>
  </div>
  <div class="wall" id="wall"></div>
 </section>
 
-<div class="contact" id="contact"><div style="font-size:20px">學校、圖書館、出版社、通路合作，歡迎來信 💌</div>
+<div class="contact" id="contact"><div style="font-size:20px" data-en="Schools, libraries, publishers and retailers — we'd love to hear from you 💌">學校、圖書館、出版社、通路合作，歡迎來信 💌</div>
  <a class="mail" href="mailto:banbanstudio.tw@gmail.com">banbanstudio.tw@gmail.com</a></div>
 </div>
-<div class="tv" id="tv"><div class="box"><button class="x" id="tvx" aria-label="關閉">✕</button><video id="tvv" controls playsinline preload="none" poster="img/money_teaser.jpg"><source src="video/money_teaser.mp4" type="video/mp4"></video><p>《喵喵鎮理財冒險》跟貓咪一起學理財・敬請期待</p></div></div>
+<div class="tv" id="tv"><div class="box"><button class="x" id="tvx" aria-label="關閉" data-en-aria-label="Close">✕</button><video id="tvv" controls playsinline preload="none" poster="img/money_teaser.jpg"><source src="video/money_teaser.mp4" type="video/mp4"></video><p data-en="Meow Town Money Adventures — learning about money with cats">《喵喵鎮理財冒險》跟貓咪一起學理財・敬請期待</p></div></div>
 <button class="snd" id="snd" title="打開音樂" aria-label="音樂開關"><b>🔇</b><span>聽音樂</span></button>
-<footer>© 2026 斑斑工作室 · Dr. Yuan</footer>
+<footer data-en="© 2026 Banban Studio · Dr. Yuan">© 2026 斑斑工作室 · Dr. Yuan</footer>
 <script>
 /* 2026-12-02：音樂改成《斑斑的聖誕禮物》英文版、中文版輪流播（英文先）；2026-12-06：聖誕期間先播輕音樂《喵喵鎮的聖誕夜》再接兩首歌；2026-12-07：穿插經典聖誕歌 */const BGMS=window.FEST==='xmas'?['audio/xmas_bgm.mp3','audio/xc_jingle.mp3','audio/bgm_en.mp3','audio/xc_wish.mp3','audio/xc_silent.mp3','audio/bgm_zh.mp3','audio/xc_deck.mp3','audio/xc_joy.mp3']:['audio/bgm_en.mp3','audio/bgm_zh.mp3'];let bgi=0;const bgm=new Audio(BGMS[0]);bgm.volume=.35;bgm.addEventListener('ended',()=>{bgi=(bgi+1)%BGMS.length;bgm.src=BGMS[bgi];bgm.play().catch(()=>{})});const pop=new Audio('audio/pop.mp3');pop.volume=.5;let snd=false;
 const sb=document.getElementById('snd');let off=false;try{off=localStorage.getItem('bbsnd')==='off'}catch(e){}
-function setSnd(v){snd=v;sb.classList.toggle('on',v);sb.innerHTML=v?'<b>🎵</b><span>音樂開</span>':'<b>🔇</b><span>聽音樂</span>';sb.title=v?'關掉音樂':'打開音樂';v?bgm.play().catch(()=>{}):bgm.pause()}
+function sndLabel(){sb.innerHTML=snd?'<b>🎵</b><span>'+T('音樂開','Music on')+'</span>':'<b>🔇</b><span>'+T('聽音樂','Music')+'</span>';sb.title=snd?T('關掉音樂','Turn music off'):T('打開音樂','Play music')}
+function setSnd(v){snd=v;sb.classList.toggle('on',v);sndLabel();v?bgm.play().catch(()=>{}):bgm.pause()}
 sb.onclick=e=>{e.stopPropagation();setSnd(!snd);try{localStorage.setItem('bbsnd',snd?'on':'off')}catch(e){}};
 /* 音樂預設關閉，只有按「聽音樂」才播放 */
 document.querySelectorAll('.mate,.tk,.bb').forEach(el=>el.addEventListener('click',()=>{if(snd){pop.currentTime=0;pop.play().catch(()=>{})}}));
-fetch('news.json?'+Date.now()).then(r=>r.json()).then(L=>{const now=Date.now();
- document.getElementById('newsList').innerHTML=L.sort((a,b)=>a.d<b.d?1:-1).slice(0,8).map(n=>{const isNew=(now-new Date(n.d))<14*864e5;
- return `<a class="nw${isNew?' new':''}" ${n.link?`href="${n.link}"${n.link.startsWith('http')?' target="_blank"':''}`:''}><div class="ic">${n.icon||'⭐'}</div><div class="dt">${n.d.slice(5).replace('-','/')}</div><b>${n.t}</b><span>${n.s||''}</span></a>`}).join('')}).catch(()=>{document.getElementById('news').style.display='none'});
+/* 快報：英文版只顯示有 t_en 的消息（news.json 每則可加 t_en／s_en／link_en） */
+let NEWS=null;function renderNews(){if(!NEWS)return;const now=Date.now(),en=LANG==='en';let L=NEWS.slice().sort((a,b)=>a.d<b.d?1:-1);if(en){const E=L.filter(n=>n.t_en);if(E.length)L=E}
+ document.getElementById('newsList').innerHTML=L.slice(0,8).map(n=>{const isNew=(now-new Date(n.d))<14*864e5,t=en&&n.t_en?n.t_en:n.t,s=en&&n.t_en?(n.s_en||''):(n.s||''),k=(en&&n.link_en)||n.link;
+ return `<a class="nw${isNew?' new':''}" ${k?`href="${k}"${k.startsWith('http')?' target="_blank"':''}`:''}><div class="ic">${n.icon||'⭐'}</div><div class="dt">${n.d.slice(5).replace('-','/')}</div><b>${t}</b><span>${s}</span></a>`}).join('')}
+fetch('news.json?'+Date.now()).then(r=>r.json()).then(L=>{NEWS=L;renderNews()}).catch(()=>{document.getElementById('news').style.display='none'});
 document.querySelectorAll('.mate').forEach(m=>m.addEventListener('click',()=>{m.classList.remove('boing');void m.offsetWidth;m.classList.add('boing')}));
 
-(function(){var U='https://banbanstudio.github.io/',T='斑斑工作室：成語漫畫、闖關遊戲，孩子自己想讀想玩！';
+(function(){var U='https://banbanstudio.github.io/';
 document.getElementById('shLine').href='https://social-plugins.line.me/lineit/share?url='+encodeURIComponent(U);
 document.getElementById('shFb').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(U);
 document.getElementById('shCopy').onclick=function(){var m=document.getElementById('shMsg');
- if(navigator.share){navigator.share({title:'斑斑工作室',text:T,url:U}).catch(function(){});return}
- (navigator.clipboard?navigator.clipboard.writeText(T+' '+U):Promise.reject()).then(function(){m.textContent='✅ 已複製，貼到群組就好！'}).catch(function(){m.textContent='請複製這個網址：'+U})};
+ var X=T('斑斑工作室：成語漫畫、闖關遊戲，孩子自己想讀想玩！','Banban Studio: comics, songs and games kids actually want to read and play!');
+ if(navigator.share){navigator.share({title:T('斑斑工作室','Banban Studio'),text:X,url:U}).catch(function(){});return}
+ (navigator.clipboard?navigator.clipboard.writeText(X+' '+U):Promise.reject()).then(function(){m.textContent=T('✅ 已複製，貼到群組就好！','✅ Copied! Paste it into your group chat.')}).catch(function(){m.textContent=T('請複製這個網址：','Copy this link: ')+U})};
 ['shLine','shFb','shCopy','rvMail'].forEach(function(id){document.getElementById(id).addEventListener('click',function(){try{gcEvent('朋友圈/'+id)}catch(e){}})});
 var esc=function(t){return String(t||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 fetch('reviews.json?'+Date.now()).then(function(r){return r.json()}).then(function(L){var w=document.getElementById('wall');
- if(!L.length){w.innerHTML='<div class="rv empty"><q>第一位分享心得的朋友，會出現在這裡！</q><small>— 斑斑在等你 🐾</small></div>';return}
+ if(!L.length){(window.bbHooks=window.bbHooks||[]).push(function(){w.innerHTML='<div class="rv empty"><q>'+T('第一位分享心得的朋友，會出現在這裡！','The first family to share their story will appear right here!')+'</q><small>— '+T('斑斑在等你 🐾','Banban is waiting for you 🐾')+'</small></div>'});window.bbHooks[window.bbHooks.length-1]();return}
  w.innerHTML=L.sort(function(a,b){return a.d<b.d?1:-1}).slice(0,12).map(function(r){return '<div class="rv"><q>'+esc(r.text)+'</q><small>— '+esc(r.name)+(r.who?'（'+esc(r.who)+'）':'')+(r.src?'・來自 '+esc(r.src):'')+'</small></div>'}).join('')}).catch(function(){});
 })();
 
@@ -371,21 +385,34 @@ if(location.hash==='#teaser')setTimeout(open,600);})();
  if(m===12||(m===1&&day<=10)){st.src=(m===12&&day>=19&&day<=23)?'img/sticker_dongzhi.webp':'img/sticker_snowman.webp';st.alt='';st.style.display=''}
  if(window.FEST!=='xmas')return;
  var t=new Date(d.getFullYear(),11,25),n=Math.max(0,Math.ceil((t-new Date(d.getFullYear(),m-1,day))/864e5));
- document.getElementById('xcdN').textContent=n;if(n===0)document.querySelector('.xcd').innerHTML='🎁 今天是聖誕節！聖誕快樂！';
- var a='';for(var k=1;k<=25;k++){a+='<i class="'+(k<day?'on':k===day?'today':'')+'">'+(k===25?'🎄':k<day?'★':k)+'</i>'}document.getElementById('adv').innerHTML=a;var av=document.getElementById('adv');av.style.cursor='pointer';av.removeAttribute('aria-hidden');av.title='點一下打開今天的禮物';av.onclick=function(){location.href='xmas/#advent'};
- var cur=null,cb=null;document.querySelectorAll('.sg').forEach(function(b){var lbl=b.textContent;b.dataset.l=lbl;b.onclick=function(){
-  if(cb===b&&cur&&!cur.paused){cur.pause();b.classList.remove('on');b.textContent=lbl;return}
-  if(cur){cur.pause();cb.classList.remove('on');cb.textContent=cb.dataset.l}
+ var xcd=document.querySelector('.xcd');(window.bbHooks=window.bbHooks||[]).push(function(){xcd.innerHTML=n===0?T('🎁 今天是聖誕節！聖誕快樂！','🎁 It\'s Christmas Day! Merry Christmas!'):T('距離聖誕節還有 <b id="xcdN">'+n+'</b> 天','<b id="xcdN">'+n+'</b> '+(n===1?'day':'days')+' until Christmas');av.title=T('點一下打開今天的禮物','Tap to open today\'s gift')});
+ var av=document.getElementById('adv');var a='';for(var k=1;k<=25;k++){a+='<i class="'+(k<day?'on':k===day?'today':'')+'">'+(k===25?'🎄':k<day?'★':k)+'</i>'}document.getElementById('adv').innerHTML=a;av.style.cursor='pointer';av.removeAttribute('aria-hidden');av.onclick=function(){location.href='xmas/#advent'};window.bbHooks[window.bbHooks.length-1]();
+ var cur=null,cb=null,lb=function(x){return LANG==='en'?x.dataset.en:(x.dataset.zh||x.textContent)};document.querySelectorAll('.sg').forEach(function(b){var lbl=b.textContent;b.onclick=function(){
+  if(cb===b&&cur&&!cur.paused){cur.pause();b.classList.remove('on');b.textContent=lb(b);return}
+  if(cur){cur.pause();cb.classList.remove('on');cb.textContent=lb(cb)}
   try{if(snd)setSnd(false)}catch(e){}
-  cur=new Audio(b.dataset.src);cur.volume=.6;cb=b;cur.play().catch(function(){});b.classList.add('on');b.textContent='⏸ 暫停';
-  cur.onended=function(){b.classList.remove('on');b.textContent=lbl};try{gcEvent('聖誕小站/'+lbl)}catch(e){}}});
- sb.addEventListener('click',function(){if(snd&&cur){cur.pause();if(cb){cb.classList.remove('on');cb.textContent=cb.dataset.l}}});
+  cur=new Audio(b.dataset.src);cur.volume=.6;cb=b;cur.play().catch(function(){});b.classList.add('on');b.textContent=T('⏸ 暫停','⏸ Pause');
+  cur.onended=function(){b.classList.remove('on');b.textContent=lb(b)};try{gcEvent('聖誕小站/'+lbl)}catch(e){}}});
+ sb.addEventListener('click',function(){if(snd&&cur){cur.pause();if(cb){cb.classList.remove('on');cb.textContent=lb(cb)}}});
  /* 2026-12-13 聖誕台詞泡泡：點角色會說一句聖誕的話 */
- var SAY={'斑斑':['🎅 聖誕快樂！今天開禮物了嗎？','🎁 我的聖誕襪要裝滿罐罐！'],'飛飛':['🧣 我織了一條圍巾要送斑斑！','⭐ 一起來掛聖誕星星吧～'],'丁丁':['😴 聖誕老公公來了再叫我……','☕ 熱可可最棒了，嗯。'],'嘟嘟':['🦖 我想要一隻恐龍玩偶！','⛄ 我們去堆雪人好不好？'],'來財':['💰 禮物預算我早就算好了！','🧾 送禮前先比比價，聰明！']};
- document.querySelectorAll('.mate').forEach(function(mt){var nm=(mt.querySelector('b')||{}).textContent,L=SAY[nm],c=0;if(!L)return;mt.addEventListener('click',function(){var o=mt.querySelector('.msay');if(o)o.remove();var s=document.createElement('span');s.className='msay';s.textContent=L[c++%L.length];mt.appendChild(s);setTimeout(function(){s.remove()},2900)})});
+ var SAY={banban:['🎅 聖誕快樂！今天開禮物了嗎？','🎁 我的聖誕襪要裝滿罐罐！'],feifei:['🧣 我織了一條圍巾要送斑斑！','⭐ 一起來掛聖誕星星吧～'],dingding:['😴 聖誕老公公來了再叫我……','☕ 熱可可最棒了，嗯。'],dudu:['🦖 我想要一隻恐龍玩偶！','⛄ 我們去堆雪人好不好？'],laicai:['💰 禮物預算我早就算好了！','🧾 送禮前先比比價，聰明！']};
+ var SAYE={banban:['🎅 Merry Christmas! Opened your presents yet?','🎁 I want my stocking stuffed with cat treats!'],feifei:['🧣 I knitted a scarf for Banban!','⭐ Let\'s hang the Christmas star together~'],dingding:['😴 Wake me when Santa gets here…','☕ Hot cocoa is the best. Mm.'],dudu:['🦖 I want a dinosaur plush!','⛄ Can we go build a snowman?'],laicai:['💰 I worked out our gift budget ages ago!','🧾 Compare prices before you buy. Smart!']};
+ document.querySelectorAll('.mate').forEach(function(mt){var nm=((mt.querySelector('img')||{}).getAttribute&&mt.querySelector('img').getAttribute('src')||'').replace(/^img\/|\.webp$/g,''),c=0;if(!SAY[nm])return;mt.addEventListener('click',function(){var L=(LANG==='en'?SAYE:SAY)[nm];var o=mt.querySelector('.msay');if(o)o.remove();var s=document.createElement('span');s.className='msay';s.textContent=L[c++%L.length];mt.appendChild(s);setTimeout(function(){s.remove()},2900)})});
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- var bb=document.querySelector('.mate img[alt="斑斑"]');if(bb)bb.parentNode.addEventListener('click',function(e){var r=bb.getBoundingClientRect(),G=['🎁','❄️','⭐','🎁','❄️','🔔'];
+ var bb=document.querySelector('.mate img[src="img/banban.webp"]');if(bb)bb.parentNode.addEventListener('click',function(e){var r=bb.getBoundingClientRect(),G=['🎁','❄️','⭐','🎁','❄️','🔔'];
   for(var i=0;i<8;i++){var s=document.createElement('span');s.className='giftfx';s.textContent=G[i%G.length];s.style.left=(r.left+r.width/2-13)+'px';s.style.top=(r.top+10)+'px';s.style.setProperty('--dx',(Math.random()*180-90).toFixed(0)+'px');s.style.setProperty('--r',(Math.random()*360-180).toFixed(0)+'deg');s.style.animationDelay=(i*.05)+'s';document.body.appendChild(s);setTimeout(function(x){return function(){x.remove()}}(s),2000)}});
 })();
 </script>
+<script>/* 2026-12-15 中英切換：元素上的 data-en 是英文內容（innerHTML），data-en-alt／data-en-title／data-en-aria-label／data-en-href／data-en-download 是英文屬性；中文原文第一次套用時存進 data-zh */
+(function(){var ATTR=['alt','title','aria-label','href','download'],M={zh:{t:document.title,d:(document.querySelector('meta[name=description]')||{}).content},en:{t:'Banban Studio | Comics, Songs & Games Starring Banban the Cat',d:'Banban Studio is home to Banban the Norwegian Forest Cat and friends: comics, kids\' songs, LINE stickers, coloring pages and free learning games.'}};
+function cam(a){return a.replace(/-(.)/g,function(_,c){return c.toUpperCase()})}
+window.applyLang=function(l){if(l)window.LANG=l;var en=LANG==='en',h=document.documentElement;h.lang=en?'en':'zh-Hant';h.classList.remove('l-zh','l-en');h.classList.add('l-'+LANG);
+ document.querySelectorAll('[data-en]').forEach(function(el){if(el.dataset.zh==null)el.dataset.zh=el.innerHTML;el.innerHTML=en?el.dataset.en:el.dataset.zh});
+ ATTR.forEach(function(a){var k='en'+cam('-'+a),z='zh'+cam('-'+a);document.querySelectorAll('[data-en-'+a+']').forEach(function(el){if(el.dataset[z]==null)el.dataset[z]=el.getAttribute(a)||'';var v=en?el.dataset[k]:el.dataset[z];v?el.setAttribute(a,v):el.removeAttribute(a)})});
+ document.title=M[LANG].t;var md=document.querySelector('meta[name=description]');if(md)md.content=M[LANG].d;
+ try{window.bbSay&&bbSay()}catch(e){}try{sndLabel()}catch(e){}try{renderNews()}catch(e){}(window.bbHooks||[]).forEach(function(f){try{f()}catch(e){}});
+ h.classList.add('i18n')};
+applyLang();
+document.getElementById('langBtn').onclick=function(){var l=LANG==='en'?'zh':'en';try{localStorage.setItem('bblang',l)}catch(e){}applyLang(l);try{gcEvent('語言/'+l)}catch(e){}};
+})();</script>
 </body></html>
