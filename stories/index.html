@@ -1,7 +1,8 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>斑斑暖心報・萬物有靈｜斑斑工作室</title>
-<meta name="description" content="斑斑暖心報：報導動物與生命之間真實、感動人心的故事。每一篇都有給孩子的親子共讀版，和給大人的完整版，還有影音紀錄。">
+<title data-en="Banban's Warm Tales | True Animal Stories for Families | Banban Studio">斑斑暖心報・萬物有靈｜斑斑工作室</title>
+<meta name="description" data-en-content="Banban's Warm Tales: true, heartwarming stories about animals and the people who care for them. Every story comes with a read-along version for kids, a full version for grown-ups, and videos." content="斑斑暖心報：報導動物與生命之間真實、感動人心的故事。每一篇都有給孩子的親子共讀版，和給大人的完整版，還有影音紀錄。">
 <meta property="og:title" content="🐾 斑斑暖心報・萬物有靈"><meta property="og:description" content="每一個小小的生命，都需要陪伴，也都值得被好好愛著。"><meta property="og:image" content="https://banbanstudio.github.io/stories/img/punch_cover.jpg"><meta property="og:type" content="website">
+<script src="../js/i18n.js"></script><link rel="stylesheet" href="../css/i18n.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
 <style>
@@ -15,6 +16,7 @@ a{color:inherit}
 nav.top{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:14px 0;text-align:left}
 .logo{display:flex;align-items:center;gap:10px;font-size:20px;text-decoration:none;color:#fff}
 .logo img{width:42px;height:42px;border-radius:50%;border:3px solid #fff;object-fit:cover}
+.navr{display:flex;align-items:center;--langsh:#0003}
 .navb a{text-decoration:none;background:#ffffff26;border:2px solid #ffffff80;padding:4px 12px;border-radius:999px;font-size:15px}
 h1{font-size:clamp(34px,6vw,60px);margin:18px 0 6px;text-shadow:0 4px 0 #0004;line-height:1.25}
 h1 small{display:block;font-size:.42em;margin-top:6px}
@@ -42,41 +44,42 @@ section{padding:34px 0 10px}
 .tip{background:#fff;border:3px dashed var(--ink);border-radius:20px;padding:16px 20px;margin:24px 0 0;font-size:17px;text-align:center}
 footer{text-align:center;padding:40px 0 60px;font-size:14px;opacity:.75}
 @media(max-width:760px){.list{grid-template-columns:1fr}.navb{display:none}}
+.l-en .tags span{font-size:12px}
 </style>
 <script>window.goatcounter={path:function(){return location.pathname||"/"}}</script><script data-goatcounter="https://chengyu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head><body>
 
 <div class="hero"><div class="w">
- <nav class="top"><a class="logo" href="../"><img src="../banban.jpg" alt="斑斑">斑斑工作室</a><div class="navb"><a href="../">🏠 回首頁</a></div></nav>
- <h1>🐾 斑斑暖心報<small>萬物有靈・每一個小小的生命，都值得被好好愛著</small></h1>
- <p class="sub">斑斑當起小記者，帶大家認識世界各地動物和生命的真實故事。每一篇都有<b>給孩子的親子共讀版</b>、<b>給大人的完整報導</b>，還有影音紀錄。</p>
+ <nav class="top"><a class="logo" href="../"><img src="../banban.jpg" alt="斑斑" data-en-alt="Banban"><span data-en="Banban Studio">斑斑工作室</span></a><div class="navr"><div class="navb"><a href="../" data-en="🏠 Home">🏠 回首頁</a></div><button class="lang" id="langBtn" type="button" aria-label="切換語言 Switch language"><span data-l="zh">中</span>／<span data-l="en">EN</span></button></div></nav>
+ <h1 data-en="🐾 Banban's Warm Tales<small>Every little life deserves to be loved</small>">🐾 斑斑暖心報<small>萬物有靈・每一個小小的生命，都值得被好好愛著</small></h1>
+ <p class="sub" data-en="Banban the cub reporter brings you true stories about animals from all over the world. Each one has a <b>read-along version for kids</b>, a <b>full report for grown-ups</b>, and videos to watch together.">斑斑當起小記者，帶大家認識世界各地動物和生命的真實故事。每一篇都有<b>給孩子的親子共讀版</b>、<b>給大人的完整報導</b>，還有影音紀錄。</p>
 </div></div>
 
 <div class="w">
 <section>
- <h2 class="ttl">最新<em>報導</em></h2>
- <p class="st">點一張卡片，和孩子一起讀一個故事</p>
+ <h2 class="ttl" data-en="Latest <em>Stories</em>">最新<em>報導</em></h2>
+ <p class="st" data-en="Pick a card and read a story with your child">點一張卡片，和孩子一起讀一個故事</p>
  <div class="list">
   <a class="card" href="punch/">
-   <div class="img" style="background-image:url(img/punch_cover.jpg)"><span class="no">第 1 期</span></div>
-   <div class="bd"><span class="where">🇯🇵 日本・千葉 市川市動植物園</span><h2>抱著玩偶長大的小猴胖奇</h2>
-   <p>沒有媽媽可以抱的小獼猴，抱著一隻橘色玩偶長大，交到朋友、學會照顧別人，感動了全世界。</p>
-   <div class="tags"><span>陪伴</span><span>成長</span><span>告別</span></div><span class="go">讀故事 ▶</span></div></a>
+   <div class="img" style="background-image:url(img/punch_cover.jpg)"><span class="no" data-en="Issue 1">第 1 期</span></div>
+   <div class="bd"><span class="where" data-en="🇯🇵 Ichikawa City Zoo, Chiba, Japan">🇯🇵 日本・千葉 市川市動植物園</span><h2 data-en="Punch, the Little Monkey Who Grew Up Hugging a Plush Toy">抱著玩偶長大的小猴胖奇</h2>
+   <p data-en="A baby monkey with no mother to cling to grew up hugging an orange plush toy. He made friends, learned to care for others, and touched hearts all over the world.">沒有媽媽可以抱的小獼猴，抱著一隻橘色玩偶長大，交到朋友、學會照顧別人，感動了全世界。</p>
+   <div class="tags"><span data-en="Comfort">陪伴</span><span data-en="Growing up">成長</span><span data-en="Saying goodbye">告別</span></div><span class="go" data-en="Read the story ▶">讀故事 ▶</span></div></a>
   <div class="card soon"><div class="img">✉️</div>
-   <div class="bd"><h2>下一個故事，等你推薦</h2><p>你知道哪個讓人感動的動物故事嗎？寫信告訴斑斑，說不定下一期就是它！</p>
-   <a class="go" href="mailto:banbanstudio.tw@gmail.com?subject=斑斑暖心報故事推薦" style="text-decoration:none">寫信推薦 ✉</a></div></div>
+   <div class="bd"><h2 data-en="What story should we tell next?">下一個故事，等你推薦</h2><p data-en="Do you know a true animal story that touched your heart? Write to Banban — it might be in our next issue!">你知道哪個讓人感動的動物故事嗎？寫信告訴斑斑，說不定下一期就是它！</p>
+   <a class="go" href="mailto:banbanstudio.tw@gmail.com?subject=斑斑暖心報故事推薦" data-en-href="mailto:banbanstudio.tw@gmail.com?subject=A%20story%20idea%20for%20Banban's%20Warm%20Tales" style="text-decoration:none" data-en="Suggest a story ✉">寫信推薦 ✉</a></div></div>
  </div>
 </section>
 
 <div class="about">
- <h2>📰 關於斑斑暖心報</h2>
+ <h2 data-en="📰 About Banban's Warm Tales">📰 關於斑斑暖心報</h2>
  <ul>
-  <li><b>真實、有根據</b>：每篇都附上資料來源，以官方與新聞報導為準，不確定的地方會清楚標示。</li>
-  <li><b>孩子讀得懂</b>：親子共讀版用斑斑的口吻說故事，遇到離別、受傷等難過的情節，會用溫柔但誠實的方式說明。</li>
-  <li><b>尊重原作</b>：照片與影片以嵌入原發布者頁面的方式呈現，插圖由斑斑工作室原創。</li>
+  <li data-en="<b>True and well sourced:</b> every story lists its sources. We rely on official statements and news reports, and we clearly say when something isn't certain."><b>真實、有根據</b>：每篇都附上資料來源，以官方與新聞報導為準，不確定的地方會清楚標示。</li>
+  <li data-en="<b>Written for kids:</b> the read-along version is told in Banban's voice. When a story includes sad parts, like an animal getting hurt or passing away, we explain them gently and honestly."><b>孩子讀得懂</b>：親子共讀版用斑斑的口吻說故事，遇到離別、受傷等難過的情節，會用溫柔但誠實的方式說明。</li>
+  <li data-en="<b>Respecting creators:</b> photos and videos are embedded from the original publishers' pages. All illustrations are original artwork by Banban Studio."><b>尊重原作</b>：照片與影片以嵌入原發布者頁面的方式呈現，插圖由斑斑工作室原創。</li>
  </ul>
 </div>
 </div>
 
-<footer>© 2026 斑斑工作室 Banban Studio・<a href="../">回首頁</a></footer>
+<footer><span data-en="© 2026 Banban Studio">© 2026 斑斑工作室 Banban Studio</span><span data-en=" · ">・</span><a href="../" data-en="Home">回首頁</a></footer>
 </body></html>

@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>斑斑的聖誕小站｜聖誕點唱機・做聖誕卡・許願襪・成語猜謎</title>
-<meta name="description" content="斑斑的聖誕小站：聽 11 首聖誕歌、親手做斑斑聖誕賀卡、掛上許願襪算算要存幾週零用錢、玩聖誕成語猜謎。">
+<title data-en="Banban's Christmas Corner | Jukebox, Card Maker, Wish Stocking &amp; More">斑斑的聖誕小站｜聖誕點唱機・做聖誕卡・許願襪・成語猜謎</title>
+<meta data-en-content="Banban's Christmas Corner: a daily gift calendar, a 24-song Christmas jukebox, a Christmas card maker, dress-up, coloring pages and a wish stocking that helps kids plan their savings." name="description" content="斑斑的聖誕小站：聽 11 首聖誕歌、親手做斑斑聖誕賀卡、掛上許願襪算算要存幾週零用錢、玩聖誕成語猜謎。">
 <meta property="og:title" content="斑斑的聖誕小站 🎄"><meta property="og:description" content="做一張斑斑聖誕卡送給朋友！還有聖誕點唱機、許願襪和成語猜謎。"><meta property="og:image" content="https://banbanstudio.github.io/img/xmas_song.jpg">
 <link rel="icon" href="../img/avatar.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,6 +13,7 @@ a{color:inherit}
 .w{max-width:1080px;margin:0 auto;padding:0 16px}
 header{background:linear-gradient(#0d2f22,#1f6f45);color:#fff;padding:14px 0 28px;position:relative;overflow:hidden}
 header nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header nav .navr{display:flex;align-items:center;gap:10px;--langsh:#0006}
 header nav a{text-decoration:none;font-size:16px;background:#ffffff22;border-radius:999px;padding:4px 14px}
 header h1{font-size:clamp(30px,6vw,52px);margin:14px 0 0;text-shadow:0 4px 0 var(--red)}
 header p{margin:4px 0 0;font-size:18px;opacity:.95}
@@ -111,172 +112,176 @@ button{font:inherit;cursor:pointer}
 footer{color:#fff;opacity:.85;text-align:center;padding:20px 0 40px;font-size:14px}
 @media(max-width:820px){.jb,.cardw,.wishw{grid-template-columns:1fr}.list{grid-template-columns:1fr}.more{grid-template-columns:1fr}.ops{grid-template-columns:1fr 1fr}}
 </style>
+<script src="../js/i18n.js"></script><link rel="stylesheet" href="../css/i18n.css">
 <script>window.goatcounter={path:function(){return location.pathname||"/"}}</script><script data-goatcounter="https://chengyu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>window.gcEvent=function(p){try{if(location.hostname.indexOf("github.io")<0)return;var f=function(){window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:p,title:p,event:true});};window.goatcounter&&window.goatcounter.count?f():setTimeout(f,1500);}catch(e){}};</script>
 </head><body>
 <header><div class="snow" id="snow"></div><div class="w">
- <nav><a href="../">← 回斑斑工作室</a><span id="cd" style="font-size:16px"></span></nav>
- <h1>🎄 斑斑的聖誕小站</h1>
- <p>聽聖誕歌、做一張斑斑聖誕卡送給朋友，再掛上你的許願襪！</p>
- <div class="tabs"><a href="#advent">🎁 每日禮物</a><a href="#music">🎶 聖誕點唱機</a><a href="#card">💌 做聖誕卡</a><a href="#dress">🎅 斑斑換裝</a><a href="#color">🖍 著色頁</a><a href="#wish">🧦 許願襪</a><a href="#quiz">❓ 成語猜謎</a><a href="#video">🎬 成語短片</a></div>
+ <nav><a href="../" data-en="← Banban Studio">← 回斑斑工作室</a><div class="navr"><span id="cd" style="font-size:16px"></span><button class="lang" id="langBtn" type="button" aria-label="切換語言 Switch language"><span data-l="zh">中</span>／<span data-l="en">EN</span></button></div></nav>
+ <h1 data-en="🎄 Banban's Christmas Corner">🎄 斑斑的聖誕小站</h1>
+ <p data-en="Listen to Christmas songs, make a Banban Christmas card for a friend, and hang up your wish stocking!">聽聖誕歌、做一張斑斑聖誕卡送給朋友，再掛上你的許願襪！</p>
+ <div class="tabs"><a data-en="🎁 Daily gifts" href="#advent">🎁 每日禮物</a><a data-en="🎶 Jukebox" href="#music">🎶 聖誕點唱機</a><a data-en="💌 Make a card" href="#card">💌 做聖誕卡</a><a data-en="🎅 Dress up Banban" href="#dress">🎅 斑斑換裝</a><a data-en="🖍 Coloring pages" href="#color">🖍 著色頁</a><a data-en="🧦 Wish stocking" href="#wish">🧦 許願襪</a><a data-en="❓ Idiom riddles" href="#quiz">❓ 成語猜謎</a><a data-en="🎬 Idiom cartoons" href="#video">🎬 成語短片</a></div>
 </div></header>
 
 <main class="w">
 <section id="advent"><div class="box">
- <h2>🎁 斑斑的每日禮物日曆</h2><p class="sub">12 月 1 日到 25 日，每天可以打開一格，裡面有斑斑準備的小驚喜！（還沒到的日子打不開喔）</p>
+ <h2 data-en="🎁 Banban's Daily Gift Calendar">🎁 斑斑的每日禮物日曆</h2><p data-en="From December 1 to 25, you can open one door each day to find a little surprise from Banban! (Doors for days that haven't come yet stay locked.)" class="sub">12 月 1 日到 25 日，每天可以打開一格，裡面有斑斑準備的小驚喜！（還沒到的日子打不開喔）</p>
  <div class="advg" id="advg"></div>
 </div></section>
-<div class="modal" id="gm" hidden><div class="mbox"><button class="mx" id="gmx" aria-label="關閉">✕</button><div id="gmc"></div></div></div>
+<div class="modal" id="gm" hidden><div class="mbox"><button data-en-aria-label="Close" class="mx" id="gmx" aria-label="關閉">✕</button><div id="gmc"></div></div></div>
 <section id="music"><div class="box">
- <h2>🎶 斑斑的聖誕點唱機</h2><p class="sub">24 首聖誕歌一首接一首播放：「新歌」是這次新做的英文聖誕歌和聖誕氣氛純音樂，「經典」是平安夜、叮叮噹等大家都會唱的老旋律，「原創」是斑斑的歌。</p>
+ <h2 data-en="🎶 Banban's Christmas Jukebox">🎶 斑斑的聖誕點唱機</h2><p data-en="24 Christmas songs that play one after another. <b>New</b> songs are brand-new English Christmas songs and cozy instrumentals, <b>Classic</b> songs are old favorites like Silent Night and Jingle Bells, and <b>Original</b> songs are Banban's own." class="sub">24 首聖誕歌一首接一首播放：「新歌」是這次新做的英文聖誕歌和聖誕氣氛純音樂，「經典」是平安夜、叮叮噹等大家都會唱的老旋律，「原創」是斑斑的歌。</p>
  <div class="jb">
   <div class="disc" id="disc"><div class="rec"><img src="../img/sticker_xmas.webp" alt=""></div>
-   <b id="now">按 ▶ 開始播放</b>
-   <div class="ctl"><button id="pv" aria-label="上一首">⏮</button><button class="pp" id="pp" aria-label="播放">▶</button><button id="nx" aria-label="下一首">⏭</button></div>
-   <div class="ctl" style="margin-top:6px"><button id="sh" aria-label="隨機播放" title="隨機播放" style="width:auto;height:auto;border-radius:999px;padding:2px 12px;font-size:15px">🔀 隨機</button></div>
+   <b id="now"></b>
+   <div class="ctl"><button data-en-aria-label="Previous song" id="pv" aria-label="上一首">⏮</button><button data-en-aria-label="Play" class="pp" id="pp" aria-label="播放">▶</button><button data-en-aria-label="Next song" id="nx" aria-label="下一首">⏭</button></div>
+   <div class="ctl" style="margin-top:6px"><button id="sh" aria-label="隨機播放" title="隨機播放" data-en-aria-label="Shuffle" data-en-title="Shuffle" data-en="🔀 Shuffle" style="width:auto;height:auto;border-radius:999px;padding:2px 12px;font-size:15px">🔀 隨機</button></div>
    <div class="bar"><i id="prog"></i></div></div>
   <ul class="list" id="list"></ul>
  </div>
 </div></section>
 
 <section id="card"><div class="box">
- <h2>💌 做一張斑斑聖誕卡</h2><p class="sub">選背景、加角色和貼紙、寫上祝福，做好就能下載或分享給朋友。</p>
+ <h2 data-en="💌 Make a Banban Christmas Card">💌 做一張斑斑聖誕卡</h2><p data-en="Pick a background, add characters and stickers, and write your wishes. When you're done, download it or share it with a friend." class="sub">選背景、加角色和貼紙、寫上祝福，做好就能下載或分享給朋友。</p>
  <div class="cardw">
   <div><div class="stage"><canvas id="cv" width="1080" height="1350"></canvas></div>
-   <p class="hint">👆 點一下卡片上的東西就能選取，按住拖曳移動；用右邊的按鈕放大、縮小、轉向或刪除。</p></div>
+   <p data-en="👆 Tap anything on the card to select it, then drag to move it. Use the buttons to make it bigger or smaller, turn it, or delete it." class="hint">👆 點一下卡片上的東西就能選取，按住拖曳移動；用右邊的按鈕放大、縮小、轉向或刪除。</p></div>
   <div class="panel">
-   <h3>① 背景</h3><div class="pick" id="bgs"></div>
-   <h3>② 加角色</h3><div class="pick" id="chs"></div>
-   <h3>③ 加貼紙</h3><div class="pick" id="sts"></div>
-   <h3>④ 寫祝福</h3>
+   <h3 data-en="① Background">① 背景</h3><div class="pick" id="bgs"></div>
+   <h3 data-en="② Add characters">② 加角色</h3><div class="pick" id="chs"></div>
+   <h3 data-en="③ Add stickers">③ 加貼紙</h3><div class="pick" id="sts"></div>
+   <h3 data-en="④ Write your wishes">④ 寫祝福</h3>
    <select id="ttl"></select>
-   <textarea id="msg" placeholder="寫給朋友的話">祝你聖誕快樂，新的一年天天開心！</textarea>
-   <div style="display:flex;gap:6px;margin-top:6px"><input id="to" placeholder="給：（朋友的名字）"><input id="fr" placeholder="從：（你的名字）"></div>
-   <h3>選取的東西</h3>
-   <div class="tools"><button class="btn" data-t="big">➕ 放大</button><button class="btn" data-t="small">➖ 縮小</button><button class="btn" data-t="rot">↻ 轉一下</button><button class="btn" data-t="flip">↔ 翻面</button><button class="btn" data-t="top">⬆ 放最上面</button><button class="btn" data-t="del">🗑 刪除</button></div>
-   <div class="tools"><button class="btn gr" id="dl">⬇ 下載賀卡</button><button class="btn red" id="share">📤 分享給朋友</button><button class="btn" id="reset">↺ 重來</button></div>
+   <textarea id="msg" placeholder="寫給朋友的話" data-en-placeholder="A message for your friend">祝你聖誕快樂，新的一年天天開心！</textarea>
+   <div style="display:flex;gap:6px;margin-top:6px"><input data-en-placeholder="To: (your friend's name)" id="to" placeholder="給：（朋友的名字）"><input data-en-placeholder="From: (your name)" id="fr" placeholder="從：（你的名字）"></div>
+   <h3 data-en="Selected item">選取的東西</h3>
+   <div class="tools"><button data-en="➕ Bigger" class="btn" data-t="big">➕ 放大</button><button data-en="➖ Smaller" class="btn" data-t="small">➖ 縮小</button><button data-en="↻ Turn" class="btn" data-t="rot">↻ 轉一下</button><button data-en="↔ Flip" class="btn" data-t="flip">↔ 翻面</button><button data-en="⬆ Bring to front" class="btn" data-t="top">⬆ 放最上面</button><button data-en="🗑 Delete" class="btn" data-t="del">🗑 刪除</button></div>
+   <div class="tools"><button data-en="⬇ Download card" class="btn gr" id="dl">⬇ 下載賀卡</button><button data-en="📤 Share with a friend" class="btn red" id="share">📤 分享給朋友</button><button data-en="↺ Start over" class="btn" id="reset">↺ 重來</button></div>
   </div>
  </div>
 </div></section>
 
 <section id="dress"><div class="box">
- <h2>🎅 幫斑斑聖誕換裝</h2><p class="sub">選一位喵喵鎮的朋友，戴上聖誕帽、圍上圍巾，做一張圓形聖誕大頭貼！</p>
+ <h2 data-en="🎅 Dress Up Banban for Christmas">🎅 幫斑斑聖誕換裝</h2><p data-en="Pick a friend from Meow Town, add a Santa hat and a cozy scarf, and make a round Christmas profile picture!" class="sub">選一位喵喵鎮的朋友，戴上聖誕帽、圍上圍巾，做一張圓形聖誕大頭貼！</p>
  <div class="dressw">
-  <div><canvas id="dv" width="1080" height="1080"></canvas><p class="hint">👆 點配件可以選取、拖曳到頭上；用右邊按鈕調整大小和角度。</p></div>
+  <div><canvas id="dv" width="1080" height="1080"></canvas><p data-en="👆 Tap an accessory to select it and drag it onto a head. Use the buttons to change its size and angle." class="hint">👆 點配件可以選取、拖曳到頭上；用右邊按鈕調整大小和角度。</p></div>
   <div class="panel">
-   <h3>① 選角色</h3><div class="pick" id="dch"></div>
-   <h3>② 加配件</h3><div class="pick" id="dac"></div>
-   <h3>③ 背景顏色</h3><div class="pick" id="dbg"></div>
-   <h3>調整選取的配件</h3>
-   <div class="tools"><button class="btn" data-d="big">➕ 放大</button><button class="btn" data-d="small">➖ 縮小</button><button class="btn" data-d="rotl">↺ 左轉</button><button class="btn" data-d="rot">↻ 右轉</button><button class="btn" data-d="flip">↔ 翻面</button><button class="btn" data-d="del">🗑 拿掉</button></div>
-   <div class="tools"><button class="btn gr" id="ddl">⬇ 下載大頭貼</button><button class="btn" id="dreset">↺ 全部拿掉</button></div>
+   <h3 data-en="① Pick a friend">① 選角色</h3><div class="pick" id="dch"></div>
+   <h3 data-en="② Add accessories">② 加配件</h3><div class="pick" id="dac"></div>
+   <h3 data-en="③ Background color">③ 背景顏色</h3><div class="pick" id="dbg"></div>
+   <h3 data-en="Adjust the selected accessory">調整選取的配件</h3>
+   <div class="tools"><button data-en="➕ Bigger" class="btn" data-d="big">➕ 放大</button><button data-en="➖ Smaller" class="btn" data-d="small">➖ 縮小</button><button data-en="↺ Turn left" class="btn" data-d="rotl">↺ 左轉</button><button data-en="↻ Turn right" class="btn" data-d="rot">↻ 右轉</button><button data-en="↔ Flip" class="btn" data-d="flip">↔ 翻面</button><button data-en="🗑 Remove" class="btn" data-d="del">🗑 拿掉</button></div>
+   <div class="tools"><button data-en="⬇ Download picture" class="btn gr" id="ddl">⬇ 下載大頭貼</button><button data-en="↺ Remove all" class="btn" id="dreset">↺ 全部拿掉</button></div>
   </div>
  </div>
 </div></section>
 <section id="color"><div class="box">
- <h2>🖍 斑斑聖誕著色頁</h2><p class="sub">4 張斑斑和喵喵鎮朋友的聖誕線稿，印出來塗上你喜歡的顏色！</p>
+ <h2 data-en="🖍 Banban's Christmas Coloring Pages">🖍 斑斑聖誕著色頁</h2><p data-en="Four Christmas line drawings of Banban and friends from Meow Town. Print them out and color them however you like!" class="sub">4 張斑斑和喵喵鎮朋友的聖誕線稿，印出來塗上你喜歡的顏色！</p>
  <div class="colg">
-  <a href="color/color1.png" download="斑斑聖誕著色頁1.png"><img src="color/color1_s.jpg" alt="著色頁：斑斑抱著禮物站在聖誕樹旁" loading="lazy">⬇ 斑斑的聖誕禮物</a>
-  <a href="color/color2.png" download="斑斑聖誕著色頁2.png"><img src="color/color2_s.jpg" alt="著色頁：斑斑、飛飛和嘟嘟堆雪人" loading="lazy">⬇ 一起堆雪人</a>
-  <a href="color/color3.png" download="斑斑聖誕著色頁3.png"><img src="color/color3_s.jpg" alt="著色頁：五位朋友圍著聖誕樹唱歌" loading="lazy">⬇ 聖誕夜唱歌</a>
-  <a href="color/color4.png" download="斑斑聖誕著色頁4.png"><img src="color/color4_s.jpg" alt="著色頁：丁丁和來財坐雪橇" loading="lazy">⬇ 雪橇滑下坡</a>
+  <a href="color/color1.png" download="斑斑聖誕著色頁1.png" data-en-download="Banban-Christmas-coloring-1.png"><img src="color/color1_s.jpg" alt="著色頁：斑斑抱著禮物站在聖誕樹旁" data-en-alt="Coloring page: Banban holding a present next to the Christmas tree" loading="lazy"><span data-en="⬇ Banban's Christmas present">⬇ 斑斑的聖誕禮物</span></a>
+  <a href="color/color2.png" download="斑斑聖誕著色頁2.png" data-en-download="Banban-Christmas-coloring-2.png"><img src="color/color2_s.jpg" alt="著色頁：斑斑、飛飛和嘟嘟堆雪人" data-en-alt="Coloring page: Banban, Feifei and Dudu building a snowman" loading="lazy"><span data-en="⬇ Building a snowman">⬇ 一起堆雪人</span></a>
+  <a href="color/color3.png" download="斑斑聖誕著色頁3.png" data-en-download="Banban-Christmas-coloring-3.png"><img src="color/color3_s.jpg" alt="著色頁：五位朋友圍著聖誕樹唱歌" data-en-alt="Coloring page: five friends singing around the Christmas tree" loading="lazy"><span data-en="⬇ Singing on Christmas Eve">⬇ 聖誕夜唱歌</span></a>
+  <a href="color/color4.png" download="斑斑聖誕著色頁4.png" data-en-download="Banban-Christmas-coloring-4.png"><img src="color/color4_s.jpg" alt="著色頁：丁丁和來財坐雪橇" data-en-alt="Coloring page: Dingding and Laicai riding a sled" loading="lazy"><span data-en="⬇ Sledding down the hill">⬇ 雪橇滑下坡</span></a>
  </div>
- <div style="margin-top:12px"><a class="btn red" href="color/banban_xmas_coloring.pdf" download="斑斑聖誕著色頁（4張）.pdf" style="text-decoration:none">⬇ 4 張一次下載（A4 PDF，可直接列印）</a></div>
+ <div style="margin-top:12px"><a class="btn red" href="color/banban_xmas_coloring.pdf" download="斑斑聖誕著色頁（4張）.pdf" data-en-download="Banban-Christmas-coloring-pages.pdf" data-en="⬇ Download all 4 (printable A4 PDF)" style="text-decoration:none">⬇ 4 張一次下載（A4 PDF，可直接列印）</a></div>
 </div></section>
 <section id="video"><div class="box">
- <h2>🎬 斑斑成語聖誕特輯</h2><p class="sub">兩支冬天和送禮的成語小短片，每支不到一分鐘。</p>
+ <h2 data-en="🎬 Banban's Christmas Idiom Cartoons">🎬 斑斑成語聖誕特輯</h2><p data-en="Two short cartoons, each under a minute, about Chinese sayings for winter and gift-giving. (The cartoons are in Chinese.)" class="sub">兩支冬天和送禮的成語小短片，每支不到一分鐘。</p>
  <div class="vids">
-  <div><video src="video/xc_idiom1.mp4" poster="video/xc_idiom1.jpg" controls playsinline preload="none"></video><p style="margin:6px 0 0;text-align:center"><b>雪中送炭</b>：嘟嘟好冷，斑斑送來暖爐和熱湯</p></div>
-  <div><video src="video/xc_idiom2.mp4" poster="video/xc_idiom2.jpg" controls playsinline preload="none"></video><p style="margin:6px 0 0;text-align:center"><b>禮尚往來</b>：飛飛送圍巾，斑斑回送卡片和餅乾</p></div>
+  <div><video src="video/xc_idiom1.mp4" poster="video/xc_idiom1.jpg" controls playsinline preload="none"></video><p data-en="<b>Charcoal in the snow</b>: Dudu is freezing, so Banban brings a heater and hot soup" style="margin:6px 0 0;text-align:center"><b>雪中送炭</b>：嘟嘟好冷，斑斑送來暖爐和熱湯</p></div>
+  <div><video src="video/xc_idiom2.mp4" poster="video/xc_idiom2.jpg" controls playsinline preload="none"></video><p data-en="<b>A gift for a gift</b>: Feifei gives Banban a scarf, and he gives her a card and cookies back" style="margin:6px 0 0;text-align:center"><b>禮尚往來</b>：飛飛送圍巾，斑斑回送卡片和餅乾</p></div>
  </div>
 </div></section>
 <section id="wish"><div class="box">
- <h2>🧦 斑斑的聖誕許願襪</h2><p class="sub">寫下你想要的禮物，斑斑幫你算算：靠自己存零用錢，要存幾週才買得到？</p>
+ <h2 data-en="🧦 Banban's Christmas Wish Stocking">🧦 斑斑的聖誕許願襪</h2><p data-en="Write down the present you're wishing for, and Banban will help you work out how many weeks it would take to buy it with your own saved-up allowance." class="sub">寫下你想要的禮物，斑斑幫你算算：靠自己存零用錢，要存幾週才買得到？</p>
  <div class="wishw">
   <div class="wf">
-   <label>我想要的禮物</label><input id="wn" maxlength="20" placeholder="例如：樂高城堡">
-   <label>大約多少錢（元）</label><input id="wp" type="number" min="1" inputmode="numeric" placeholder="例如：1200">
-   <label>我每週可以存多少零用錢（元）</label><input id="ws" type="number" min="1" inputmode="numeric" placeholder="例如：100">
-   <div style="margin-top:10px"><button class="btn red" id="wgo">🧦 掛上許願襪</button></div>
+   <label data-en="The present I want">我想要的禮物</label><input data-en-placeholder="e.g. a LEGO castle" id="wn" maxlength="20" placeholder="例如：樂高城堡">
+   <label data-en="About how much it costs">大約多少錢（元）</label><input data-en-placeholder="e.g. 60" id="wp" type="number" min="1" inputmode="numeric" placeholder="例如：1200">
+   <label data-en="How much allowance I can save each week">我每週可以存多少零用錢（元）</label><input data-en-placeholder="e.g. 5" id="ws" type="number" min="1" inputmode="numeric" placeholder="例如：100">
+   <div style="margin-top:10px"><button data-en="🧦 Hang up my stocking" class="btn red" id="wgo">🧦 掛上許願襪</button></div>
    <div class="res" id="wres"></div>
   </div>
-  <div><div class="rope" id="rope"><span id="rope0" style="opacity:.8;padding:8px">還沒有許願襪，寫下第一個願望吧！</span></div>
-   <p class="hint">許願襪只存在這台裝置上，不會傳到網路。</p></div>
+  <div><div class="rope" id="rope"></div>
+   <p data-en="Your wish stockings are only saved on this device. Nothing is sent over the internet." class="hint">許願襪只存在這台裝置上，不會傳到網路。</p></div>
  </div>
 </div></section>
 
 <section id="quiz"><div class="box qz" style="max-width:none">
- <h2>❓ 斑斑的聖誕成語猜謎</h2><p class="sub">每回 5 題，看說明猜成語！</p>
+ <h2 data-en="❓ Banban's Christmas Idiom Riddles">❓ 斑斑的聖誕成語猜謎</h2><p data-en="This is a game in Chinese: read each clue and pick the matching four-character Chinese saying. Five riddles per round — perfect for kids learning Chinese!" class="sub">每回 5 題，看說明猜成語！</p>
  <div class="score" id="qs"></div>
  <div class="qq" id="qq"></div>
  <div class="ops" id="ops"></div>
  <div class="exp" id="qe"></div>
- <button class="btn" id="qn" style="display:none">下一題 ➜</button>
+ <button class="btn" id="qn" style="display:none"></button>
 </div></section>
 
 <section><div class="box">
- <h2>🎁 還有更多斑斑</h2>
+ <h2 data-en="🎁 More from Banban">🎁 還有更多斑斑</h2>
  <div class="more">
-  <a href="../money/"><b>📚 喵喵鎮理財冒險</b>聖誕重磅推出！斑斑的理財漫畫全 6 輯。</a>
-  <a href="../shop/"><b>🎮 喵喵鎮小店長</b>從路邊攤開始，經營自己的小店。</a>
-  <a href="../chengyu/"><b>📖 成語原來是這樣來的</b>一分鐘看懂一個成語故事。</a>
+  <a data-en="<b>📚 Meow Town Money Adventures</b>New for Christmas! Banban's six-book comic series about money (in Chinese)." href="../money/"><b>📚 喵喵鎮理財冒險</b>聖誕重磅推出！斑斑的理財漫畫全 6 輯。</a>
+  <a data-en="<b>🎮 Little Shopkeeper of Meow Town</b>Start with a street stall and run your own little shop (in Chinese)." href="../shop/"><b>🎮 喵喵鎮小店長</b>從路邊攤開始，經營自己的小店。</a>
+  <a data-en="<b>📖 The Stories Behind Chinese Idioms</b>One-minute comic stories about Chinese idioms (in Chinese)." href="../chengyu/"><b>📖 成語原來是這樣來的</b>一分鐘看懂一個成語故事。</a>
  </div>
 </div></section>
 </main>
-<footer>© 2026 斑斑工作室 Banban Studio</footer>
+<footer data-en="© 2026 Banban Studio">© 2026 斑斑工作室 Banban Studio</footer>
 
 <script>
 /* ---------- 下雪＋倒數 ---------- */
 (function(){var s='';for(var i=0;i<26;i++)s+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;font-size:'+(8+Math.random()*14|0)+'px;animation-duration:'+(6+Math.random()*8).toFixed(1)+'s;animation-delay:-'+(Math.random()*10).toFixed(1)+'s">❄</i>';
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.getElementById('snow').innerHTML=s;
  var d=new Date(),y=d.getMonth()===11||d.getMonth()<0?d.getFullYear():d.getFullYear(),t=new Date(y,11,25),n=Math.ceil((t-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);
- document.getElementById('cd').textContent=n>0?'距離聖誕節還有 '+n+' 天':n===0?'🎁 今天是聖誕節！':'🎉 新年快樂！';})();
+ function cdL(){document.getElementById('cd').textContent=n>0?T('距離聖誕節還有 '+n+' 天',n+(n===1?' day':' days')+' until Christmas'):n===0?T('🎁 今天是聖誕節！','🎁 It\'s Christmas Day!'):T('🎉 新年快樂！','🎉 Happy New Year!')}cdL();bbOnLang(cdL);})();
 
 /* ---------- 點唱機 ---------- */
 var SONGS=[
- ['🕯️','平安夜（鋼琴合唱版）','Silent Night・經典旋律','../audio/cl_silent.mp3?v=1208b','經典'],
- ['🎵','平安夜（音樂盒版）','Silent Night・經典旋律','../audio/cl_silentbox.mp3?v=1208b','經典'],
- ['❄️','燭光雪夜','Candlelit Snow・英文歌','../audio/gm_silent1.mp3','新歌'],
- ['⛄','斑斑的下雪聖誕','Banban\'s Snowy Christmas・英文歌','../audio/gm_snowy.mp3','新歌'],
- ['🔔','雪橇鈴搖擺','Sleigh Bell Swing・英文歌','../audio/gm_jingle.mp3','新歌'],
- ['💡','喵喵鎮聖誕燈','Meow Town Christmas Lights・英文歌','../audio/gm_lights.mp3','新歌'],
- ['💃','十二月華爾滋','December Waltz・英文歌','../audio/gm_waltz.mp3','新歌'],
- ['🌿','冬青與爐火','Holly and Hearth・英文歌','../audio/gm_holly.mp3','新歌'],
- ['🙌','歡樂滿人間','Joy All Around・英文歌','../audio/gm_joy.mp3','新歌'],
- ['⭐','東方之星','Eastern Star・英文歌','../audio/gm_star.mp3','新歌'],
- ['🛷','雪橇飛越喵喵鎮','Sleigh Ride over Meow Town・純音樂','../audio/gm_sleigh.mp3','新歌'],
- ['🔥','壁爐邊的雪夜','Snowy Night by the Fireplace・純音樂','../audio/gm_fireplace.mp3','新歌'],
- ['🎶','雪夜音樂盒','Snowy Lullaby Music Box・純音樂','../audio/gm_silentbox.mp3','新歌'],
- ['🔔','叮叮噹','Jingle Bells・經典旋律','../audio/cl_jingle.mp3?v=1208b','經典'],
- ['🎅','祝你聖誕快樂','We Wish You a Merry Christmas・經典旋律','../audio/cl_wish.mp3?v=1208b','經典'],
- ['🎁','佈置大廳','Deck the Halls・經典旋律','../audio/cl_deck.mp3?v=1208b','經典'],
- ['🎉','普世歡騰','Joy to the World・經典旋律','../audio/cl_joy.mp3?v=1208b','經典'],
- ['🌟','第一個聖誕','The First Noel・經典旋律','../audio/cl_noel.mp3?v=1208b','經典'],
- ['👼','天使歌唱','Hark! The Herald Angels Sing・經典旋律','../audio/cl_hark.mp3?v=1208b','經典'],
- ['🎄','斑斑的聖誕禮物（中文版）','斑斑工作室原創','../audio/bgm_zh.mp3','原創'],
- ['🎄',"Banban's Christmas Gift（英文版）",'斑斑工作室原創','../audio/bgm_en.mp3','原創'],
- ['🌙','喵喵鎮的聖誕夜','斑斑工作室原創輕音樂','../audio/xmas_bgm.mp3','原創'],
- ['🥂','舉杯迎新年','Raise a Cup・英文歌（跨年）','../audio/gm_cup.mp3','新歌'],
- ['🥂','友誼萬歲（跨年）','Auld Lang Syne・經典旋律','../audio/cl_auld.mp3?v=1208b','經典']];
+ ['🕯️','平安夜（鋼琴合唱版）','Silent Night・經典旋律','../audio/cl_silent.mp3?v=1208b','經典','Silent Night (piano & choir)','Classic melody'],
+ ['🎵','平安夜（音樂盒版）','Silent Night・經典旋律','../audio/cl_silentbox.mp3?v=1208b','經典','Silent Night (music box)','Classic melody'],
+ ['❄️','燭光雪夜','Candlelit Snow・英文歌','../audio/gm_silent1.mp3','新歌','Candlelit Snow','English song'],
+ ['⛄','斑斑的下雪聖誕','Banban\'s Snowy Christmas・英文歌','../audio/gm_snowy.mp3','新歌','Banban\'s Snowy Christmas','English song'],
+ ['🔔','雪橇鈴搖擺','Sleigh Bell Swing・英文歌','../audio/gm_jingle.mp3','新歌','Sleigh Bell Swing','English song'],
+ ['💡','喵喵鎮聖誕燈','Meow Town Christmas Lights・英文歌','../audio/gm_lights.mp3','新歌','Meow Town Christmas Lights','English song'],
+ ['💃','十二月華爾滋','December Waltz・英文歌','../audio/gm_waltz.mp3','新歌','December Waltz','English song'],
+ ['🌿','冬青與爐火','Holly and Hearth・英文歌','../audio/gm_holly.mp3','新歌','Holly and Hearth','English song'],
+ ['🙌','歡樂滿人間','Joy All Around・英文歌','../audio/gm_joy.mp3','新歌','Joy All Around','English song'],
+ ['⭐','東方之星','Eastern Star・英文歌','../audio/gm_star.mp3','新歌','Eastern Star','English song'],
+ ['🛷','雪橇飛越喵喵鎮','Sleigh Ride over Meow Town・純音樂','../audio/gm_sleigh.mp3','新歌','Sleigh Ride over Meow Town','Instrumental'],
+ ['🔥','壁爐邊的雪夜','Snowy Night by the Fireplace・純音樂','../audio/gm_fireplace.mp3','新歌','Snowy Night by the Fireplace','Instrumental'],
+ ['🎶','雪夜音樂盒','Snowy Lullaby Music Box・純音樂','../audio/gm_silentbox.mp3','新歌','Snowy Lullaby Music Box','Instrumental'],
+ ['🔔','叮叮噹','Jingle Bells・經典旋律','../audio/cl_jingle.mp3?v=1208b','經典','Jingle Bells','Classic melody'],
+ ['🎅','祝你聖誕快樂','We Wish You a Merry Christmas・經典旋律','../audio/cl_wish.mp3?v=1208b','經典','We Wish You a Merry Christmas','Classic melody'],
+ ['🎁','佈置大廳','Deck the Halls・經典旋律','../audio/cl_deck.mp3?v=1208b','經典','Deck the Halls','Classic melody'],
+ ['🎉','普世歡騰','Joy to the World・經典旋律','../audio/cl_joy.mp3?v=1208b','經典','Joy to the World','Classic melody'],
+ ['🌟','第一個聖誕','The First Noel・經典旋律','../audio/cl_noel.mp3?v=1208b','經典','The First Noel','Classic melody'],
+ ['👼','天使歌唱','Hark! The Herald Angels Sing・經典旋律','../audio/cl_hark.mp3?v=1208b','經典','Hark! The Herald Angels Sing','Classic melody'],
+ ['🎄','斑斑的聖誕禮物（中文版）','斑斑工作室原創','../audio/bgm_zh.mp3','原創','Banban\'s Christmas Gift (Chinese version)','Banban Studio original · sung in Chinese'],
+ ['🎄',"Banban's Christmas Gift（英文版）",'斑斑工作室原創','../audio/bgm_en.mp3','原創','Banban\'s Christmas Gift (English version)','Banban Studio original'],
+ ['🌙','喵喵鎮的聖誕夜','斑斑工作室原創輕音樂','../audio/xmas_bgm.mp3','原創','Christmas Eve in Meow Town','Banban Studio original instrumental'],
+ ['🥂','舉杯迎新年','Raise a Cup・英文歌（跨年）','../audio/gm_cup.mp3','新歌','Raise a Cup','English song (New Year\'s Eve)'],
+ ['🥂','友誼萬歲（跨年）','Auld Lang Syne・經典旋律','../audio/cl_auld.mp3?v=1208b','經典','Auld Lang Syne (New Year\'s Eve)','Classic melody']];
 (function(){var L=document.getElementById('list'),au=new Audio(),cur=-1,shuf=false;au.preload='none';
- SONGS.forEach(function(s,i){var li=document.createElement('li');li.innerHTML='<span class="n">'+s[0]+'</span><span>'+s[1]+'<span class="tag'+(s[4]==='經典'?' tc':s[4]==='原創'?' to':'')+'">'+s[4]+'</span><small>'+s[2]+'</small></span>';li.onclick=function(){play(i)};L.appendChild(li)});
- function ui(){[].forEach.call(L.children,function(li,i){li.classList.toggle('cur',i===cur)});document.getElementById('now').textContent=cur<0?'按 ▶ 開始播放':SONGS[cur][0]+' '+SONGS[cur][1];
-  var on=!au.paused;document.getElementById('pp').textContent=on?'⏸':'▶';document.getElementById('disc').classList.toggle('playing',on)}
+ var TAG={'經典':'Classic','新歌':'New','原創':'Original'};
+ function build(){L.innerHTML='';SONGS.forEach(function(s,i){var li=document.createElement('li');li.innerHTML='<span class="n">'+s[0]+'</span><span>'+T(s[1],s[5])+'<span class="tag'+(s[4]==='經典'?' tc':s[4]==='原創'?' to':'')+'">'+T(s[4],TAG[s[4]])+'</span><small>'+T(s[2],s[6])+'</small></span>';li.onclick=function(){play(i)};L.appendChild(li)})}
+ build();bbOnLang(function(){build();ui()});
+ function ui(){[].forEach.call(L.children,function(li,i){li.classList.toggle('cur',i===cur)});document.getElementById('now').textContent=cur<0?T('按 ▶ 開始播放','Press ▶ to start'):SONGS[cur][0]+' '+T(SONGS[cur][1],SONGS[cur][5]);
+  var on=!au.paused;document.getElementById('pp').textContent=on?'⏸':'▶';bbAttr(document.getElementById('pp'),'aria-label',on?'暫停':'播放',on?'Pause':'Play');document.getElementById('disc').classList.toggle('playing',on)}
  function play(i){cur=(i+SONGS.length)%SONGS.length;au.src=SONGS[cur][3];au.volume=.7;au.play().catch(function(){});ui();try{gcEvent('聖誕小站/點唱機/'+SONGS[cur][1])}catch(e){}}
  function next(){if(shuf){var j;do{j=Math.random()*SONGS.length|0}while(j===cur&&SONGS.length>1);play(j)}else play(cur+1)}
  au.onended=next;au.onplay=ui;au.onpause=ui;au.ontimeupdate=function(){document.getElementById('prog').style.width=(au.duration?au.currentTime/au.duration*100:0)+'%'};
  document.getElementById('pp').onclick=function(){if(cur<0)play(0);else if(au.paused)au.play();else au.pause()};
  document.getElementById('nx').onclick=function(){cur<0?play(0):next()};document.getElementById('pv').onclick=function(){play(cur<=0?SONGS.length-1:cur-1)};
  document.getElementById('sh').onclick=function(){shuf=!shuf;this.classList.toggle('on',shuf);this.style.background=shuf?'#ffd447':'#fff'};
- window.__au=au;window.__playSrc=function(src){var i=SONGS.findIndex(function(x){return x[3].indexOf(src)>=0});if(i>=0){play(i);document.getElementById('music').scrollIntoView({behavior:'smooth'})}};})();
+ ui();window.__au=au;window.__playSrc=function(src){var i=SONGS.findIndex(function(x){return x[3].indexOf(src)>=0});if(i>=0){play(i);document.getElementById('music').scrollIntoView({behavior:'smooth'})}};})();
 
 /* ---------- 賀卡 ---------- */
 (function(){var cv=document.getElementById('cv'),c=cv.getContext('2d'),W=1080,H=1350;
  var IMG={},items=[],sel=null,bg=0,FONT='"Huninn","PingFang TC","Noto Sans TC",sans-serif';
- var CH=[['banban.webp','斑斑'],['banban_cheer.webp','斑斑歡呼'],['banban_wow.webp','斑斑驚喜'],['sticker_xmas.webp','聖誕斑斑'],['feifei.webp','飛飛'],['dingding.webp','丁丁'],['dudu.webp','嘟嘟'],['laicai.webp','來財'],['sticker_snowman.webp','斑斑嘟嘟堆雪人']];
+ var CH=[['banban.webp','斑斑','Banban'],['banban_cheer.webp','斑斑歡呼','Banban cheering'],['banban_wow.webp','斑斑驚喜','Banban surprised'],['sticker_xmas.webp','聖誕斑斑','Christmas Banban'],['feifei.webp','飛飛','Feifei'],['dingding.webp','丁丁','Dingding'],['dudu.webp','嘟嘟','Dudu'],['laicai.webp','來財','Laicai'],['sticker_snowman.webp','斑斑嘟嘟堆雪人','Banban and Dudu building a snowman']];
  var ST=['🎄','🎁','⛄','❄️','⭐','🔔','🦌','🧦','🍪','🕯️','🎀','🌟','hat'];
- var TT=['Merry Christmas','聖誕快樂','聖誕快樂・新年快樂','Happy New Year 2027','謝謝你這一年的陪伴'];
- var BG=[['雪夜','night'],['聖誕紅','red'],['雪地綠','green'],['暖暖米','cream'],['喵喵鎮','town']];
+ var TT=['Merry Christmas','聖誕快樂','聖誕快樂・新年快樂','Happy New Year 2027','謝謝你這一年的陪伴'],TTE=['Merry Christmas','Happy Holidays','Merry Christmas & Happy New Year','Happy New Year 2027','Thank You for a Wonderful Year'];
+ var MSG=['祝你聖誕快樂，新的一年天天開心！','Merry Christmas! Wishing you a happy new year full of fun!'];
+ var BG=[['雪夜','night','Snowy night'],['聖誕紅','red','Christmas red'],['雪地綠','green','Snowy green'],['暖暖米','cream','Cozy cream'],['喵喵鎮','town','Meow Town']];
  function load(src){return IMG[src]||(IMG[src]=new Promise(function(r){var i=new Image();i.onload=function(){r(i)};i.onerror=function(){r(null)};i.src=src}))}
  // 背景小雪花固定亂數
  var R=[];for(var i=0;i<140;i++)R.push([Math.random(),Math.random(),Math.random()]);
@@ -298,7 +303,7 @@ var SONGS=[
   c.fillStyle='#fff';c.beginPath();c.arc(74,-60,18,0,7);c.fill();c.beginPath();c.roundRect?c.roundRect(-70,8,140,32,16):c.rect(-70,8,140,32);c.fill();c.restore()}
  function bbox(it){if(it.t==='img'){var im=it.im,h=it.s*420,w=h*im.width/im.height;return[w,h]}if(it.t==='emo'||it.t==='hat')return[it.s*150,it.s*150];return[0,0]}
  function txt(){return{title:document.getElementById('ttl').value,msg:document.getElementById('msg').value,to:document.getElementById('to').value.trim(),fr:document.getElementById('fr').value.trim()}}
- function wrap(s,maxW){var out=[];s.split('\n').forEach(function(p){var line='';for(var ch of p){if(c.measureText(line+ch).width>maxW&&line){out.push(line);line=ch}else line+=ch}out.push(line)});return out}
+ function wrap(s,maxW){var out=[];s.split('\n').forEach(function(p){var line='';(p.match(/[\u2e80-\u9fff\uf900-\ufaff\uff00-\uffef]|[^\s\u2e80-\u9fff\uf900-\ufaff\uff00-\uffef]+|\s+/g)||['']).forEach(function(tk){if(c.measureText(line+tk).width>maxW&&line.trim()){out.push(line.replace(/\s+$/,''));line=tk.replace(/^\s+/,'')}else line+=tk});out.push(line)});return out}
  function draw(){c.clearRect(0,0,W,H);drawBg();var T=txt(),dark=BG[bg][1]==='cream';
   // 標題
   c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';c.font='bold 96px '+FONT;c.lineWidth=16;c.strokeStyle=dark?'#fff':'#3a2e26';c.fillStyle=dark?'#d7263d':'#ffd447';
@@ -311,18 +316,21 @@ var SONGS=[
   var bx=90,bw=W-180;c.font='44px '+FONT;var ls=wrap(T.msg,bw-80).slice(0,4);var bh=50+(T.to?60:0)+ls.length*60+(T.fr?60:0)+20,by=H-100-bh;
   c.fillStyle='rgba(255,255,255,.93)';c.beginPath();c.roundRect?c.roundRect(bx,by,bw,bh,36):c.rect(bx,by,bw,bh);c.fill();c.lineWidth=6;c.strokeStyle='#3a2e26';c.stroke();
   c.fillStyle='#3a2e26';var y=by+58;
-  if(T.to){c.textAlign='left';c.font='bold 42px '+FONT;c.fillText('給 '+T.to+'：',bx+40,y);y+=60}
+  if(T.to){c.textAlign='left';c.font='bold 42px '+FONT;c.fillText(window.T('給 '+T.to+'：','To '+T.to+','),bx+40,y);y+=60}
   c.textAlign=T.to?'left':'center';c.font='44px '+FONT;ls.forEach(function(l){c.fillText(l,T.to?bx+40:W/2,y);y+=60});
-  if(T.fr){c.textAlign='right';c.font='bold 40px '+FONT;c.fillText('—— '+T.fr+' 敬上',bx+bw-40,y+4)}
-  c.textAlign='center';c.font='bold 26px '+FONT;c.fillStyle=dark?'#3a2e26':'#fff';c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=dark?0:6;c.globalAlpha=.9;c.fillText('斑斑工作室 Banban Studio・banbanstudio.github.io',W/2,H-58);c.globalAlpha=1;c.shadowBlur=0}
+  if(T.fr){c.textAlign='right';c.font='bold 40px '+FONT;c.fillText(window.T('—— '+T.fr+' 敬上','Love, '+T.fr),bx+bw-40,y+4)}
+  c.textAlign='center';c.font='bold 26px '+FONT;c.fillStyle=dark?'#3a2e26':'#fff';c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=dark?0:6;c.globalAlpha=.9;c.fillText(window.T('斑斑工作室 Banban Studio・banbanstudio.github.io','Banban Studio · banbanstudio.github.io'),W/2,H-58);c.globalAlpha=1;c.shadowBlur=0}
  function add(it){it.x=it.x||W/2+(Math.random()*300-150);it.y=it.y||620+(Math.random()*200-100);it.r=it.r||0;it.f=false;items.push(it);sel=it;draw()}
  function addImg(src,o){load(src).then(function(im){if(im){o=o||{};o.t='img';o.im=im;o.s=o.s||1;add(o)}})}
  // 介面
- var bgs=document.getElementById('bgs');BG.forEach(function(b,i){var x=document.createElement('button');x.className='bgb'+(i===0?' on':'');x.textContent=b[0];x.onclick=function(){bg=i;[].forEach.call(bgs.children,function(y,j){y.classList.toggle('on',j===i)});draw()};bgs.appendChild(x)});
- var chs=document.getElementById('chs');CH.forEach(function(ch){var x=document.createElement('button');x.title=ch[1];x.innerHTML='<img src="../img/'+ch[0]+'" alt="'+ch[1]+'">';x.onclick=function(){addImg('../img/'+ch[0])};chs.appendChild(x)});
- var sts=document.getElementById('sts');ST.forEach(function(e){var x=document.createElement('button');x.innerHTML=e==='hat'?'<svg width="40" height="36" viewBox="-75 -85 160 130"><path d="M-60 20Q-10-120 70-60Q30-40 60 20Z" fill="#d7263d"/><circle cx="74" cy="-60" r="18" fill="#fff" stroke="#ccc"/><rect x="-70" y="8" width="140" height="32" rx="16" fill="#fff" stroke="#ccc"/></svg>':e;x.title=e==='hat'?'聖誕帽（可以戴在角色頭上）':'';
+ var bgs=document.getElementById('bgs');BG.forEach(function(b,i){var x=document.createElement('button');x.className='bgb'+(i===0?' on':'');x.setAttribute('data-en',b[2]);x.textContent=b[0];x.onclick=function(){bg=i;[].forEach.call(bgs.children,function(y,j){y.classList.toggle('on',j===i)});draw()};bgs.appendChild(x)});
+ var chs=document.getElementById('chs');CH.forEach(function(ch){var x=document.createElement('button');bbAttr(x,'title',ch[1],ch[2]);x.innerHTML='<img src="../img/'+ch[0]+'">';bbAttr(x.firstChild,'alt',ch[1],ch[2]);x.onclick=function(){addImg('../img/'+ch[0])};chs.appendChild(x)});
+ var sts=document.getElementById('sts');ST.forEach(function(e){var x=document.createElement('button');x.innerHTML=e==='hat'?'<svg width="40" height="36" viewBox="-75 -85 160 130"><path d="M-60 20Q-10-120 70-60Q30-40 60 20Z" fill="#d7263d"/><circle cx="74" cy="-60" r="18" fill="#fff" stroke="#ccc"/><rect x="-70" y="8" width="140" height="32" rx="16" fill="#fff" stroke="#ccc"/></svg>':e;if(e==='hat')bbAttr(x,'title','聖誕帽（可以戴在角色頭上）','Santa hat (put it on a character\'s head!)');
   x.onclick=function(){add(e==='hat'?{t:'hat',s:1}:{t:'emo',e:e,s:1})};sts.appendChild(x)});
- var ttl=document.getElementById('ttl');TT.forEach(function(t){var o=document.createElement('option');o.textContent=t;ttl.appendChild(o)});
+ var ttl=document.getElementById('ttl'),msgEl=document.getElementById('msg');
+ function ttlL(){var k=ttl.selectedIndex<0?0:ttl.selectedIndex;ttl.innerHTML='';(LANG==='en'?TTE:TT).forEach(function(t){var o=document.createElement('option');o.textContent=t;ttl.appendChild(o)});ttl.selectedIndex=k}
+ ttlL();if(LANG==='en'&&msgEl.value===MSG[0])msgEl.value=MSG[1];
+ bbOnLang(function(){ttlL();var en=LANG==='en';if(msgEl.value===MSG[en?0:1])msgEl.value=MSG[en?1:0];draw()});
  ['ttl','msg','to','fr'].forEach(function(id){document.getElementById(id).addEventListener('input',draw)});
  document.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){if(!sel)return;var t=b.dataset.t;
   if(t==='big')sel.s=Math.min(sel.s*1.15,4);if(t==='small')sel.s=Math.max(sel.s/1.15,.2);if(t==='rot')sel.r+=Math.PI/12;if(t==='flip')sel.f=!sel.f;
@@ -334,37 +342,43 @@ var SONGS=[
  cv.addEventListener('pointermove',function(e){if(!drag||!sel)return;var p=pt(e);sel.x=p[0]-drag[0];sel.y=p[1]-drag[1];draw()});
  cv.addEventListener('pointerup',function(){drag=null;cv.style.cursor='grab'});
  function out(cb){var s=sel;sel=null;draw();cv.toBlob(function(b){sel=s;draw();cb(b)},'image/png')}
- document.getElementById('dl').onclick=function(){out(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='斑斑聖誕卡.png';document.body.appendChild(a);a.click();a.remove();try{gcEvent('聖誕小站/賀卡/下載')}catch(e){}})};
- document.getElementById('share').onclick=function(){out(function(b){var f=new File([b],'斑斑聖誕卡.png',{type:'image/png'});
-  if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'斑斑聖誕卡',text:'送你一張斑斑聖誕卡！🎄 你也來做一張：https://banbanstudio.github.io/xmas/'}).catch(function(){})}
-  else{var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='斑斑聖誕卡.png';a.click();alert('這台裝置不能直接分享，已經幫你下載圖片，可以再傳給朋友喔！')}try{gcEvent('聖誕小站/賀卡/分享')}catch(e){}})};
+ document.getElementById('dl').onclick=function(){out(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=T('斑斑聖誕卡.png','Banban-Christmas-card.png');document.body.appendChild(a);a.click();a.remove();try{gcEvent('聖誕小站/賀卡/下載')}catch(e){}})};
+ document.getElementById('share').onclick=function(){out(function(b){var f=new File([b],T('斑斑聖誕卡.png','Banban-Christmas-card.png'),{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:T('斑斑聖誕卡','A Banban Christmas card'),text:T('送你一張斑斑聖誕卡！🎄 你也來做一張：','Here\'s a Banban Christmas card for you! 🎄 Make your own: ')+'https://banbanstudio.github.io/xmas/'}).catch(function(){})}
+  else{var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=T('斑斑聖誕卡.png','Banban-Christmas-card.png');a.click();alert(T('這台裝置不能直接分享，已經幫你下載圖片，可以再傳給朋友喔！','This device can\'t share directly, so we downloaded the card for you. You can send the picture to your friend!'))}try{gcEvent('聖誕小站/賀卡/分享')}catch(e){}})};
  function preset(){items=[];sel=null;
   Promise.all([load('../img/sticker_xmas.webp'),load('../img/feifei.webp'),load('../img/dudu.webp')]).then(function(a){
    if(a[1])items.push({t:'img',im:a[1],s:1.0,x:260,y:690,r:0,f:false});if(a[2])items.push({t:'img',im:a[2],s:.8,x:830,y:740,r:0,f:false});
    if(a[0])items.push({t:'img',im:a[0],s:1.25,x:540,y:690,r:0,f:false});
    items.push({t:'emo',e:'🎄',s:1,x:150,y:330,r:0,f:false},{t:'emo',e:'⭐',s:.7,x:930,y:320,r:0,f:false},{t:'emo',e:'🎁',s:.8,x:700,y:880,r:0,f:false});draw()})}
- document.getElementById('reset').onclick=preset;
+ document.getElementById('reset').onclick=function(){msgEl.value=T(MSG[0],MSG[1]);ttl.selectedIndex=0;preset()};
  (document.fonts&&document.fonts.load?document.fonts.load('40px Huninn'):Promise.resolve()).then(function(){preset()},function(){preset()});
 })();
 
 /* ---------- 許願襪 ---------- */
-(function(){var K='bb_wish',W=[];try{W=JSON.parse(localStorage.getItem(K)||'[]')}catch(e){}
+(function(){var K='bb_wish',W=[],last=null;try{W=JSON.parse(localStorage.getItem(K)||'[]')}catch(e){}
  var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
- function show(){var r=document.getElementById('rope');r.innerHTML=W.length?'':'<span style="opacity:.8;padding:8px">還沒有許願襪，寫下第一個願望吧！</span>';
-  W.forEach(function(w,i){var d=document.createElement('div');d.className='sock';d.innerHTML='<span class="s" style="animation-delay:-'+i*.4+'s">🧦</span>'+esc(w.n)+'<br><small>'+(w.k?(w.k==='need'?'需要':'想要')+'・':'')+w.wk+' 週</small><button class="x" aria-label="拿下來">✕</button>';
-   d.querySelector('.x').onclick=function(){W.splice(i,1);save();show()};r.appendChild(d)})}
+ function show(){var r=document.getElementById('rope');r.innerHTML=W.length?'':'<span style="opacity:.8;padding:8px">'+T('還沒有許願襪，寫下第一個願望吧！','No wish stockings yet. Write down your first wish!')+'</span>';
+  W.forEach(function(w,i){var d=document.createElement('div');d.className='sock';d.innerHTML='<span class="s" style="animation-delay:-'+i*.4+'s">🧦</span>'+esc(w.n)+'<br><small>'+(w.k?(w.k==='need'?T('需要','Need'):T('想要','Want'))+T('・',' · '):'')+w.wk+T(' 週',w.wk===1?' week':' weeks')+'</small><button class="x">✕</button>';
+   bbAttr(d.querySelector('.x'),'aria-label','拿下來','Take it down');d.querySelector('.x').onclick=function(){W.splice(i,1);save();show()};r.appendChild(d)})}
  function save(){try{localStorage.setItem(K,JSON.stringify(W.slice(-12)))}catch(e){}}
- document.getElementById('wgo').onclick=function(){var n=document.getElementById('wn').value.trim(),p=+document.getElementById('wp').value,s=+document.getElementById('ws').value,R=document.getElementById('wres');
-  if(!n||!(p>0)||!(s>0)){R.style.display='block';R.innerHTML='🐱 斑斑說：禮物、價錢和每週可以存多少，三個都要填喔！';return}
+ function tip(w){var t=document.getElementById('wtip');if(!t)return;t.innerHTML=!w.k?'':w.k==='need'
+   ?T('✅ 需要的東西（像上學要用的、生活少不了的）可以先存、先買。也可以問問爸媽能不能一起分擔！','✅ Things you need (like school supplies or everyday must-haves) can come first. You could also ask your parents if they\'d like to chip in!')
+   :T('💡 想要的東西沒有不好！斑斑的方法：先等一週，如果還是很想要，就開始存錢。自己存錢買到的禮物，會特別珍惜喔！','💡 Wanting things is totally okay! Here\'s Banban\'s trick: wait one week. If you still really want it, start saving. A present you saved up for yourself feels extra special!')}
+ function res(){var R=document.getElementById('wres');if(!last)return;R.style.display='block';
+  if(last.err){R.innerHTML=T('🐱 斑斑說：禮物、價錢和每週可以存多少，三個都要填喔！','🐱 Banban says: please fill in all three — the present, the price, and how much you can save each week!');return}
+  var w=last.w,dt=last.dt;
+  R.innerHTML=T('🐱 斑斑幫你算好了：<br>「'+esc(w.n)+'」要 <b>'+w.p+'</b> 元，每週存 <b>'+w.s+'</b> 元，要存 <b>'+w.wk+'</b> 週，大約 <b>'+(dt.getMonth()+1)+' 月 '+dt.getDate()+' 日</b>就能買到！',
+    '🐱 Banban did the math:<br>"'+esc(w.n)+'" costs <b>'+w.p+'</b>. If you save <b>'+w.s+'</b> a week, it will take <b>'+w.wk+'</b> '+(w.wk===1?'week':'weeks')+', so you could buy it around <b>'+dt.toLocaleDateString('en-US',{month:'long',day:'numeric'})+'</b>!')+
+   (w.wk>12?T('<br>好像要存很久喔！要不要每週多存一點，或先存一半，另一半當生日禮物？','<br>That\'s a long time to save! Could you save a little more each week, or save half and ask for the other half as a birthday present?'):'')+
+   '<div style="margin-top:8px">'+T('斑斑想問你：這個禮物是你「需要」的，還是「想要」的？','Banban wants to know: is this something you <b>need</b>, or something you <b>want</b>?')+'</div><div class="need"><button class="btn gr" data-k="need">'+T('需要','Need')+'</button><button class="btn red" data-k="want">'+T('想要','Want')+'</button></div><div id="wtip"></div>';
+  R.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){w.k=b.dataset.k;save();show();tip(w)}});tip(w)}
+ document.getElementById('wgo').onclick=function(){var n=document.getElementById('wn').value.trim(),p=+document.getElementById('wp').value,s=+document.getElementById('ws').value;
+  if(!n||!(p>0)||!(s>0)){last={err:1};res();return}
   var wk=Math.ceil(p/s),dt=new Date(Date.now()+wk*7*864e5),w={n:n,p:p,s:s,wk:wk,k:''};W.push(w);save();show();
-  R.style.display='block';R.innerHTML='🐱 斑斑幫你算好了：<br>「'+esc(n)+'」要 <b>'+p+'</b> 元，每週存 <b>'+s+'</b> 元，要存 <b>'+wk+'</b> 週，大約 <b>'+(dt.getMonth()+1)+' 月 '+dt.getDate()+' 日</b>就能買到！'+
-   (wk>12?'<br>好像要存很久喔！要不要每週多存一點，或先存一半，另一半當生日禮物？':'')+
-   '<div style="margin-top:8px">斑斑想問你：這個禮物是你「需要」的，還是「想要」的？</div><div class="need"><button class="btn gr" data-k="need">需要</button><button class="btn red" data-k="want">想要</button></div><div id="wtip"></div>';
-  R.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){w.k=b.dataset.k;save();show();document.getElementById('wtip').innerHTML=w.k==='need'
-   ?'✅ 需要的東西（像上學要用的、生活少不了的）可以先存、先買。也可以問問爸媽能不能一起分擔！'
-   :'💡 想要的東西沒有不好！斑斑的方法：先等一週，如果還是很想要，就開始存錢。自己存錢買到的禮物，會特別珍惜喔！'}});
+  last={w:w,dt:dt};res();
   try{gcEvent('聖誕小站/許願襪')}catch(e){}};
- show()})();
+ show();bbOnLang(function(){show();res()})})();
 
 /* ---------- 成語猜謎 ---------- */
 (function(){var Q=[
@@ -383,16 +397,20 @@ var SONGS=[
  var set=[],k=0,sc=0,lock=false;
  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.random()*(i+1)|0,t=a[i];a[i]=a[j];a[j]=t}return a}
  function start(){set=shuffle(Q).slice(0,5);k=0;sc=0;ask()}
- function ask(){lock=false;var q=set[k];document.getElementById('qs').textContent='第 '+(k+1)+' / 5 題　答對 '+sc+' 題';document.getElementById('qq').textContent='🐱 '+q[0];
-  document.getElementById('qe').textContent='';document.getElementById('qn').style.display='none';var O=document.getElementById('ops');O.innerHTML='';
+ var ans=null,done=false;
+ function qL(){var qn=document.getElementById('qn');if(done){document.getElementById('qq').innerHTML=T('🎁 你答對了 <b>'+sc+'</b> / 5 題！','🎁 You got <b>'+sc+'</b> out of 5!')+(sc===5?T('太厲害了，你是成語聖誕老公公！',' Amazing — you\'re the Idiom Santa!'):sc>=3?T('很棒喔！再玩一次挑戰滿分？',' Great job! Play again and go for a perfect score?'):T('沒關係，多玩幾次就會記住囉！',' That\'s okay — play a few more times and they\'ll stick!'));
+   document.getElementById('qe').innerHTML=T('想知道更多成語的故事？到 <a href="../chengyu/">成語原來是這樣來的</a> 看看！','Want more idiom stories? Check out <a href="../chengyu/">The Stories Behind Chinese Idioms</a> (in Chinese)!');qn.textContent=T('再玩一次 ↻','Play again ↻');return}
+  document.getElementById('qs').textContent=T('第 '+(k+1)+' / 5 題　答對 '+sc+' 題','Riddle '+(k+1)+' of 5 · '+sc+' correct');
+  document.getElementById('qe').textContent=ans===null?'':ans.ok?T('🎉 答對了！就是「'+ans.a+'」！','🎉 Correct! It\'s 「'+ans.a+'」!'):T('😺 差一點！答案是「'+ans.a+'」。','😺 So close! The answer is 「'+ans.a+'」.');
+  qn.textContent=k<4?T('下一題 ➜','Next ➜'):T('看成績 🎁','See my score 🎁')}
+ bbOnLang(qL);
+ function ask(){lock=false;ans=null;var q=set[k];document.getElementById('qq').textContent='🐱 '+q[0];
+  document.getElementById('qn').style.display='none';qL();var O=document.getElementById('ops');O.innerHTML='';
   shuffle([q[1]].concat(q[2])).forEach(function(o){var b=document.createElement('button');b.textContent=o;b.onclick=function(){if(lock)return;lock=true;var ok=o===q[1];if(ok)sc++;
    b.classList.add(ok?'ok':'no');[].forEach.call(O.children,function(x){if(x.textContent===q[1])x.classList.add('ok')});
-   document.getElementById('qe').textContent=ok?'🎉 答對了！就是「'+q[1]+'」！':'😺 差一點！答案是「'+q[1]+'」。';
-   var n=document.getElementById('qn');n.style.display='';n.textContent=k<4?'下一題 ➜':'看成績 🎁'};O.appendChild(b)})}
- var done=false;document.getElementById('qn').onclick=function(){if(done){done=false;start();return}if(k<4){k++;ask();return}
-  done=true;document.getElementById('qs').textContent='';document.getElementById('ops').innerHTML='';
-  document.getElementById('qq').innerHTML='🎁 你答對了 <b>'+sc+'</b> / 5 題！'+(sc===5?'太厲害了，你是成語聖誕老公公！':sc>=3?'很棒喔！再玩一次挑戰滿分？':'沒關係，多玩幾次就會記住囉！');
-  document.getElementById('qe').innerHTML='想知道更多成語的故事？到 <a href="../chengyu/">成語原來是這樣來的</a> 看看！';this.textContent='再玩一次 ↻';try{gcEvent('聖誕小站/成語猜謎/完成')}catch(e){}};
+   ans={ok:ok,a:q[1]};document.getElementById('qn').style.display='';qL()};O.appendChild(b)})}
+ document.getElementById('qn').onclick=function(){if(done){done=false;start();return}if(k<4){k++;ask();return}
+  done=true;document.getElementById('qs').textContent='';document.getElementById('ops').innerHTML='';qL();try{gcEvent('聖誕小站/成語猜謎/完成')}catch(e){}};
  start()})();
 
 /* ---------- 每日禮物日曆 ---------- */
@@ -422,14 +440,42 @@ var SONGS=[
  {e:'🏡',t:'成語：闔家歡樂',h:'<div class="big">闔家歡樂</div>全家人快快樂樂地團聚在一起。<br><br>🐱 斑斑：聖誕節最棒的事，就是和家人一起吃大餐！'},
  {e:'🌙',t:'平安夜：歲歲平安',h:'<div class="big">歲歲平安</div>每一年都平平安安。<br><br>今晚是平安夜，斑斑祝你和家人平平安安！<br><br><button class="btn red" data-song="cl_silentbox">▶ 播放平安夜（音樂盒版）</button>'},
  {e:'🎄',t:'聖誕快樂！',h:'<img src="wp/wp3.jpg" alt="喵喵鎮全員聖誕手機桌布"><br>🐱 斑斑和喵喵鎮的朋友們祝你<b>聖誕快樂、新年快樂</b>！謝謝你這一年的陪伴。<br><br><a class="btn gr" href="wp/wp3.jpg" download="斑斑聖誕桌布3.jpg">⬇ 下載全員桌布</a>'}];
- var K='bb_adv',seen={};try{seen=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+ var GE=[
+ {t:'A Chinese saying: charcoal in the snow',h:'<div class="big">雪中送炭</div><i>xuě zhōng sòng tàn</i> — "bringing charcoal in the snow." On a snowy day, bringing someone charcoal to keep warm. It means helping someone right when they need it most.<br><br>🐱 Banban: My classmate forgot his umbrella, so I shared mine. That\'s charcoal in the snow!'},
+ {t:'Banban\'s piggy bank trick',h:'Banban\'s piggy bank has three sections:<br><b>"Save," "Spend" and "Give"</b><br><br>Before Christmas, try splitting your allowance three ways, and use the "Give" part to get Christmas presents ready!'},
+ {t:'Christmas joke',h:'Q: What are snowmen most scared of?<br><br><b>A: Summer and hair dryers!</b> ☀️💨'},
+ {t:'Phone wallpaper: Banban\'s Christmas Eve',h:'<img src="wp/wp1.jpg" alt="Banban Christmas phone wallpaper"><br><a class="btn gr" href="wp/wp1.jpg" download="Banban-Christmas-wallpaper-1.jpg">⬇ Download wallpaper</a>'},
+ {t:'A Chinese saying: a gift for a gift',h:'<div class="big">禮尚往來</div><i>lǐ shàng wǎng lái</i> — "courtesy goes both ways." When someone gives you a present, you give something back to show you care.<br><br>🐱 Banban: Feifei gave me a scarf, so I\'m drawing her a card!'},
+ {t:'Today\'s song: Silent Night',h:'Here\'s <b>Silent Night (piano &amp; choir)</b> for you today. It\'s perfect for bedtime.<br><br><button class="btn red" data-song="cl_silent">▶ Play Silent Night</button>'},
+ {t:'Today\'s little mission',h:'Do one small thing for your family today: set the table, take out the trash, or help fold the laundry.<br><br>🐱 Banban: It\'s the present that <b>costs nothing</b> and makes people happiest!'},
+ {t:'Need it or want it?',h:'Before Banban buys anything, he asks himself: is this something I <b>need</b>, or something I <b>want</b>?<br><br>Wanting things is fine! You can just wait a little and save up first.<br><br><a class="btn gr" href="#wish" data-close>🧦 Try the wish stocking</a>'},
+ {t:'A Chinese saying: ice sky, snowy ground',h:'<div class="big">冰天雪地</div><i>bīng tiān xuě dì</i> — "ice in the sky, snow on the ground." Ice and snow everywhere: it\'s freezing cold!<br><br>🐱 Banban: On icy, snowy mornings, all I want to do is stay under my blanket!'},
+ {t:'Today\'s little mission',h:'Make a Christmas card for a friend or teacher you want to thank!<br><br><a class="btn red" href="#card" data-close>💌 Make a card</a>'},
+ {t:'Phone wallpaper: Merry Christmas',h:'<img src="wp/wp2.jpg" alt="Banban Christmas phone wallpaper"><br><a class="btn gr" href="wp/wp2.jpg" download="Banban-Christmas-wallpaper-2.jpg">⬇ Download wallpaper</a>'},
+ {t:'Christmas joke',h:'Q: Why is Banban\'s Christmas stocking so big?<br><br><b>A: So it can fit all the cat food in the world!</b> 🥫'},
+ {t:'A Chinese saying: lanterns and ribbons',h:'<div class="big">張燈結綵</div><i>zhāng dēng jié cǎi</i> — "hang lanterns, tie ribbons." Decorating everything so it looks bright and festive.<br><br>🐱 Banban: At Christmas, every house in Meow Town is covered in lights and ribbons!'},
+ {t:'Smart shopping: compare prices',h:'The same toy can cost very different amounts at different stores!<br><br><b>Compare prices</b> before you buy, and put the money you save in your "Save" section.'},
+ {t:'Dress up Banban',h:'Give Banban and friends Santa hats and scarves, and make your own profile picture!<br><br><a class="btn red" href="#dress" data-close>🎅 Dress up Banban</a>'},
+ {t:'A Chinese saying: flowers on silk',h:'<div class="big">錦上添花</div><i>jǐn shàng tiān huā</i> — "adding flowers to silk." Embroidering flowers onto beautiful silk: making something good even better.<br><br>🐱 Banban: A great test score AND a present? That\'s flowers on silk!'},
+ {t:'Today\'s song: Banban\'s Snowy Christmas',h:'Here\'s a brand-new song for you today, <b>"Banban\'s Snowy Christmas."</b> Sing along: meow, meow!<br><br><button class="btn red" data-song="gm_snowy">▶ Play</button>'},
+ {t:'Christmas coloring pages',h:'Download Banban\'s Christmas coloring pages, print them out and color them in!<br><br><a class="btn gr" href="#color" data-close>🖍 Get the coloring pages</a>'},
+ {t:'A Chinese saying: a small gift, a big heart',h:'<div class="big" style="letter-spacing:1px">禮輕情意重</div><i>lǐ qīng qíng yì zhòng</i> — "the gift is light, the feeling is heavy." A present doesn\'t have to cost a lot. It\'s the love inside that counts.<br><br>🐱 Banban: A card you drew yourself is the best present of all!'},
+ {t:'Your Christmas gift budget',h:'Before buying presents, think: how many people are you giving to? How much will you spend on each?<br><br>Make sure the total isn\'t more than what\'s in the "Give" section of your piggy bank!'},
+ {t:'Winter solstice rice balls',h:'The winter solstice (around December 21 or 22) is the day with the shortest daylight and the longest night of the year.<br><br>In Taiwan, families eat <i>tangyuan</i>, sweet rice balls, on this day. They stand for <b>family being together</b>. Would you pick pink ones or white ones?'},
+ {t:'Idiom riddle challenge',h:'Can you get a perfect score on Banban\'s Christmas idiom riddles? (The game is in Chinese.)<br><br><a class="btn red" href="#quiz" data-close>❓ Take the challenge</a>'},
+ {t:'A Chinese saying: the whole family happy',h:'<div class="big">闔家歡樂</div><i>hé jiā huān lè</i> — "the whole family, happy together."<br><br>🐱 Banban: The best part of Christmas is a big dinner with my family!'},
+ {t:'Christmas Eve: peace every year',h:'<div class="big">歲歲平安</div><i>suì suì píng ān</i> — "peace and safety, year after year."<br><br>Tonight is Christmas Eve. Banban wishes you and your family a peaceful, happy night!<br><br><button class="btn red" data-song="cl_silentbox">▶ Play Silent Night (music box)</button>'},
+ {t:'Merry Christmas!',h:'<img src="wp/wp3.jpg" alt="Phone wallpaper with all the Meow Town friends at Christmas"><br>🐱 Banban and all the friends in Meow Town wish you a <b>Merry Christmas and a Happy New Year</b>! Thank you for spending this year with us.<br><br><a class="btn gr" href="wp/wp3.jpg" download="Banban-Christmas-wallpaper-3.jpg">⬇ Download the group wallpaper</a>'}];
+ var K='bb_adv',seen={},opened=0;try{seen=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
  var d=new Date(),m=d.getMonth()+1,day=d.getDate(),open=m===12?day:(m===1?25:0),g=document.getElementById('advg'),M=document.getElementById('gm');
  for(var i=1;i<=25;i++){var b=document.createElement('button');b.innerHTML=(i<=open&&seen[i]?G[i-1].e:i)+(i<=open&&seen[i]?'<small>'+i+'</small>':'');
-  b.className=i>open?'lock':(i===day&&m===12&&!seen[i]?'today':(seen[i]?'done':''));b.setAttribute('aria-label','12 月 '+i+' 日'+(i>open?'（還沒到）':''));
+  b.className=i>open?'lock':(i===day&&m===12&&!seen[i]?'today':(seen[i]?'done':''));bbAttr(b,'aria-label','12 月 '+i+' 日'+(i>open?'（還沒到）':''),'December '+i+(i>open?' (not yet)':''));
   (function(i,b){b.onclick=function(){if(i>open){b.animate([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],{duration:240});return}
    seen[i]=1;try{localStorage.setItem(K,JSON.stringify(seen))}catch(e){}b.className='done';b.innerHTML=G[i-1].e+'<small>'+i+'</small>';
-   document.getElementById('gmc').innerHTML='<p style="margin:0;opacity:.7">12 月 '+i+' 日的禮物</p><h3>'+G[i-1].e+' '+G[i-1].t+'</h3><div style="font-size:18px">'+G[i-1].h+'</div>';M.hidden=false;
+   opened=i;gmL();M.hidden=false;
    try{gcEvent('聖誕小站/每日禮物/'+i)}catch(e){}}})(i,b);g.appendChild(b)}
+ function gmL(){var i=opened;if(!i)return;var g=LANG==='en'?GE[i-1]:G[i-1];document.getElementById('gmc').innerHTML='<p style="margin:0;opacity:.7">'+T('12 月 '+i+' 日的禮物','Your gift for December '+i)+'</p><h3>'+G[i-1].e+' '+g.t+'</h3><div style="font-size:18px">'+g.h+'</div>'}
+ bbOnLang(function(){if(!M.hidden)gmL()});
  M.addEventListener('click',function(e){var t=e.target;if(t===M||t.id==='gmx'||t.hasAttribute('data-close'))M.hidden=true;if(t.dataset&&t.dataset.song){M.hidden=true;window.__playSrc&&window.__playSrc(t.dataset.song)}});
  document.addEventListener('keydown',function(e){if(e.key==='Escape')M.hidden=true});
  if(location.hash==='#advent'&&m===12&&!seen[day]){var tb=g.children[day-1];tb&&setTimeout(function(){tb.scrollIntoView({block:'center'})},300)}
@@ -437,8 +483,8 @@ var SONGS=[
 
 /* ---------- 斑斑換裝 ---------- */
 (function(){var cv=document.getElementById('dv'),c=cv.getContext('2d'),S=1080,IMG={},items=[],sel=null,ch=null,bgc=0;
- var CH=[['banban.webp','斑斑'],['banban_cheer.webp','斑斑歡呼'],['feifei.webp','飛飛'],['dingding.webp','丁丁'],['dudu.webp','嘟嘟'],['laicai.webp','來財']];
- var AC=[['santa','聖誕帽'],['elf','精靈帽'],['antlers','麋鹿角'],['earmuffs','耳罩'],['glasses','星星眼鏡'],['bow','蝴蝶結'],['scarf','圍巾'],['sweater','聖誕毛衣']];
+ var CH=[['banban.webp','斑斑','Banban'],['banban_cheer.webp','斑斑歡呼','Banban cheering'],['feifei.webp','飛飛','Feifei'],['dingding.webp','丁丁','Dingding'],['dudu.webp','嘟嘟','Dudu'],['laicai.webp','來財','Laicai']];
+ var AC=[['santa','聖誕帽','Santa hat'],['elf','精靈帽','Elf hat'],['antlers','麋鹿角','Reindeer antlers'],['earmuffs','耳罩','Earmuffs'],['glasses','星星眼鏡','Star glasses'],['bow','蝴蝶結','Bow'],['scarf','圍巾','Scarf'],['sweater','聖誕毛衣','Christmas sweater']];
  var BGC=[['#ffd447','#ff9f43'],['#d7263d','#8f1424'],['#2f9e5b','#1f6f45'],['#7fd0ff','#2b4c8a'],['#ffd1dc','#ff8fab']];
  function load(src){return IMG[src]||(IMG[src]=new Promise(function(r){var i=new Image();i.onload=function(){r(i)};i.onerror=function(){r(null)};i.src=src}))}
  function draw(){c.clearRect(0,0,S,S);var g=c.createRadialGradient(S/2,S/2,100,S/2,S/2,S*.7);g.addColorStop(0,BGC[bgc][0]);g.addColorStop(1,BGC[bgc][1]);c.fillStyle=g;c.fillRect(0,0,S,S);
@@ -447,11 +493,11 @@ var SONGS=[
   items.forEach(function(it){var w=it.s*it.im.width,h=it.s*it.im.height;c.save();c.translate(it.x,it.y);c.rotate(it.r);c.scale(it.f?-1:1,1);c.drawImage(it.im,-w/2,-h/2,w,h);
    if(it===sel){c.setLineDash([14,10]);c.lineWidth=5;c.strokeStyle='#fff';c.strokeRect(-w/2-6,-h/2-6,w+12,h+12);c.setLineDash([])}c.restore()})}
  function setCh(f){load('../img/'+f).then(function(i){ch=i;draw()})}
- var pc=document.getElementById('dch');CH.forEach(function(x,i){var b=document.createElement('button');b.title=x[1];b.innerHTML='<img src="../img/'+x[0]+'" alt="'+x[1]+'">';b.onclick=function(){setCh(x[0]);[].forEach.call(pc.children,function(y){y.classList.toggle('on',y===b)})};if(!i)b.classList.add('on');pc.appendChild(b)});
- var pa=document.getElementById('dac');AC.forEach(function(x){var b=document.createElement('button');b.title=x[1];b.innerHTML='<img src="acc/'+x[0]+'.svg" alt="'+x[1]+'">';b.onclick=function(){load('acc/'+x[0]+'.svg').then(function(im){if(!im)return;
+ var pc=document.getElementById('dch');CH.forEach(function(x,i){var b=document.createElement('button');bbAttr(b,'title',x[1],x[2]);b.innerHTML='<img src="../img/'+x[0]+'">';bbAttr(b.firstChild,'alt',x[1],x[2]);b.onclick=function(){setCh(x[0]);[].forEach.call(pc.children,function(y){y.classList.toggle('on',y===b)})};if(!i)b.classList.add('on');pc.appendChild(b)});
+ var pa=document.getElementById('dac');AC.forEach(function(x){var b=document.createElement('button');bbAttr(b,'title',x[1],x[2]);b.innerHTML='<img src="acc/'+x[0]+'.svg">';bbAttr(b.firstChild,'alt',x[1],x[2]);b.onclick=function(){load('acc/'+x[0]+'.svg').then(function(im){if(!im)return;
   var pos={santa:[560,230,1.05],elf:[560,220,1],antlers:[540,190,.9],earmuffs:[540,320,1.05],glasses:[540,430,.78],bow:[680,250,.55],scarf:[540,640,1.05],sweater:[540,840,1.25]}[x[0]];
   var it={im:im,x:pos[0],y:pos[1],s:pos[2],r:0,f:false};items.push(it);sel=it;draw()})};pa.appendChild(b)});
- var pb=document.getElementById('dbg');BGC.forEach(function(x,i){var b=document.createElement('button');b.className='bgb';b.style.background=x[0];b.setAttribute('aria-label','背景顏色 '+(i+1));b.onclick=function(){bgc=i;draw()};pb.appendChild(b)});
+ var pb=document.getElementById('dbg');BGC.forEach(function(x,i){var b=document.createElement('button');b.className='bgb';b.style.background=x[0];bbAttr(b,'aria-label','背景顏色 '+(i+1),'Background color '+(i+1));b.onclick=function(){bgc=i;draw()};pb.appendChild(b)});
  document.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){if(!sel)return;var t=b.dataset.d;
   if(t==='big')sel.s=Math.min(sel.s*1.12,4);if(t==='small')sel.s=Math.max(sel.s/1.12,.2);if(t==='rot')sel.r+=Math.PI/18;if(t==='rotl')sel.r-=Math.PI/18;if(t==='flip')sel.f=!sel.f;if(t==='del'){items.splice(items.indexOf(sel),1);sel=null}draw()}});
  function pt(e){var r=cv.getBoundingClientRect();return[(e.clientX-r.left)*S/r.width,(e.clientY-r.top)*S/r.height]}
@@ -459,7 +505,7 @@ var SONGS=[
  var drag=null;cv.addEventListener('pointerdown',function(e){var p=pt(e);sel=hit(p);if(sel){drag=[p[0]-sel.x,p[1]-sel.y];cv.setPointerCapture(e.pointerId)}draw()});
  cv.addEventListener('pointermove',function(e){if(!drag||!sel)return;var p=pt(e);sel.x=p[0]-drag[0];sel.y=p[1]-drag[1];draw()});cv.addEventListener('pointerup',function(){drag=null});
  function out(cb){var s=sel;sel=null;draw();var o=document.createElement('canvas');o.width=o.height=S;var x=o.getContext('2d');x.beginPath();x.arc(S/2,S/2,S/2,0,7);x.clip();x.drawImage(cv,0,0);sel=s;draw();o.toBlob(cb,'image/png')}
- document.getElementById('ddl').onclick=function(){out(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='斑斑聖誕大頭貼.png';document.body.appendChild(a);a.click();a.remove();try{gcEvent('聖誕小站/換裝/下載')}catch(e){}})};
+ document.getElementById('ddl').onclick=function(){out(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=T('斑斑聖誕大頭貼.png','Banban-Christmas-profile-picture.png');document.body.appendChild(a);a.click();a.remove();try{gcEvent('聖誕小站/換裝/下載')}catch(e){}})};
  document.getElementById('dreset').onclick=function(){items=[];sel=null;draw()};
  setCh('banban.webp');load('acc/santa.svg').then(function(im){if(im){items.push({im:im,x:560,y:225,s:1.05,r:-0.15,f:false});load('acc/scarf.svg').then(function(i2){if(i2)items.push({im:i2,x:540,y:640,s:1.05,r:0,f:false});draw()})}});
 })();

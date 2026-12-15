@@ -1,0 +1,5 @@
+/* 斑斑工作室 中英切換鈕（首頁與子頁共用）；各頁可用 --langsh 改按鈕陰影色 */
+html.l-en:not(.i18n) body{opacity:0}
+.lang{margin-left:10px;font:inherit;font-size:16px;line-height:1.4;cursor:pointer;background:#fff;color:#3a2e26;border:0;padding:6px 12px;border-radius:999px;box-shadow:0 4px 0 var(--langsh,#0003);white-space:nowrap;flex:none}
+.lang span{opacity:.45}.l-zh .lang [data-l=zh],.l-en .lang [data-l=en]{opacity:1;font-weight:700;color:#ff7a59}
+.l-zh .en-only,.l-en .zh-only{display:none!important}

@@ -1,15 +1,13 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>斑斑工作室 Banban Studio｜兒童成語漫畫・財商漫畫・學習遊戲</title>
-<meta name="description" content="斑斑工作室（Banban Studio）官方網站：挪威森林貓斑斑的兒童成語漫畫《成語原來是這樣來的》、兒童財商漫畫《喵喵鎮理財冒險》，還有免費的成語闖關遊戲和小店長理財遊戲。">
+<title data-en="Banban Studio | Comics, Songs &amp; Games Starring Banban the Cat">斑斑工作室 Banban Studio｜兒童成語漫畫・財商漫畫・學習遊戲</title>
+<meta name="description" data-en-content="Banban Studio is home to Banban the Norwegian Forest Cat and friends: comics, kids' songs, LINE stickers, coloring pages and free learning games." content="斑斑工作室（Banban Studio）官方網站：挪威森林貓斑斑的兒童成語漫畫《成語原來是這樣來的》、兒童財商漫畫《喵喵鎮理財冒險》，還有免費的成語闖關遊戲和小店長理財遊戲。">
 <link rel="canonical" href="https://banbanstudio.github.io/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="斑斑工作室 Banban Studio">
 <meta property="og:title" content="斑斑工作室 Banban Studio｜兒童成語漫畫・財商漫畫・學習遊戲"><meta property="og:description" content="挪威森林貓斑斑的漫畫、故事和遊戲：成語、品格與理財，變成孩子自己想讀、想玩的內容。">
 <meta property="og:url" content="https://banbanstudio.github.io/"><meta property="og:image" content="https://banbanstudio.github.io/img/hero_town.jpg"><meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://banbanstudio.github.io/#org", "name": "斑斑工作室", "alternateName": ["Banban Studio", "斑斑工作室 Banban Studio", "Dr. Yuan"], "url": "https://banbanstudio.github.io/", "logo": "https://banbanstudio.github.io/img/avatar.png", "description": "斑斑工作室以挪威森林貓斑斑為主角，製作兒童成語漫畫《成語原來是這樣來的》、兒童財商漫畫《喵喵鎮理財冒險》與學習遊戲。", "sameAs": ["https://www.facebook.com/banbanstudio.tw", "https://www.instagram.com/banbanstudio.tw/", "https://www.youtube.com/@banbanstudio_tw", "https://yuan0520.github.io/chengyu-game/"]}, {"@type": "WebSite", "@id": "https://banbanstudio.github.io/#site", "name": "斑斑工作室 Banban Studio", "alternateName": "斑斑工作室", "url": "https://banbanstudio.github.io/", "inLanguage": "zh-Hant", "publisher": {"@id": "https://banbanstudio.github.io/#org"}}]}</script>
-<script>/* 2026-12-15 中英雙語：第一次依瀏覽器語言（zh 開頭用中文，其他英文），之後記住使用者選擇（localStorage bblang） */
-(function(){var l;try{l=localStorage.getItem('bblang')}catch(e){}if(l!=='zh'&&l!=='en')l=/^zh/i.test(navigator.language||'')?'zh':'en';window.LANG=l;var h=document.documentElement;h.lang=l==='en'?'en':'zh-Hant';h.classList.add('l-'+l);setTimeout(function(){h.classList.add('i18n')},2500)})();
-window.T=function(zh,en){return window.LANG==='en'?en:zh};</script>
+<script src="js/i18n.js"></script><link rel="stylesheet" href="css/i18n.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
 <style>
@@ -27,10 +25,7 @@ a{color:inherit}
 nav.top{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:14px 0}
 .logo{display:flex;align-items:center;gap:10px;font-size:24px;text-decoration:none;color:#fff;text-shadow:0 3px 0 #2d7fc9}
 .logo img{width:52px;height:52px;border-radius:50%;border:4px solid #fff;object-fit:cover;box-shadow:0 4px 0 #2d7fc9}
-html.l-en:not(.i18n) body{opacity:0}
-.navr{display:flex;align-items:center}
-.lang{margin-left:10px;font:inherit;font-size:16px;cursor:pointer;background:#fff;color:var(--ink);border:0;padding:6px 12px;border-radius:999px;box-shadow:0 4px 0 #2d7fc9;white-space:nowrap}
-.lang span{opacity:.45}.l-zh .lang [data-l=zh],.l-en .lang [data-l=en]{opacity:1;font-weight:700;color:var(--or)}
+.navr{display:flex;align-items:center;--langsh:#2d7fc9}
 .l-en .htext .hello{font-size:clamp(32px,3.8vw,54px)}.l-en .bubble2{max-width:360px}
 .l-en .xban b,.l-en .sban b{white-space:normal}
 .navb a{margin-left:8px;text-decoration:none;background:#fff;padding:6px 14px;border-radius:999px;font-size:16px;box-shadow:0 4px 0 #2d7fc9}
@@ -405,16 +400,6 @@ if(location.hash==='#teaser')setTimeout(open,600);})();
   for(var i=0;i<8;i++){var s=document.createElement('span');s.className='giftfx';s.textContent=G[i%G.length];s.style.left=(r.left+r.width/2-13)+'px';s.style.top=(r.top+10)+'px';s.style.setProperty('--dx',(Math.random()*180-90).toFixed(0)+'px');s.style.setProperty('--r',(Math.random()*360-180).toFixed(0)+'deg');s.style.animationDelay=(i*.05)+'s';document.body.appendChild(s);setTimeout(function(x){return function(){x.remove()}}(s),2000)}});
 })();
 </script>
-<script>/* 2026-12-15 中英切換：元素上的 data-en 是英文內容（innerHTML），data-en-alt／data-en-title／data-en-aria-label／data-en-href／data-en-download 是英文屬性；中文原文第一次套用時存進 data-zh */
-(function(){var ATTR=['alt','title','aria-label','href','download'],M={zh:{t:document.title,d:(document.querySelector('meta[name=description]')||{}).content},en:{t:'Banban Studio | Comics, Songs & Games Starring Banban the Cat',d:'Banban Studio is home to Banban the Norwegian Forest Cat and friends: comics, kids\' songs, LINE stickers, coloring pages and free learning games.'}};
-function cam(a){return a.replace(/-(.)/g,function(_,c){return c.toUpperCase()})}
-window.applyLang=function(l){if(l)window.LANG=l;var en=LANG==='en',h=document.documentElement;h.lang=en?'en':'zh-Hant';h.classList.remove('l-zh','l-en');h.classList.add('l-'+LANG);
- document.querySelectorAll('[data-en]').forEach(function(el){if(el.dataset.zh==null)el.dataset.zh=el.innerHTML;el.innerHTML=en?el.dataset.en:el.dataset.zh});
- ATTR.forEach(function(a){var k='en'+cam('-'+a),z='zh'+cam('-'+a);document.querySelectorAll('[data-en-'+a+']').forEach(function(el){if(el.dataset[z]==null)el.dataset[z]=el.getAttribute(a)||'';var v=en?el.dataset[k]:el.dataset[z];v?el.setAttribute(a,v):el.removeAttribute(a)})});
- document.title=M[LANG].t;var md=document.querySelector('meta[name=description]');if(md)md.content=M[LANG].d;
- try{window.bbSay&&bbSay()}catch(e){}try{sndLabel()}catch(e){}try{renderNews()}catch(e){}(window.bbHooks||[]).forEach(function(f){try{f()}catch(e){}});
- h.classList.add('i18n')};
-applyLang();
-document.getElementById('langBtn').onclick=function(){var l=LANG==='en'?'zh':'en';try{localStorage.setItem('bblang',l)}catch(e){}applyLang(l);try{gcEvent('語言/'+l)}catch(e){}};
-})();</script>
+<script>/* 2026-12-15 中英切換：共用 js/i18n.js；首頁語言切換時要重畫的部分 */
+bbOnLang(function(){try{window.bbSay&&bbSay()}catch(e){}try{sndLabel()}catch(e){}try{renderNews()}catch(e){}});</script>
 </body></html>
