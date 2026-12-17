@@ -1,5 +1,14 @@
 [
  {
+  "d": "2026-12-17",
+  "icon": "🎬",
+  "t": "小店長 3 分鐘介紹片上線！",
+  "s": "從一台路邊攤開到飲食集團，3 分鐘看懂《喵喵鎮小店長》怎麼玩，順便認識《喵喵鎮理財冒險》全 6 輯。",
+  "link": "#shop-ad",
+  "t_en": "Watch Little Shopkeeper of Meow Town in 3 minutes",
+  "s_en": "See how a tiny street stall grows into a restaurant group — a 3-minute intro to the game and the six-volume book series (video in Chinese)."
+ },
+ {
   "d": "2026-12-14",
   "icon": "📖",
   "t": "胖奇的故事有漫畫版和伴讀短片了！",
@@ -118,7 +127,10 @@
   "s": "從路邊攤開到小店都免費，讀完一本書就能解鎖全部關卡。",
   "link": "shop/",
   "t_en": "Little Shopkeeper of Meow Town is free to try!",
-  "s_en": "Start with a tiny street stall and grow it into a real shop — a money game for kids (in Chinese)."
+  "s_en": "Start with a tiny street stall and grow it into a real shop — a money game for kids (in Chinese).",
+  "more": "▶ 看 3 分鐘介紹",
+  "more_en": "▶ Watch the 3-minute intro",
+  "more_link": "#shop-ad"
  },
  {
   "d": "2026-12-04",
