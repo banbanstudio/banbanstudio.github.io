@@ -1,0 +1,71 @@
+{
+  "kdpn": {
+    "title": "Banban's Lunar New Year Coloring Book",
+    "cover": "kdpn/cover.jpg",
+    "colored": [
+      "kdpn/c01.jpg",
+      "kdpn/c02.jpg",
+      "kdpn/c03.jpg",
+      "kdpn/c04.jpg"
+    ],
+    "bonus": [
+      {
+        "name": "Bonus page 1",
+        "file": "kdpn/bonus1.png"
+      },
+      {
+        "name": "Bonus page 2",
+        "file": "kdpn/bonus2.png"
+      }
+    ],
+    "amazon": ""
+  },
+  "kdpx": {
+    "title": "Cozy Cat Christmas Coloring Book",
+    "cover": "kdpx/cover.jpg",
+    "colored": [
+      "kdpx/c01.jpg",
+      "kdpx/c02.jpg",
+      "kdpx/c03.jpg",
+      "kdpx/c04.jpg"
+    ],
+    "bonus": [
+      {
+        "name": "Bonus page 1",
+        "file": "kdpx/bonus1.png"
+      },
+      {
+        "name": "Bonus page 2",
+        "file": "kdpx/bonus2.png"
+      }
+    ],
+    "amazon": ""
+  },
+  "kdppunch": {
+    "title": "Little Punch: A Life of Love Coloring Book",
+    "cover": "kdppunch/cover.jpg",
+    "colored": [
+      "kdppunch/c01.jpg",
+      "kdppunch/c02.jpg",
+      "kdppunch/c03.jpg",
+      "kdppunch/c04.jpg",
+      "kdppunch/c05.jpg",
+      "kdppunch/c06.jpg"
+    ],
+    "bonus": [
+      {
+        "name": "Bonus page 1 – Heart balloon",
+        "file": "kdppunch/bonus1.png"
+      },
+      {
+        "name": "Bonus page 2 – Block castle",
+        "file": "kdppunch/bonus2.png"
+      },
+      {
+        "name": "Bonus page 3 – Hammock nap",
+        "file": "kdppunch/bonus3.png"
+      }
+    ],
+    "amazon": ""
+  }
+}

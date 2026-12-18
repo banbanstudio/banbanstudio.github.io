@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Color Ideas · Banban Studio</title>
+<meta name="description" content="Colored reference pages and free bonus coloring pages for Banban Studio coloring books.">
+<style>
+:root{--bg:#fffdf7;--card:#fff;--ink:#2b2118;--mute:#7a6a5a;--line:#eadfce;--accent:#e2483d}
+@media (prefers-color-scheme:dark){:root{--bg:#16130f;--card:#211c16;--ink:#f3ece2;--mute:#b3a594;--line:#3a3127}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:24px 16px 48px}
+header{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+header img{width:120px;border-radius:10px;box-shadow:0 4px 14px #0002}
+h1{font-size:clamp(26px,5vw,38px);margin:0;line-height:1.15}
+.sub{color:var(--mute);margin:6px 0 0}
+.crayons{display:flex;height:10px;border-radius:99px;overflow:hidden;max-width:360px;margin:14px 0}
+.crayons i{flex:1}
+h2{font-size:22px;margin:32px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px}
+.grid figure{margin:0;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px}
+.grid img{width:100%;display:block;border-radius:8px}
+.grid figcaption{font-size:14px;color:var(--mute);padding:6px 2px 0}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:12px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;margin:6px 8px 0 0}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.books a{display:block;padding:10px 0;color:var(--ink)}
+.note{color:var(--mute);font-size:14px}
+footer{margin-top:40px;color:var(--mute);font-size:14px}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><p>Loading…</p></div>
+<script>
+(async () => {
+  const app = document.getElementById('app');
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const crayons = '<div class="crayons" aria-hidden="true">' + ['#e2483d','#f39a2b','#f5cd3d','#4fae5b','#3a7bd5','#8b5cc7'].map(c => `<i style="background:${c}"></i>`).join('') + '</div>';
+  const foot = '<footer>© Banban Studio · <a href="/">banbanstudio.github.io</a></footer>';
+  let data = {};
+  try { data = await (await fetch('books.json', {cache: 'no-store'})).json(); } catch (e) {}
+  const code = new URLSearchParams(location.search).get('b');
+  const b = code && data[code];
+  if (!b) {
+    const list = Object.entries(data).map(([k, v]) => `<a href="?b=${encodeURIComponent(k)}">${esc(v.title)}</a>`).join('');
+    app.innerHTML = `<h1>Banban Studio Coloring Books</h1>${crayons}<p class="sub">Color ideas and free bonus pages for every book.</p><div class="books">${list || '<p class="note">Coming soon.</p>'}</div>${foot}`;
+    return;
+  }
+  document.title = `${b.title} · Color Ideas`;
+  const colored = (b.colored || []).map((src, i) => `<figure><img src="${esc(src)}" alt="Colored example ${i + 1}" loading="lazy"><figcaption>Color idea ${i + 1}</figcaption></figure>`).join('');
+  const bonus = (b.bonus || []).map((f, i) => `<a class="btn" href="${esc(f.file)}" download>⬇ ${esc(f.name || 'Bonus page ' + (i + 1))}</a>`).join('');
+  app.innerHTML = `
+    <header>${b.cover ? `<img src="${esc(b.cover)}" alt="Book cover">` : ''}<div><h1>${esc(b.title)}</h1><p class="sub">Color ideas &amp; free bonus pages</p></div></header>
+    ${crayons}
+    <p>Thanks for coloring with Banban and friends! Here are some colored pages for ideas. There's no right or wrong — use any colors you like.</p>
+    ${colored ? `<h2>🎨 Color ideas</h2><div class="grid">${colored}</div>` : ''}
+    ${bonus ? `<h2>🎁 Free bonus pages</h2><p>Print these at home (Letter or A4).</p>${bonus}` : ''}
+    ${b.note ? `<p class="note" style="margin-top:20px">${esc(b.note)}</p>` : ''}
+    <h2>More from Banban Studio</h2>
+    ${b.amazon ? `<a class="btn" href="${esc(b.amazon)}" target="_blank" rel="noopener">Get the book on Amazon</a>` : ''}
+    <a class="btn alt" href="/">Visit Banban Studio</a>
+    <a class="btn alt" href="./">All coloring books</a>
+    ${foot}`;
+})();
+</script>
+</body>
+</html>
