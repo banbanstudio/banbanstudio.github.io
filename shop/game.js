@@ -58,9 +58,17 @@ const DI = {
   xm_milk:{n:'聖誕熱牛奶',e:'☕',in:{milk:1,corn:1},b:30,t:4,tier:1,tag:'hot',xmas:1},
   xm_cookie:{n:'聖誕貓咪餅乾',e:'🍪',in:{egg:1,corn:1,milk:1},b:46,t:5,tier:1,xmas:1},
   xm_stew:{n:'暖呼呼聖誕燉菜',e:'🍲',in:{potato:1,carrot:1,milk:1},b:88,t:8,tier:2,tag:'hot',xmas:1},
-  xm_cake:{n:'聖誕樹蛋糕',e:'🎂',in:{flour:1,egg:1,milk:1},b:128,t:10,tier:2,xmas:1}
+  xm_cake:{n:'聖誕樹蛋糕',e:'🎂',in:{flour:1,egg:1,milk:1},b:128,t:10,tier:2,xmas:1},
+  /* 2026-12-09 春節年菜限定（除夕前 14 天～元宵，才會出現在菜單） */
+  cn_greens:{n:'長年菜',e:'🥬',in:{cabbage:1,carrot:1},b:34,t:4,tier:1,tag:'hot',cny:1},
+  cn_goatcake:{n:'羊年羊奶甜年糕',e:'🍡',in:{rice:1,goatmilk:1},b:72,t:6,tier:2,cny:1},
+  cn_dumpling:{n:'元寶水餃',e:'🥟',in:{flour:1,pork:1,cabbage:1},b:92,t:8,tier:2,tag:'hot',cny:1},
+  cn_fish:{n:'年年有餘蒸魚',e:'🐟',in:{fish:1,garlic:1,soy:1},b:165,t:11,tier:3,cny:1}
 };
-const XMAS=()=>{const d=new Date(),m=d.getMonth()+1,dd=d.getDate();return m===12||(m===1&&dd<=1)||/[?&]xmas=1/.test(location.search);};
+const XMAS=()=>{const d=new Date(),m=d.getMonth()+1,dd=d.getDate();if(/[?&]cny=1/.test(location.search))return false;return m===12||(m===1&&dd<=1)||/[?&]xmas=1/.test(location.search);};
+/* 春節：除夕前 14 天到元宵（除夕＋15 天）；?cny=1 可預覽 */
+const CNY_EVE={2027:'2027-02-05',2028:'2028-01-25',2029:'2029-02-12',2030:'2030-02-02'};
+const CNY=()=>{if(/[?&]cny=1/.test(location.search))return true;const d=new Date(),e=CNY_EVE[d.getFullYear()];if(!e)return false;const t=new Date(e+'T00:00:00'),x=(new Date(d.getFullYear(),d.getMonth(),d.getDate())-t)/864e5;return x>=-14&&x<=15;};
 const CATS = {
   xiaodou:{n:'小荳',tol:1.25,pat:26,say:['今天想吃這個！','謝謝～','好好吃！']},
   dingding:{n:'丁丁',tol:1.3,pat:18,say:['快快快我好餓！','讚啦！','下次再來！']},
@@ -222,7 +230,7 @@ const save=()=>{if(window.__noSave)return;try{foldClock();S.savedAt=Date.now();l
 const disc=()=>S.staff.accountant?.9:1;
 const unitCost=k=>IT[k].seed?pr(k)/IT[k].y:pr(k);
 const dishCost=d=>Object.entries(DI[d].in).reduce((s,[k,c])=>s+c*unitCost(k),0);
-const menu=()=>Object.keys(DI).filter(d=>DI[d].tier<=S.tier&&(!DI[d].xmas||XMAS()));
+const menu=()=>Object.keys(DI).filter(d=>DI[d].tier<=S.tier&&(!DI[d].xmas||XMAS())&&(!DI[d].cny||CNY()));
 
 const A={ctx:null,out:null,fx:null,step:0,next:0,
   init(){if(this.ctx){this.ctx.resume&&this.ctx.resume();return;}const C=window.AudioContext||window.webkitAudioContext;if(!C)return;this.ctx=new C();this.out=this.ctx.createGain();this.out.gain.value=S.music?.3:0;this.out.connect(this.ctx.destination);this.fx=this.ctx.createGain();this.fx.gain.value=sfxG();this.fx.connect(this.ctx.destination);this.next=this.ctx.currentTime+.1;setInterval(()=>this.tick(),60);},
@@ -352,7 +360,7 @@ function renderBody(){
     b.innerHTML=`<div class="stoves">${S.stoves.map((s,i)=>{if(!s.d)return `<div class="stove"><div class="e">${EMPTY_PAN}</div>空爐子</div>`;const D=DI[s.d],DT=stT(s),left=Math.max(0,s.at+DT-t);
       return left>0?`<div class="stove busy"><div class="e">${D.e}</div><div class="bar"><i style="width:${(1-left/DT)*100}%"></i></div>${Math.ceil(left)}s</div>`:`<div class="stove ready" data-s="${i}"><span class="stvhand">👆</span><div class="e">${D.e}</div>✅ 好了！點我上架</div>`;}).join('')}</div>
       ${S.shelf.length?`<div class="sec">櫃台上的菜</div><div class="shelfrow">${S.shelf.map((d,i)=>`<div class="shelfit"><span class="big">${DI[d].e}</span><b>${DI[d].n}</b><button class="toss" data-x="${i}">🗑️ 丟掉</button></div>`).join('')}</div><div class="need" style="margin:2px 4px 6px">沒有客人要買的菜可以丟掉，把櫃台空出來；但做菜花的材料成本就浪費了。</div>`:''}
-      ${[0,1,2,3,4,5].map(tr=>{const ds=Object.keys(DI).filter(d=>tr===0?(DI[d].xmas&&XMAS()):(DI[d].tier===tr&&!DI[d].xmas)); if(!ds.length)return ''; return `<div class="sec">${tr===0?'🎄 聖誕限定菜單（到 1/1，客人特別愛點）':TIERS[tr].n+'菜單 '+(S.tier<tr?'🔒':'')}</div>`+ds.map(k=>{const D=DI[k],lock=S.tier<D.tier,ok=!lock&&Object.entries(D.in).every(([i,c])=>(S.stock[i]||0)>=c),c=dishCost(k),p=S.price[k];
+      ${[0,1,2,3,4,5].map(tr=>{const ds=Object.keys(DI).filter(d=>tr===0?((DI[d].xmas&&XMAS())||(DI[d].cny&&CNY())):(DI[d].tier===tr&&!DI[d].xmas&&!DI[d].cny)); if(!ds.length)return ''; return `<div class="sec">${tr===0?(CNY()&&!XMAS()?'🧧 春節年菜限定（到元宵，客人特別愛點）':'🎄 聖誕限定菜單（到 1/1，客人特別愛點）'):TIERS[tr].n+'菜單 '+(S.tier<tr?'🔒':'')}</div>`+ds.map(k=>{const D=DI[k],lock=S.tier<D.tier,ok=!lock&&Object.entries(D.in).every(([i,c])=>(S.stock[i]||0)>=c),c=dishCost(k),p=S.price[k];
         return `<div class="recipe ${lock?'lock':''}"><div class="big">${D.e}</div><div><b>${D.n}</b>${D.tag==='hot'?' 🔥':D.tag==='cold'?' 🧊':''}<div class="need">${Object.entries(D.in).map(([i,c2])=>`<span class="${(S.stock[i]||0)>=c2?'':'no'}">${ico(i)}${IT[i].n}</span>`).join(' ＋ ')}</div>
         ${lock?'':`<div class="price">售價 <button data-p="${k}" data-v="-1">－</button>$${p}<button data-p="${k}" data-v="1">＋</button> <span style="color:${p-c>0?'#2f9e58':'#d23c2e'}">成本$${c.toFixed(0)}・每份賺$${(p-c).toFixed(0)}</span></div>`}</div>
         ${lock?'':`<button class="cook" data-c="${k}" ${ok&&S.stoves.some(s=>!s.d)?'':'disabled'}>開煮</button>`}</div>`;}).join('');}).join('')}`;
@@ -428,7 +436,7 @@ function spawnCust(){
   const hiredWho=Object.keys(S.staff).map(k=>STAFF[k].who);
   const pool=[...Object.keys(CATS).filter(k=>!hiredWho.includes(k)).map(k=>({k,img:1,...CATS[k]})),...Object.entries(NPCS).filter(([k,v])=>!v.tier||S.tier>=v.tier).map(([k,v])=>({k,...v}))].filter(c=>!Q.some(q=>q.k===c.k)&&!SEATS.some(s=>s&&s.k===c.k));
   if(!pool.length)return; let c=R(pool); if(c.vip&&Math.random()<.6){const nv=pool.filter(x=>!x.vip);if(nv.length)c=R(nv);}
-  const m=menu(); const w=m.map(d=>{let x=1+DI[d].tier*.3; if(S.wx==='hot'&&DI[d].tag==='cold')x*=3; if(S.wx==='cold'&&DI[d].tag==='hot')x*=3; if(S.wx==='rain'&&DI[d].tag==='hot')x*=2; if(S.shelf.includes(d)||canMake(d))x*=2.5; if(DI[d].xmas)x*=2.2; const e=EV(); if(e&&e.dem){ if(e.dem[d])x*=e.dem[d]; if(DI[d].tag&&e.dem[DI[d].tag])x*=e.dem[DI[d].tag]; } return x;});
+  const m=menu(); const w=m.map(d=>{let x=1+DI[d].tier*.3; if(S.wx==='hot'&&DI[d].tag==='cold')x*=3; if(S.wx==='cold'&&DI[d].tag==='hot')x*=3; if(S.wx==='rain'&&DI[d].tag==='hot')x*=2; if(S.shelf.includes(d)||canMake(d))x*=2.5; if(DI[d].xmas||DI[d].cny)x*=2.2; const e=EV(); if(e&&e.dem){ if(e.dem[d])x*=e.dem[d]; if(DI[d].tag&&e.dem[DI[d].tag])x*=e.dem[DI[d].tag]; } return x;});
   let r=Math.random()*w.reduce((a,b)=>a+b,0),want=m[0]; for(let i=0;i<m.length;i++){r-=w[i];if(r<=0){want=m[i];break;}}
   Q.push({...c,pat:c.pat*(S.staff.cashier?1.25:1)*EASE().pat,want,born:now(),id:Math.random()}); if(c.img)A.sfx('meow',MEOW[c.k]); else A.sfx('pop'); collect('u:'+c.k,(c.e||'')+c.n);
   if(c.vip)toast(c.vipMsg||'👑 網紅孔雀姐姐來了！讓她滿意，人氣大增！');
