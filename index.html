@@ -384,7 +384,8 @@ sb.onclick=e=>{e.stopPropagation();setSnd(!snd);try{localStorage.setItem('bbsnd'
 document.querySelectorAll('.mate,.tk,.bb').forEach(el=>el.addEventListener('click',()=>{if(snd){pop.currentTime=0;pop.play().catch(()=>{})}}));
 /* 快報：英文版只顯示有 t_en 的消息（news.json 每則可加 t_en／s_en／link_en） */
 let NEWS=null;function renderNews(){if(!NEWS)return;const now=Date.now(),en=LANG==='en';let L=NEWS.slice().sort((a,b)=>a.d<b.d?1:-1);if(en){const E=L.filter(n=>n.t_en);if(E.length)L=E}
- document.getElementById('newsList').innerHTML=L.slice(0,8).map(n=>{const isNew=(now-new Date(n.d))<14*864e5,t=en&&n.t_en?n.t_en:n.t,s=en&&n.t_en?(n.s_en||''):(n.s||''),k=(en&&n.link_en)||n.link;
+ /* 2026-12-20 勝元：快報留 2 個月份量（顯示 61 天內的消息，不足 8 則就補到 8 則） */const R2=L.filter(n=>now-new Date(n.d)<61*864e5);L=R2.length>=8?R2:L.slice(0,8);
+ document.getElementById('newsList').innerHTML=L.map(n=>{const isNew=(now-new Date(n.d))<14*864e5,t=en&&n.t_en?n.t_en:n.t,s=en&&n.t_en?(n.s_en||''):(n.s||''),k=(en&&n.link_en)||n.link;
  return `<a class="nw${isNew?' new':''}" ${k?`href="${k}"${k.startsWith('http')?' target="_blank"':''}`:''}><div class="ic">${n.icon||'⭐'}</div><div class="dt">${n.d.slice(5).replace('-','/')}</div><b>${t}</b><span>${s}</span>${n.more&&n.more_link?`<i class="more" data-go="${n.more_link}">${en&&n.more_en?n.more_en:n.more}</i>`:''}</a>`}).join('')}
 fetch('news.json?'+Date.now()).then(r=>r.json()).then(L=>{NEWS=L;renderNews()}).catch(()=>{document.getElementById('news').style.display='none'});
 document.querySelectorAll('.mate').forEach(m=>m.addEventListener('click',()=>{m.classList.remove('boing');void m.offsetWidth;m.classList.add('boing')}));
