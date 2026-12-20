@@ -184,6 +184,20 @@ footer{text-align:center;padding:26px 0 40px;opacity:.65;font-size:14px}
 .mate{position:relative}.msay{position:absolute;left:50%;top:-8px;transform:translate(-50%,-100%);width:max-content;max-width:170px;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:4px 10px;font-size:14px;line-height:1.4;z-index:6;pointer-events:none;animation:msay 2.8s ease forwards}
 .msay:after{content:"";position:absolute;left:50%;bottom:-17px;margin-left:-8px;border:8px solid transparent;border-top:9px solid var(--ink)}
 @keyframes msay{0%{opacity:0;margin-top:8px}12%{opacity:1;margin-top:0}85%{opacity:1}100%{opacity:0}}
+/* 2026-12-20 春節（1/20–2/20）主視覺；聖誕週雪橇飛過；新年小站（12/27–1/5） */
+.cny .hero2 .bgart{object-position:50% 40%}
+.cny .hello{text-shadow:0 5px 0 #b3261e,0 8px 18px #0008}
+.sleigh{position:absolute;z-index:2;top:5%;left:0;font-size:clamp(26px,3.4vw,42px);pointer-events:none;white-space:nowrap;filter:drop-shadow(0 3px 4px #0006);animation:sleigh 14s linear 1s infinite;transform:translateX(110vw)}
+@keyframes sleigh{0%{transform:translate(110vw,40px)}40%{transform:translate(-40vw,-10px)}100%{transform:translate(-40vw,-10px)}}
+@media(max-width:820px){.sleigh{top:13vw}}
+#nyx{display:none;padding:20px 0 10px}.ny #nyx{display:block}
+.nybox{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:center;background:linear-gradient(135deg,#23285e,#4b3a8f);color:#fff;border:5px solid var(--ink);border-radius:30px;padding:18px;box-shadow:0 9px 0 var(--ink)}
+.nybox .cov{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;align-self:center;border-radius:20px;border:4px solid #fff;display:block}
+.nybox h2{margin:0 0 6px;font-size:clamp(24px,3.6vw,32px)}.nybox p{margin:0 0 12px;font-size:16px;opacity:.95}
+.nycd{display:inline-flex;align-items:center;gap:10px;background:#ffd54a;color:var(--ink);border:3px solid #fff;border-radius:18px;padding:6px 14px;margin:0 0 12px;font-size:18px}
+.nycd b{font-size:34px;line-height:1;color:#b3261e;font-variant-numeric:tabular-nums}
+.nyact{display:flex;flex-wrap:wrap;gap:10px}.nyact a,.nyact button{font:inherit;font-size:16px;cursor:pointer;text-decoration:none;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:999px;padding:7px 15px;box-shadow:0 4px 0 #0005}.nyact .on{background:var(--yl)}
+@media(max-width:820px){.nybox{grid-template-columns:1fr}.nybox .cov{max-width:360px;margin:0 auto}}
 @media(max-width:820px){.msay{top:4px;transform:translateX(-50%);max-width:94%;font-size:13px}.xbox{grid-template-columns:1fr}.wpgift{flex-direction:column;text-align:center}.wpgift img{width:100%;max-width:320px}.xbox .cov{max-width:240px;margin:0 auto}.adv{grid-template-columns:repeat(9,1fr)}}
 </style><script>window.goatcounter={path:function(){return location.pathname||"/"}}</script><script data-goatcounter="https://chengyu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>window.gcEvent=function(p){try{if(location.hostname.indexOf("github.io")<0)return;var f=function(){window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:p,title:p,event:true});};window.goatcounter&&window.goatcounter.count?f():setTimeout(f,1500);}catch(e){}};
@@ -208,21 +222,29 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <script>(function(){var d=new Date(),m=d.getMonth()+1,day=d.getDate(),q=location.search;
 var off=/xmas=0/.test(q);
 var xmas=/xmas=1/.test(q)||(!off&&m===12&&day<=26);
-var ny=!xmas&&(/ny=1/.test(q)||(!off&&((m===12&&day>=27)||(m===1&&day<=5))));window.FEST=xmas?'xmas':ny?'ny':'';
+var ny=!xmas&&(/[?&]ny=1/.test(q)||(!off&&((m===12&&day>=27)||(m===1&&day<=5))));
+/* 2026-12-20 春節（2027 羊年除夕 2/5、初一 2/6）：1/20 起到元宵 2/20，?cny=1 可預覽 */
+var cny=!xmas&&!ny&&(/cny=1/.test(q)||(!off&&((m===1&&day>=20)||(m===2&&day<=20))));window.FEST=xmas?'xmas':ny?'ny':cny?'cny':'';
 /* 每週換一句斑斑的話 */
 var L=['一三五晚上 8 點，有新的成語短片喔！','今天要闖幾關呢？喵～','看完一個成語，就多一個好朋友！','小店長在準備開店了，等等我！','你最喜歡哪個成語？告訴斑斑！','天氣變冷了，記得穿暖暖再來玩！'];
 var wk=Math.floor((d-new Date(2026,10,16))/6048e5);var say=document.getElementById('say');
 var LE=['How many levels will you beat today? Meow~','Every story brings a new friend!','The little shopkeeper is almost ready to open!','Which song is your favorite? Tell Banban!','It\'s getting chilly — bundle up and come play!','Come say hi to everyone in Meow Town!'];
-window.bbSay=function(){var en=window.LANG==='en',A=en?LE:L;say.textContent=xmas?(en?(day>=24?'Merry Christmas! ':'Christmas is here! ')+'Banban has a new book 📚':(day>=24?'聖誕快樂！':'聖誕禮物在這裡！')+'斑斑出書了 📚'):ny?(en?(m===12?'New Year\'s almost here! Let\'s count down 🎉':'Happy New Year! Let\'s make it a great one 🎉'):(m===12?'新年快到囉！一起倒數 🎉':'新年快樂！今年也一起加油 🎉')):A[((wk%A.length)+A.length)%A.length]};bbSay();
-if(!xmas&&!ny)return;var R=document.documentElement;R.classList.add('fest',xmas?'xmas':'ny');
+window.bbSay=function(){var en=window.LANG==='en',A=en?LE:L;say.textContent=xmas?(en?(day>=24?'Merry Christmas! ':'Christmas is here! ')+'Banban has a new book 📚':(day>=24?'聖誕快樂！':'聖誕禮物在這裡！')+'斑斑出書了 📚'):ny?(en?(m===12?'New Year\'s almost here! Let\'s count down 🎉':'Happy New Year! Let\'s make it a great one 🎉'):(m===12?'新年快到囉！一起倒數 🎉':'新年快樂！今年也一起加油 🎉')):cny?(en?((m===2&&day>=6)?'Happy Lunar New Year! Year of the Goat 🧧':'Lunar New Year is coming! 🏮'):((m===2&&day>=6)?'恭喜發財！羊年行大運 🧧':'春節快到囉！一起大掃除 🏮')):A[((wk%A.length)+A.length)%A.length]};bbSay();
+if(!xmas&&!ny&&!cny)return;var R=document.documentElement;R.classList.add('fest',xmas?'xmas':ny?'ny':'cny');
 var v=document.querySelector('.hero2 .dvid'),im=document.querySelector('.hero2 .mimg');
-var P=xmas?'img/hero_xmas.jpg':'img/hero_newyear.jpg',A=xmas?'下雪的喵喵鎮，斑斑戴聖誕帽和朋友們在聖誕樹旁歡迎你':'跨年夜的喵喵鎮放煙火，斑斑和朋友們戴派對帽一起歡呼';
+var P=xmas?'img/hero_xmas.jpg':ny?'img/hero_newyear.jpg':'img/hero_cny.jpg',A=xmas?'下雪的喵喵鎮，斑斑戴聖誕帽和朋友們在聖誕樹旁歡迎你':ny?'跨年夜的喵喵鎮放煙火，斑斑和朋友們戴派對帽一起歡呼':'過年的喵喵鎮掛滿紅燈籠，斑斑穿紅色唐裝和朋友們拿著紅包拜年';
 try{v.pause();v.querySelectorAll('source').forEach(function(x){x.remove()});v.poster=P;v.load()}catch(e){}
-var AE=xmas?'Snowy Meow Town: Banban in a Santa hat with friends by the Christmas tree':'New Year\'s Eve fireworks over Meow Town, with Banban and friends cheering in party hats';im.src=P;im.alt=A;im.dataset.enAlt=AE;try{v.setAttribute('aria-label',A);v.dataset.enAriaLabel=AE}catch(e){}
+var AE=xmas?'Snowy Meow Town: Banban in a Santa hat with friends by the Christmas tree':ny?'New Year\'s Eve fireworks over Meow Town, with Banban and friends cheering in party hats':'Meow Town decked with red lanterns for Lunar New Year, with Banban in a red jacket and friends holding red envelopes';im.src=P;im.alt=A;im.dataset.enAlt=AE;try{v.setAttribute('aria-label',A);v.dataset.enAriaLabel=AE}catch(e){}
 var C=['#ffd54a','#ff7eb6','#7fd3ff','#b48cff','#8ef0a0','#fff'];
 var sn=document.createElement('div');sn.className='snow';sn.setAttribute('aria-hidden','true');var h='';
-for(var k=0;k<36;k++){h+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;font-size:'+(8+Math.random()*16).toFixed(0)+'px;opacity:'+(.5+Math.random()*.5).toFixed(2)+';animation-duration:'+(7+Math.random()*9).toFixed(1)+'s;animation-delay:-'+(Math.random()*14).toFixed(1)+'s'+(ny?';color:'+C[k%C.length]:'')+'">'+(xmas?(k%3?'●':'❄'):(k%2?'✦':'■'))+'</i>'}
+for(var k=0;k<36;k++){h+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;font-size:'+(8+Math.random()*16).toFixed(0)+'px;opacity:'+(.5+Math.random()*.5).toFixed(2)+';animation-duration:'+(7+Math.random()*9).toFixed(1)+'s;animation-delay:-'+(Math.random()*14).toFixed(1)+'s'+(ny?';color:'+C[k%C.length]:cny?';color:'+(k%2?'#ffb3c1':'#ffd54a'):'')+'">'+(xmas?(k%3?'●':'❄'):cny?(k%2?'✿':'✦'):(k%2?'✦':'■'))+'</i>'}
 sn.innerHTML=h;document.querySelector('.hero2').appendChild(sn);
+/* 2026-12-20 聖誕週（12/20–12/25）：聖誕老公公的雪橇不時從天空飛過 */
+if(xmas&&day>=20&&day<=25&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var sl=document.createElement('div');sl.className='sleigh';sl.setAttribute('aria-hidden','true');sl.textContent='🦌🦌🛷🎅🎁';document.querySelector('.hero2').appendChild(sl)}
+/* 聖誕過後，主視覺橫幅與作品卡的「聖誕」字樣換成一般說法 */
+if(!xmas)document.addEventListener('DOMContentLoaded',function(){var sw=function(el,zh,en){if(!el)return;el.dataset.zh=zh;el.dataset.en=en;el.innerHTML=window.LANG==='en'?en:zh};
+sw(document.querySelector('.xban small'),'📚 Pubu、Kobo、Readmoo 都買得到','📚 Meow Town Money Adventures (in Chinese)');sw(document.querySelector('.tk.c3 .badge'),'📚 全 6 輯','📚 6 volumes');
+sw([].find.call(document.querySelectorAll('.bb'),function(a){return /🎄/.test(a.textContent)}),'📚 理財新書','📚 New books')});
 document.addEventListener('DOMContentLoaded',function(){var st=document.querySelector('#news .stk.r');if(st){st.src=xmas?'img/sticker_xmas.webp':'img/sticker_newyear.webp'}});
 })();</script>
 
@@ -251,6 +273,13 @@ document.getElementById('bdHome').textContent=f(a[3]||0);document.getElementById
   <div class="songs"><button class="sg" data-src="audio/bgm_zh.mp3" data-en="▶ In Chinese">▶ 中文版</button><button class="sg" data-src="audio/bgm_en.mp3" data-en="▶ In English">▶ 英文版</button><button class="sg" data-src="audio/xc_jingle.mp3" data-en="▶ Jingle Bells">▶ 叮叮噹</button></div>
   <div class="xact"><a href="xmas/#advent" data-en="🎁 Today's gift">🎁 今天的禮物</a><a href="xmas/#music" data-en="🎶 Christmas jukebox (24 songs)">🎶 聖誕點唱機（24 首）</a><a href="xmas/#card" data-en="💌 Make a card">💌 做聖誕卡</a><a href="xmas/#dress" data-en="🎅 Dress up Banban">🎅 斑斑換裝</a><a href="xmas/#color" data-en="🖍 Coloring pages">🖍 著色頁</a><a href="xmas/#video" data-en="🎬 Idiom cartoons">🎬 成語短片</a><a href="xmas/#wish" data-en="🧦 Wish stocking">🧦 許願襪</a><a href="xmas/#quiz" data-en="❓ Idiom riddles">❓ 成語猜謎</a><a href="shop/" data-en="🍪 Shopkeeper Christmas event">🍪 小店長聖誕活動</a></div>
   <div class="wpgift"><img src="img/wallpaper_xmas.jpg" alt="斑斑、飛飛和嘟嘟在壁爐旁拆聖誕禮物" data-en-alt="Banban, Feifei and Dudu unwrapping presents by the fireplace" loading="lazy" width="1200" height="800"><div><b data-en="🎁 A free desktop wallpaper from Banban!">🎁 斑斑送你一張電腦桌布！</b><span data-en="Banban, Feifei and Dudu unwrapping presents by the fireplace — a little Christmas on your screen every day.">斑斑、飛飛和嘟嘟在壁爐旁拆禮物，放在電腦上，每天都有聖誕節的感覺。</span><a class="dl" href="xmas/wp/wp_desktop.jpg" download="斑斑聖誕電腦桌布.jpg" data-en-download="Banban-Christmas-wallpaper.jpg" data-en="⬇ Download">⬇ 下載桌布</a></div></div>
+ </div></div></section>
+<section id="nyx" aria-label="斑斑的跨年小站" data-en-aria-label="Banban's New Year Corner"><div class="nybox">
+ <img class="cov" src="img/wallpaper_newyear.jpg" alt="斑斑、飛飛、來財和嘟嘟坐在山坡野餐墊上看跨年煙火" data-en-alt="Banban, Feifei, Laicai and Dudu watching New Year fireworks from a picnic blanket on the hill" loading="lazy" width="1200" height="800">
+ <div><h2 data-en="🎉 Banban's New Year Corner">🎉 斑斑的跨年小站</h2>
+  <div class="nycd" id="nycd">…</div>
+  <p data-en="Banban and friends brought a picnic up the hill to watch the fireworks! Grab the wallpaper, play the countdown song, and let's welcome the new year together.">斑斑和朋友們帶著野餐墊爬上山坡，等著看煙火！下載桌布、聽跨年倒數曲，一起迎接新的一年。</p>
+  <div class="nyact"><button type="button" id="nyPlay" data-en="▶ Countdown song">▶ 聽跨年倒數曲</button><a href="xmas/wp/wp_newyear_desktop.jpg" download="斑斑跨年電腦桌布.jpg" data-en-download="Banban-New-Year-wallpaper.jpg" data-en="⬇ Fireworks wallpaper">⬇ 下載煙火桌布</a><a href="https://store.line.me/stickershop/product/38687562/zh-Hant" data-en-href="https://store.line.me/stickershop/product/38687562/en" target="_blank" rel="noopener" data-en="🐑 New Year stickers">🐑 羊年賀歲貼圖</a></div>
  </div></div></section>
 <section id="play">
  <div class="ttlw"><img class="stk l" src="img/sticker_game.webp" alt=""><h2 class="ttl" data-en="What shall we <em>play</em> today?">今天想<em>玩什麼</em>？</h2><img class="stk r" src="img/sticker_read.webp" alt=""></div>
@@ -346,7 +375,7 @@ document.getElementById('bdHome').textContent=f(a[3]||0);document.getElementById
 <button class="snd" id="snd" title="打開音樂" aria-label="音樂開關" data-en-aria-label="Music on/off"><b>🔇</b><span>聽音樂</span></button>
 <footer data-en="© 2026 Banban Studio · Dr. Yuan">© 2026 斑斑工作室 · Dr. Yuan</footer>
 <script>
-/* 2026-12-02：音樂改成《斑斑的聖誕禮物》英文版、中文版輪流播（英文先）；2026-12-06：聖誕期間先播輕音樂《喵喵鎮的聖誕夜》再接兩首歌；2026-12-07：穿插經典聖誕歌 */const BGMS=window.FEST==='xmas'?['audio/xmas_bgm.mp3','audio/xc_jingle.mp3','audio/bgm_en.mp3','audio/xc_wish.mp3','audio/xc_silent.mp3','audio/bgm_zh.mp3','audio/xc_deck.mp3','audio/xc_joy.mp3']:['audio/bgm_en.mp3','audio/bgm_zh.mp3'];let bgi=0;const bgm=new Audio(BGMS[0]);bgm.volume=.35;bgm.addEventListener('ended',()=>{bgi=(bgi+1)%BGMS.length;bgm.src=BGMS[bgi];bgm.play().catch(()=>{})});const pop=new Audio('audio/pop.mp3');pop.volume=.5;let snd=false;
+/* 2026-12-02：音樂改成《斑斑的聖誕禮物》英文版、中文版輪流播（英文先）；2026-12-06：聖誕期間先播輕音樂《喵喵鎮的聖誕夜》再接兩首歌；2026-12-07：穿插經典聖誕歌 *//* 2026-12-20：新年期間（12/27–1/5）先播《喵喵鎮跨年倒數》 */const BGMS=window.FEST==='ny'?['audio/ny_bgm.mp3','audio/bgm_en.mp3','audio/bgm_zh.mp3']:window.FEST==='xmas'?['audio/xmas_bgm.mp3','audio/xc_jingle.mp3','audio/bgm_en.mp3','audio/xc_wish.mp3','audio/xc_silent.mp3','audio/bgm_zh.mp3','audio/xc_deck.mp3','audio/xc_joy.mp3']:['audio/bgm_en.mp3','audio/bgm_zh.mp3'];let bgi=0;const bgm=new Audio(BGMS[0]);bgm.volume=.35;bgm.addEventListener('ended',()=>{bgi=(bgi+1)%BGMS.length;bgm.src=BGMS[bgi];bgm.play().catch(()=>{})});const pop=new Audio('audio/pop.mp3');pop.volume=.5;let snd=false;
 const sb=document.getElementById('snd');let off=false;try{off=localStorage.getItem('bbsnd')==='off'}catch(e){}
 function sndLabel(){sb.innerHTML=snd?'<b>🎵</b><span>'+T('音樂開','Music on')+'</span>':'<b>🔇</b><span>'+T('聽音樂','Music')+'</span>';sb.title=snd?T('關掉音樂','Turn music off'):T('打開音樂','Play music')}
 function setSnd(v){snd=v;sb.classList.toggle('on',v);sndLabel();v?bgm.play().catch(()=>{}):bgm.pause()}
@@ -406,6 +435,13 @@ if(location.hash==='#teaser'){history.replaceState(null,'','#shop-ad');setTimeou
  var bb=document.querySelector('.mate img[src="img/banban.webp"]');if(bb)bb.parentNode.addEventListener('click',function(e){var r=bb.getBoundingClientRect(),G=['🎁','❄️','⭐','🎁','❄️','🔔'];
   for(var i=0;i<8;i++){var s=document.createElement('span');s.className='giftfx';s.textContent=G[i%G.length];s.style.left=(r.left+r.width/2-13)+'px';s.style.top=(r.top+10)+'px';s.style.setProperty('--dx',(Math.random()*180-90).toFixed(0)+'px');s.style.setProperty('--r',(Math.random()*360-180).toFixed(0)+'deg');s.style.animationDelay=(i*.05)+'s';document.body.appendChild(s);setTimeout(function(x){return function(){x.remove()}}(s),2000)}});
 })();
+</script>
+<script>/* 2026-12-20 跨年小站：倒數到 1/1、點歌（用背景音樂按鈕的同一個播放器，不會兩首一起響） */
+(function(){if(window.FEST!=='ny')return;var d=new Date(),m=d.getMonth()+1,day=d.getDate(),c=document.getElementById('nycd'),p=document.getElementById('nyPlay');
+ var t=new Date(d.getFullYear()+1,0,1),n=Math.ceil((t-new Date(d.getFullYear(),m-1,day))/864e5);
+ var draw=function(){c.innerHTML=m===1?T('🎊 新年快樂！今年也一起加油！','🎊 Happy New Year! Let\'s make it a great one!'):T('距離新年還有 <b>'+n+'</b> 天',(n===1?'<b>1</b> day':'<b>'+n+'</b> days')+' until the New Year')};draw();(window.bbHooks=window.bbHooks||[]).push(draw);
+ p.onclick=function(){if(snd&&bgi===0){setSnd(false)}else{bgi=0;bgm.src=BGMS[0];setSnd(true);try{gcEvent('跨年小站/倒數曲')}catch(e){}}};
+ setInterval(function(){var on=snd&&bgi===0;p.classList.toggle('on',on)},800)})();
 </script>
 <script>/* 2026-12-15 中英切換：共用 js/i18n.js；首頁語言切換時要重畫的部分 */
 bbOnLang(function(){try{window.bbSay&&bbSay()}catch(e){}try{sndLabel()}catch(e){}try{renderNews()}catch(e){}});</script>

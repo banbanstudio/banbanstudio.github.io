@@ -1,5 +1,14 @@
 [
  {
+  "d": "2026-12-19",
+  "icon": "🖍",
+  "t": "斑斑的著色本在 Amazon 上架了！",
+  "s": "聖誕篇和農曆新年篇兩本紙本著色本，拿起蠟筆幫斑斑和朋友們塗上顏色吧！還有免費加贈頁可以下載。",
+  "link": "color/",
+  "t_en": "Banban's coloring books are on Amazon!",
+  "s_en": "A Christmas book and a Lunar New Year book, ready for your crayons — plus free bonus pages to download."
+ },
+ {
   "d": "2026-12-18",
   "icon": "🎬",
   "t": "小店長 3 分鐘介紹片上線！",
@@ -7,6 +16,15 @@
   "link": "#shop-ad",
   "t_en": "Watch Little Shopkeeper of Meow Town in 3 minutes",
   "s_en": "See how a tiny street stall grows into a restaurant group — a 3-minute intro to the game and the six-volume book series (video in Chinese)."
+ },
+ {
+  "d": "2026-12-14",
+  "icon": "📖",
+  "t": "成語漫畫在 Readmoo 和圖書館雲端書庫也看得到！",
+  "s": "《成語原來是這樣來的》全 15 輯上架 Readmoo 讀墨，《喵喵鎮理財冒險》6 輯也在；台灣雲端書庫還能用圖書館借書證借來看。",
+  "link": "chengyu/",
+  "t_en": "Our idiom comics are now on Readmoo and in library e-book collections",
+  "s_en": "All 15 volumes (in Chinese) are on Readmoo, and libraries in Taiwan can lend them through Taiwan Cloud Library."
  },
  {
   "d": "2026-12-14",
@@ -90,65 +108,6 @@
   "link": "https://store.line.me/stickershop/author/6874524/zh-Hant",
   "t_en": "Two new LINE sticker sets: Sibling Banter + Banban & Friends",
   "s_en": "Banban squabbling with his big sister Feifei, plus all four cats together — 40 stickers made for lively group chats.",
-  "link_en": "https://store.line.me/stickershop/author/6874524/en"
- },
- {
-  "d": "2026-12-06",
-  "icon": "🎶",
-  "t": "斑斑的聖誕歌來了！",
-  "s": "《斑斑的聖誕禮物》中文版、英文版都能聽，還有暖暖的《喵喵鎮的聖誕夜》，點進來一起唱！",
-  "link": "#xmas",
-  "t_en": "Banban's Christmas songs are here!",
-  "s_en": "Listen to “Banban's Christmas Gift” in English or Chinese, plus the cozy instrumental “Christmas Eve in Meow Town.” Come sing along!"
- },
- {
-  "d": "2026-12-06",
-  "icon": "💬",
-  "t": "兩組新 LINE 貼圖上架：姐弟情深篇＋打工人損友篇！",
-  "s": "斑斑和姊姊飛飛的暖心日常，還有四隻貓損友的發薪、月底沒錢、加班日常，24 句成語聊天剛剛好。",
-  "link": "https://store.line.me/stickershop/author/6874524/zh-Hant",
-  "t_en": "Two new LINE sticker sets: Sibling Love + Office Buddies",
-  "s_en": "Sweet moments between Banban and Feifei, plus four cat coworkers living for payday, broke by the end of the month and stuck working late.",
-  "link_en": "https://store.line.me/stickershop/author/6874524/en"
- },
- {
-  "d": "2026-12-06",
-  "icon": "🎄",
-  "t": "聖誕重磅推出：《喵喵鎮理財冒險》全 6 輯！",
-  "s": "斑斑出書了！看漫畫、開小店，從小學會和錢做好朋友。Pubu 已開賣，Kobo 等書店陸續上架。",
-  "link": "money/",
-  "t_en": "Banban's first book series: Meow Town Money Adventures",
-  "s_en": "Six volumes of comics that help kids understand money, published in Traditional Chinese."
- },
- {
-  "d": "2026-12-06",
-  "icon": "🎮",
-  "t": "《喵喵鎮小店長》免費試玩開放！",
-  "s": "從路邊攤開到小店都免費，讀完一本書就能解鎖全部關卡。",
-  "link": "shop/",
-  "t_en": "Little Shopkeeper of Meow Town is free to try!",
-  "s_en": "Start with a tiny street stall and grow it into a real shop — a money game for kids (in Chinese).",
-  "more": "▶ 看 3 分鐘介紹",
-  "more_en": "▶ Watch the 3-minute intro",
-  "more_link": "#shop-ad"
- },
- {
-  "d": "2026-12-04",
-  "icon": "🎥",
-  "t": "新的成語短片：愚公移山、狐假虎威、對牛彈琴！",
-  "s": "挖山的老爺爺、裝威風的狐狸、聽不懂音樂的牛，一分鐘看懂一個成語！",
-  "link": "https://www.youtube.com/@banbanstudio_tw/shorts",
-  "t_en": "Three new idiom cartoons on YouTube",
-  "s_en": "More one-minute cartoons that explain classic Chinese sayings (in Chinese)."
- },
- {
-  "d": "2026-12-04",
-  "icon": "🎅",
-  "t": "斑斑 LINE 貼圖：聖誕跨年篇＋生活日常篇",
-  "s": "斑斑戴上聖誕帽，32 個成語陪你倒數 2027；還有 40 句天天用得到的成語貼圖！",
-  "link": "https://store.line.me/stickershop/author/6874524/zh-Hant",
-  "t_en": "Banban LINE stickers: Christmas & New Year + Everyday",
-  "s_en": "Banban in a Santa hat counting down to 2027, plus 40 stickers for every day of the year.",
   "link_en": "https://store.line.me/stickershop/author/6874524/en"
  }
 ]
