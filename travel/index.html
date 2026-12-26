@@ -1,0 +1,81 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>斑斑旅遊札記｜美西篇・舊金山灣區</title>
+<meta name="description" content="斑斑旅遊札記：跟著斑斑一家人去旅行。第一個專欄是美西篇，走訪舊金山灣區的金門大橋、叮噹車、大學城、科技博物館和一號公路，每一站都有一首旅行歌 MV。">
+<meta property="og:title" content="斑斑旅遊札記・美西篇 ✈️"><meta property="og:description" content="跟著斑斑一站一站逛舊金山灣區，每一站都有一首旅行歌 MV！">
+<meta property="og:image" content="https://banbanstudio.github.io/video/mv_travel_us_01.jpg">
+<link rel="icon" href="../img/avatar.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
+<script>window.goatcounter={path:function(){return location.pathname||"/"}}</script><script data-goatcounter="https://chengyu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>
+:root{--ink:#1b3a4b;--sea:#2c7da0;--org:#e76f51;--yl:#ffd447;--cream:#fffaf0;--bg:#e3eef4}
+*{box-sizing:border-box}body{margin:0;font-family:'Huninn','PingFang TC','Microsoft JhengHei',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header{background:linear-gradient(135deg,#1b3a4b,#2c7da0);color:#fff;padding:14px 18px 28px}
+header a.home{color:#fff;text-decoration:none;font-size:15px;opacity:.9}
+header h1{margin:14px 0 4px;font-size:clamp(28px,6vw,44px);text-shadow:0 4px 0 #0004}
+header p{margin:0;max-width:760px;font-size:17px}
+main{max-width:980px;margin:-14px auto 40px;padding:0 14px}
+.box{background:var(--cream);border:4px solid var(--ink);border-radius:22px;padding:18px;box-shadow:0 7px 0 #0003;margin-top:18px}
+h2{margin:0 0 6px;font-size:24px}.sub{margin:0 0 10px;color:#4b6573}
+.cols{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}.cols span{background:#fff;border:3px solid var(--ink);border-radius:12px;padding:4px 12px}.cols span.on{background:var(--org);color:#fff}
+.mvbig video{width:100%;aspect-ratio:16/9;border:4px solid var(--ink);border-radius:16px;background:#000;display:block}
+.mvbig h3{margin:10px 0 2px;font-size:20px}
+.stops{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:10px}
+.stop{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:10px 12px;cursor:default}
+.stop b{display:block;font-size:17px}.stop small{color:#4b6573}
+.stop .st{display:inline-block;margin-top:6px;font-size:13px;border-radius:999px;padding:1px 10px;background:#e9eef1}
+.stop.has{cursor:pointer;border-color:var(--org)}.stop.has .st{background:var(--org);color:#fff}
+.stop.cur{background:#fff1ea}
+.note{font-size:14px;color:#4b6573}
+footer{text-align:center;font-size:14px;color:#4b6573;margin:30px 0}
+footer a{color:var(--sea)}
+</style></head><body>
+<header><a class="home" href="../">← 回斑斑工作室</a>
+<h1>✈️ 斑斑旅遊札記</h1>
+<p>斑斑和家人去旅行，把一路上看到、學到的事，寫成一首首旅行歌。邊看畫面邊聽歌，跟著斑斑一站一站出發！</p></header>
+<main>
+<div class="box">
+ <h2>🌉 專欄：美西篇・舊金山灣區</h2>
+ <p class="sub">飛越太平洋，搭叮噹車爬上坡，看金門大橋為什麼是橘色的，再沿著一號公路去找海獺。每一站都有一首英文旅行歌，附中文歌詞翻譯。</p>
+ <div class="cols"><span class="on">🇺🇸 美西篇</span><span>更多旅行專欄，敬請期待</span></div>
+</div>
+<div class="box mvbig" id="player">
+ <h2 id="pT">🎬 旅行歌 MV</h2>
+ <video id="pv" controls playsinline preload="none"></video>
+ <h3 id="pH"></h3><p class="sub" id="pS"></p>
+</div>
+<div class="box">
+ <h2>🗺️ 美西篇的 12 站</h2>
+ <p class="sub">新的一站會陸續放上來，常回來看看！</p>
+ <div class="stops" id="stops"></div>
+</div>
+<p class="note" style="text-align:center;margin-top:16px">斑斑旅遊札記的完整故事會出成書，敬請期待 📚</p>
+</main>
+<footer>© 斑斑工作室・<a href="../">banbanstudio.github.io</a></footer>
+<script>
+/* 每一站：有 mv 的才可以播放；之後陸續把 mv 填上 */
+var STOPS=[
+ {n:1,t:"飛越太平洋",e:"Across the Pacific",s:"從台灣出發，飛過換日線，同一天過兩次！",mv:"mv_travel_us_01"},
+ {n:2,t:"叮噹車爬上坡",e:"Ding Ding Up the Hill",s:"搭叮噹車爬上坡，走九曲花街，到漁人碼頭看海獅。"},
+ {n:3,t:"金門大橋是橘色的",e:"The Bridge Is Orange",s:"開車過金門大橋，發現大橋為什麼是橘色的。"},
+ {n:4,t:"海灣裡的小島監獄",e:"Little Island, Big Stories",s:"搭渡輪去海灣裡的小島，看燈塔、花園和好小好小的房間。"},
+ {n:5,t:"大學城的鐘樓",e:"Bells of the Tower",s:"走進柏克萊和史丹佛大學，聽鐘樓噹噹響。"},
+ {n:6,t:"會思考的機器",e:"Thinking Machines",s:"在電腦歷史博物館看到比房間還大的第一代電腦。"},
+ {n:7,t:"一號公路看海獺",e:"Otters on the Coast Road",s:"沿著一號公路開車，在海邊找漂浮的海獺。"},
+ {n:8,t:"海藻森林與蝴蝶樹",e:"Kelp Forest Lullaby",s:"水族館裡的海藻森林，和停滿蝴蝶的大樹。"},
+ {n:9,t:"岩洞探險隊",e:"Cave Explorers",s:"戴上頭燈，走進岩洞探險。"},
+ {n:10,t:"木乃伊與神祕屋",e:"Mummies and the Mystery House",s:"看古埃及木乃伊，走進樓梯通到天花板的神祕屋。"},
+ {n:11,t:"城堡與糖果工廠",e:"Castle and the Candy Factory",s:"參觀山丘上的城堡，再去看雷根糖怎麼做出來。"},
+ {n:12,t:"在美國過年",e:"New Year Far From Home",s:"離家很遠的地方，也要一起圍爐過新年。"}];
+var el=document.getElementById('stops'),pv=document.getElementById('pv');
+function play(i,auto){var s=STOPS[i];pv.src='../video/'+s.mv+'.mp4';pv.poster='../video/'+s.mv+'.jpg';
+ document.getElementById('pH').textContent='第 '+s.n+' 站　'+s.t+'・'+s.e;document.getElementById('pS').textContent=s.s;
+ [].forEach.call(el.children,function(c,j){c.classList.toggle('cur',j===i)});
+ if(auto){document.getElementById('player').scrollIntoView({behavior:'smooth'});pv.play().catch(function(){})}
+ try{gcEvent&&gcEvent('旅遊札記/美西/MV'+s.n)}catch(e){}}
+el.innerHTML=STOPS.map(function(s,i){return '<div class="stop'+(s.mv?' has':'')+'" data-i="'+i+'"><small>第 '+s.n+' 站</small><b>'+s.t+'</b><small>'+s.e+'</small><div class="note">'+s.s+'</div><span class="st">'+(s.mv?'▶ 看 MV':'即將推出')+'</span></div>'}).join('');
+el.addEventListener('click',function(e){var c=e.target.closest('.stop.has');if(c)play(+c.dataset.i,true)});
+var last=-1;STOPS.forEach(function(s,i){if(s.mv)last=i});if(last>=0)play(last,false);
+pv.addEventListener('ended',function(){var i=STOPS.findIndex(function(s){return pv.src.indexOf(s.mv+'.mp4')>=0});for(var j=i+1;j<STOPS.length;j++)if(STOPS[j].mv){play(j,true);return}});
+</script>
+</body></html>
