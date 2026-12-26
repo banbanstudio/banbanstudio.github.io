@@ -79,7 +79,7 @@ footer{color:#fff;opacity:.85;text-align:center;padding:20px 0 40px;font-size:14
  <h1 id="ttl">🎆 斑斑的新年小站</h1>
  <p id="lead">跨年一起倒數，寫下新年新希望；過年做一副斑斑春聯，學會分配紅包！</p>
  <div class="mode" role="tablist"><button id="mNy" role="tab">🎆 跨年</button><button id="mCny" role="tab">🧧 過年</button></div>
- <div class="tabs" data-m="ny"><a href="#count">⏰ 倒數</a><a href="#music">🎶 新年歌</a><a href="#wish">✈️ 新年新希望</a><a href="#save">🐷 存錢小目標</a><a href="#dl">🖼 桌布</a></div>
+ <div class="tabs" data-m="ny"><a href="#count">⏰ 倒數</a><a href="#music">🎶 新年歌</a><a href="#mv">🎬 MV</a><a href="#wish">✈️ 新年新希望</a><a href="#save">🐷 存錢小目標</a><a href="#dl">🖼 桌布</a></div>
  <div class="tabs" data-m="cny"><a href="#count">⏰ 倒數</a><a href="#music">🎶 過年歌</a><a href="#hongbao">🧧 紅包小管家</a><a href="#couplet">🏮 做春聯</a><a href="#quiz">❓ 羊年成語猜謎</a><a href="#dl">🖍 著色頁・桌布</a></div>
 </div></header>
 <main class="w">
@@ -99,6 +99,16 @@ footer{color:#fff;opacity:.85;text-align:center;padding:20px 0 40px;font-size:14
  <div class="row"><button class="btn" id="lyB">📝 看歌詞</button><button class="btn" id="stopB">⏹ 停止</button></div>
  <div class="lyr" id="lyr"></div>
 </div></section>
+
+<section id="mv" data-m="ny"><div class="box">
+ <h2>🎬 斑斑的新年 MV</h2><p class="sub">邊看喵喵鎮跨年的畫面，邊跟著歌詞一起唱！</p>
+ <div class="mvg">
+  <figure><video src="../video/mv_ny_zh.mp4" poster="../video/mv_ny_zh.jpg" controls playsinline preload="none"></video><figcaption><b>喵喵鎮一起倒數</b>・中文</figcaption></figure>
+  <figure><video src="../video/mv_ny_en.mp4" poster="../video/mv_ny_en.jpg" controls playsinline preload="none"></video><figcaption><b>Countdown in Meow Town</b>・英文（附中文翻譯）</figcaption></figure>
+  <figure><video src="../video/mv_ny_zh2.mp4" poster="../video/mv_ny_zh2.jpg" controls playsinline preload="none"></video><figcaption><b>新年新希望</b>・中文</figcaption></figure>
+ </div>
+</div></section>
+<style>.mvg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:10px}.mvg figure{margin:0}.mvg video{width:100%;aspect-ratio:16/9;border:4px solid var(--ink);border-radius:16px;background:#000;display:block}.mvg figcaption{text-align:center;margin-top:6px}</style>
 
 <section id="wish" data-m="ny"><div class="box">
  <h2>✈️ 新年新希望紙飛機</h2><p class="sub">寫下 2027 年想做到的三件事，做成一張卡片，存下來或傳給家人！</p>
@@ -308,4 +318,5 @@ if(hs&&!/^(ny|cny)$/.test(hs)){var tg=document.getElementById(hs);if(tg)setTimeo
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(mode==='ny')wish();else couplet()});
 })();
 </script>
+<script>document.querySelectorAll('#mv video').forEach(function(v){v.addEventListener('play',function(){try{au.pause()}catch(e){}document.querySelectorAll('#mv video').forEach(function(o){if(o!==v)o.pause()});try{gcEvent('新年小站/MV/'+v.src.split('/').pop())}catch(e){}})});</script>
 </body></html>

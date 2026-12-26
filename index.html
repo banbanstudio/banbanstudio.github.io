@@ -419,7 +419,7 @@ if(location.hash==='#teaser'){history.replaceState(null,'','#shop-ad');setTimeou
  if(c)cd.innerHTML=x<0?'距離除夕還有 <b>'+(-x)+'</b> 天':x===0?'🧧 今天是除夕！圍爐快樂！':x<=10?'🧧 大年初'+'一二三四五六七八九十'[x-1]+'，新年快樂！':'🏮 新年快樂！元宵節快到了';
  else{var t=new Date(d.getMonth()===0?d.getFullYear():d.getFullYear()+1,0,1),n=Math.ceil((t-d)/864e5);cd.innerHTML=d.getMonth()===0?'🎉 '+d.getFullYear()+' 新年快樂！':'距離 '+t.getFullYear()+' 年還有 <b>'+n+'</b> 天'}
  var S=c?[['audio/cny_zh.mp3','▶ 斑斑來拜年'],['audio/cny_en.mp3','▶ 英文版'],['audio/cny_bgm.mp3','▶ 過年輕音樂']]:[['audio/ny_countdown.mp3','▶ 喵喵鎮跨年倒數'],['audio/ny_zh.mp3','▶ 一起倒數'],['audio/ny_en.mp3','▶ 英文版'],['audio/xc_auld.mp3','▶ 友誼萬歲']];
- var A=c?[['newyear/#hongbao','🧧 紅包小管家'],['newyear/#couplet','🏮 做春聯'],['newyear/#quiz','❓ 羊年成語猜謎'],['newyear/#dl','🖍 著色頁・桌布'],['shop/','🥟 小店長年菜活動'],['money/','📚 理財書當新年禮物']]:[['newyear/#wish','✈️ 新年新希望卡'],['newyear/#save','🐷 存錢小目標'],['newyear/#count','⏰ 跨年倒數'],['newyear/#dl','🖼 新年桌布'],['newyear/img/wp_fireworks.jpg','🎆 煙火野餐桌布'],['money/','📚 理財書']];
+ var A=c?[['newyear/#hongbao','🧧 紅包小管家'],['newyear/#couplet','🏮 做春聯'],['newyear/#quiz','❓ 羊年成語猜謎'],['newyear/#dl','🖍 著色頁・桌布'],['shop/','🥟 小店長年菜活動'],['money/','📚 理財書當新年禮物']]:[['newyear/#mv','🎬 新年 MV'],['newyear/#wish','✈️ 新年新希望卡'],['newyear/#save','🐷 存錢小目標'],['newyear/#count','⏰ 跨年倒數'],['newyear/#dl','🖼 新年桌布'],['newyear/img/wp_fireworks.jpg','🎆 煙火野餐桌布'],['money/','📚 理財書']];
  var sg=document.getElementById('nySongs'),ac=document.getElementById('nyAct');
  S.forEach(function(s){var b=document.createElement('button');b.className='sg';b.textContent=s[1];b.dataset.l=s[1];b.dataset.src=s[0];sg.appendChild(b)});
  A.forEach(function(a){var e=document.createElement('a');e.href=a[0];e.textContent=a[1];ac.appendChild(e)});
