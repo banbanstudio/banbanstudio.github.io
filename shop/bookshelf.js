@@ -2,12 +2,12 @@
 // 書上架後，把網址填進 BOOKS 各輯的 stores 就會出現購買按鈕；沒填的顯示「即將上架」。
 (function () {
   const BOOKS = [
-    { n: 1, t: '錢從哪裡來', e: '💪', s: '錢不是從提款機變出來的！跟著斑斑認識工作和收入。', game: '遊戲裡：種田、做菜、賣給客人', stores: { pubu: 'https://www.pubu.com.tw/ebook/715177' } },
-    { n: 2, t: '需要還是想要', e: '🤔', s: '零用錢有限，先買需要的，還是想要的？學會做選擇。', game: '遊戲裡：升級清單的「需要／想要」', stores: { pubu: 'https://www.pubu.com.tw/ebook/715178' } },
-    { n: 3, t: '斑斑的存錢計畫', e: '🐷', s: '想買大東西，就要訂目標、慢慢存。', game: '遊戲裡：存錢升級、銀行存款', stores: { pubu: 'https://www.pubu.com.tw/ebook/715179' } },
-    { n: 4, t: '說到做到的信用', e: '🤝', s: '答應的事要做到，信用比錢還珍貴。', game: '遊戲裡：人氣和口碑', stores: { pubu: 'https://www.pubu.com.tw/ebook/715180' } },
-    { n: 5, t: '錢會長大也會變小', e: '📈', s: '利息、物價、投資……錢放著也會變。', game: '遊戲裡：理財、貸款利息', stores: { pubu: 'https://www.pubu.com.tw/ebook/715181' } },
-    { n: 6, t: '防詐騙小偵探', e: '🕵️', s: '太好康的事要小心！學會識破騙局。', game: '遊戲裡：識破狐大仙', stores: { pubu: 'https://www.pubu.com.tw/ebook/715182' } },
+    { n: 1, t: '錢從哪裡來', e: '💪', s: '錢不是從提款機變出來的！跟著斑斑認識工作和收入。', game: '遊戲裡：種田、做菜、賣給客人', stores: { pubu: 'https://www.pubu.com.tw/ebook/715177', kobo: 'https://www.kobo.com/tw/zh/search?query=%E5%96%B5%E5%96%B5%E9%8E%AE%E7%90%86%E8%B2%A1%E5%86%92%E9%9A%AA' } },
+    { n: 2, t: '需要還是想要', e: '🤔', s: '零用錢有限，先買需要的，還是想要的？學會做選擇。', game: '遊戲裡：升級清單的「需要／想要」', stores: { pubu: 'https://www.pubu.com.tw/ebook/715178', kobo: 'https://www.kobo.com/tw/zh/search?query=%E5%96%B5%E5%96%B5%E9%8E%AE%E7%90%86%E8%B2%A1%E5%86%92%E9%9A%AA' } },
+    { n: 3, t: '斑斑的存錢計畫', e: '🐷', s: '想買大東西，就要訂目標、慢慢存。', game: '遊戲裡：存錢升級、銀行存款', stores: { pubu: 'https://www.pubu.com.tw/ebook/715179', kobo: 'https://www.kobo.com/tw/zh/search?query=%E5%96%B5%E5%96%B5%E9%8E%AE%E7%90%86%E8%B2%A1%E5%86%92%E9%9A%AA' } },
+    { n: 4, t: '說到做到的信用', e: '🤝', s: '答應的事要做到，信用比錢還珍貴。', game: '遊戲裡：人氣和口碑', stores: { pubu: 'https://www.pubu.com.tw/ebook/715180', kobo: 'https://www.kobo.com/tw/zh/search?query=%E5%96%B5%E5%96%B5%E9%8E%AE%E7%90%86%E8%B2%A1%E5%86%92%E9%9A%AA' } },
+    { n: 5, t: '錢會長大也會變小', e: '📈', s: '利息、物價、投資……錢放著也會變。', game: '遊戲裡：理財、貸款利息', stores: { pubu: 'https://www.pubu.com.tw/ebook/715181', kobo: 'https://www.kobo.com/tw/zh/search?query=%E5%96%B5%E5%96%B5%E9%8E%AE%E7%90%86%E8%B2%A1%E5%86%92%E9%9A%AA' } },
+    { n: 6, t: '防詐騙小偵探', e: '🕵️', s: '太好康的事要小心！學會識破騙局。', game: '遊戲裡：識破狐大仙', stores: { pubu: 'https://www.pubu.com.tw/ebook/715182', kobo: 'https://www.kobo.com/tw/zh/search?query=%E5%96%B5%E5%96%B5%E9%8E%AE%E7%90%86%E8%B2%A1%E5%86%92%E9%9A%AA' } },
   ];
   const STORE_NAME = { pubu: 'Pubu', kobo: '樂天 Kobo', kindle: 'Amazon Kindle', gplay: 'Google Play', readmoo: 'Readmoo' };
   const OTHER = { t: '斑斑工作室的其他書：《成語原來是這樣來的》全 15 輯', url: 'https://banbanstudio.github.io/' };
@@ -18,7 +18,7 @@
     try { A.sfx('click'); } catch (e) {}
     const cards = BOOKS.map(b => {
       const st = Object.entries(b.stores).filter(([, u]) => okUrl(u));
-      const btns = st.length ? st.map(([k, u]) => `<a class="buy" href="${esc(u)}" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block;margin:2px">${esc(STORE_NAME[k] || k)}</a>`).join('')
+      const btns = st.length ? st.map(([k, u]) => `<a class="buy" href="${esc(u)}" onclick="try{gcEvent('小店長/點購書/${k}/${b.n}');gcEvent('點購書/全部')}catch(e){}" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block;margin:2px">${esc(STORE_NAME[k] || k)}</a>`).join('')
         : '<span class="pill" style="font-size:13px;display:inline-flex;box-shadow:none;background:#fff3c4">📦 即將上架</span>';
       return `<div class="card" style="text-align:left;display:grid;grid-template-columns:56px 1fr;gap:8px;align-items:start">
         <div class="e" style="text-align:center">${b.e}</div>
