@@ -66,6 +66,33 @@
         "file": "kdppunch/bonus3.png"
       }
     ],
-    "amazon": ""
+    "amazon": "https://www.amazon.com/s?k=Little+Punch+A+Life+of+Love+Coloring+Book"
+  },
+  "kdpvday": {
+    "title": "Cozy Cat Valentine's Day Coloring Book",
+    "cover": "kdpvday/cover.jpg",
+    "colored": [
+      "kdpvday/c01.jpg",
+      "kdpvday/c02.jpg",
+      "kdpvday/c03.jpg",
+      "kdpvday/c04.jpg",
+      "kdpvday/c05.jpg",
+      "kdpvday/c06.jpg"
+    ],
+    "bonus": [
+      {
+        "name": "Bonus page 1 – Paper heart boat",
+        "file": "kdpvday/bonus1.png"
+      },
+      {
+        "name": "Bonus page 2 – Heart market stall",
+        "file": "kdpvday/bonus2.png"
+      },
+      {
+        "name": "Bonus page 3 – Knitting a heart scarf",
+        "file": "kdpvday/bonus3.png"
+      }
+    ],
+    "amazon": "https://www.amazon.com/s?k=Cozy+Cat+Valentine%27s+Day+Coloring+Book+Dr.+Yuan"
   }
 }
