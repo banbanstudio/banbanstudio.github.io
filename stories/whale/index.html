@@ -156,7 +156,7 @@ footer{text-align:center;padding:40px 0 60px;font-size:14px;opacity:.75}
 
 <div class="tabs" role="tablist">
  <button data-en="🧒 Read Together" class="tab on" data-p="kid" role="tab">🧒 親子共讀版</button>
-
+ <button data-en="📖 Comic" class="tab" data-p="comic" role="tab">📖 漫畫版</button>
  <button data-en="📰 Full Story for Grown-ups" class="tab" data-p="adult" role="tab">📰 大人完整版</button>
  <button data-en="🎬 Videos" class="tab" data-p="media" role="tab">🎬 影音</button>
  <button data-en="🎵 Songs" class="tab" data-p="music" role="tab">🎵 二號之歌</button>
@@ -167,7 +167,8 @@ footer{text-align:center;padding:40px 0 60px;font-size:14px;opacity:.75}
 <!-- ===================== 親子共讀版 ===================== -->
 <div class="pane kid on" id="kid">
 <section>
- <div class="listen"><div class="lt"><span data-en="<b>🔊 Listen to Banban read the story</b>The narration is in Chinese. Read the English story below together, part by part. The 🔊 button under the opening and under each title plays Banban telling the key point of that part in Chinese."><b>🔊 聽斑斑說故事</b>一段一段往下讀，開場和每段標題下都能按「🔊 聽斑斑唸」，聽斑斑用幾句話說這段的重點，也可以一次聽完全部。</span><br><button class="ear" id="earAll">▶ 從頭唸給我聽（全部 6 段）</button></div></div>
+ <div class="listen"><video src="video/whale_story.mp4" poster="video/whale_story.jpg" controls preload="none" playsinline></video>
+  <div class="lt"><span data-en="<b>🎬 Start with Banban's story video (about 1.5 minutes)</b>The pictures, narration and subtitles are in Chinese. Watch it together, then read the English story below, part by part. The 🔊 buttons play Banban telling the key point of each part in Chinese."><b>🎬 先看斑斑說故事（伴讀短片，約 1 分半）</b>插圖＋斑斑旁白＋字幕，可以和孩子一起看。看完再往下一段一段讀，每段都能按「🔊 聽斑斑唸」，聽斑斑用幾句話說這段的重點。</span><br><button class="ear" id="earAll">▶ 從頭唸給我聽（全部 6 段）</button></div></div>
  <div class="say"><img src="../../banban.jpg" alt="斑斑" data-en-alt="Banban"><p data-en="Hi everyone, I'm Banban! Do you know which fish is the biggest in the whole world? It's the <b>whale shark</b>! A whale shark can grow longer than a bus, but it only eats tiny plankton and little fish. Today's true story is about a whale shark who lived in Taiwan. Everyone called him &quot;<b>Number Two</b>.&quot; Grown-ups, come read along with your kids!">大家好，我是斑斑！你知道世界上最大的魚是誰嗎？是<b>鯨鯊</b>！牠可以長得比一台公車還長，卻只吃小小的浮游生物和小魚。今天要說的真實故事，主角是一隻住在台灣的鯨鯊，大家叫牠「<b>二號</b>」。爸爸媽媽可以陪小朋友一起看喔。</p></div>
  <button class="ear" data-en="🔊 Banban reads (in Chinese)" data-a="1">🔊 聽斑斑唸</button>
 
@@ -193,6 +194,7 @@ footer{text-align:center;padding:40px 0 60px;font-size:14px;opacity:.75}
 
  <h2 data-en="④ The gift Number Two <em>left behind</em>">④ 二號<em>留下來</em>的禮物</h2>
  <button class="ear" data-en="🔊 Banban reads (in Chinese)" data-a="5">🔊 聽斑斑唸</button>
+ <div class="scene"><div class="pic"><img src="img/whale_kid_04.jpg" alt="陽光照進藍色大海，三隻身上有白色斑點的鯨鯊一起自在地游，旁邊是一群小魚" data-en-alt="Sunlight shining into the blue sea as three whale sharks with white spots swim freely together beside a school of little fish" width="1200" height="800" loading="lazy"></div></div>
 
  <p data-en="Number Two's story gave a lot of people plenty to think about. Grown-ups looked back carefully at what they hadn't done well, and learned that animals who grew up in a tank need training and practice before they can go back to nature.">二號的故事，讓好多人想了很久。大人們認真檢討哪裡沒有做好，也學到：從小在魚缸長大的動物，要先經過訓練和練習，才能回到大自然。</p>
  <p data-en="The museum said it would not bring in any more whale sharks. In fact, catching and selling whale sharks had already been banned in Taiwan since 2008. And in 2020, whale sharks became a protected species in Taiwan.">海生館說，以後不會再帶鯨鯊來館裡養了。其實從 2008 年起，台灣就已經不准抓鯨鯊、賣鯨鯊；到了 2020 年，鯨鯊更成了台灣的保育類動物。</p>
@@ -212,6 +214,29 @@ footer{text-align:center;padding:40px 0 60px;font-size:14px;opacity:.75}
    <li data-en="What should you do if you see a whale shark at the beach? (Answer: don't touch it, don't chase it, don't ride it; keep your distance, take a photo and tell a grown-up.)">如果你在海邊看到鯨鯊，應該怎麼做？（答案：不摸、不追、不騎，保持距離，拍照告訴大人）</li>
    <li data-en="&quot;Going home takes practice.&quot; Is there something you only learned after practicing lots of times?">「回家要先練習」——你有沒有什麼事，是練習很多次才學會的？</li>
   </ol>
+ </div>
+</section>
+</div>
+
+<!-- ===================== 漫畫版 ===================== -->
+<div class="pane" id="comic">
+<section>
+ <h2 data-en="📖 Comic: Banban and friends tell <em>Number Two's story</em>">📖 漫畫伴讀：斑斑和朋友帶你讀<em>二號的故事</em></h2>
+ <p data-en="Banban, Feifei, Dingding, Dudu and Xiaodou are your guides. Panel by panel, they walk you through Number Two's life in order, then chat about the moments that touched everyone's hearts. <i>(The comic is in Chinese.)</i>">斑斑、飛飛、丁丁、嘟嘟和小荳當解說員，照時間順序一格一格陪你讀完二號的故事，最後一起聊聊最觸動人心的地方。</p>
+ <div class="comic">
+  <div class="cp" style="border:0"><img src="img/comic/whalecomic_p01.jpg" alt="漫畫：斑斑暖心報・漫畫伴讀" data-en-alt="Comic (in Chinese): Banban&#x27;s Warm Tales · Comic Read-Along" width="1200" height="986" loading="lazy"></div>
+  <div class="cp" style="border:0"><img src="img/comic/whalecomic_p02.jpg" alt="漫畫：很久以前｜「豆腐鯊」" data-en-alt="Comic (in Chinese): Long ago | The &quot;tofu shark&quot;" width="1200" height="986" loading="lazy"></div>
+  <div class="cp" style="border:0"><img src="img/comic/whalecomic_p03.jpg" alt="漫畫：2005 年 6 月｜南方澳的小鯨鯊" data-en-alt="Comic (in Chinese): June 2005 | A little whale shark at Nanfang-ao" width="1200" height="986" loading="lazy"></div>
+  <div class="cp" style="border:0"><img src="img/comic/whalecomic_p04.jpg" alt="漫畫：住進海生館" data-en-alt="Comic (in Chinese): Moving into the aquarium" width="1200" height="1028" loading="lazy"></div>
+  <div class="cp" style="border:0"><img src="img/comic/whalecomic_p05.jpg" alt="漫畫：2008 年｜台灣禁捕鯨鯊" data-en-alt="Comic (in Chinese): 2008 | Taiwan bans catching whale sharks" width="1200" height="986" loading="lazy"></div>
+  <div class="cp" style="border:0"><img src="img/comic/whalecomic_p06.jpg" alt="漫畫：2010～2013｜魚缸變小了" data-en-alt="Comic (in Chinese): 2010–2013 | The tank grew too small" width="1200" height="986" loading="lazy"></div>
+  <div class="cp" style="border:0"><img src="img/comic/whalecomic_p07.jpg" alt="漫畫：2013 年 7 月 10 日清晨｜回家的日子" data-en-alt="Comic (in Chinese): Early morning, July 10, 2013 | The day he went home" width="1200" height="986" loading="lazy"></div>
+  <div class="cp" style="border:0"><img src="img/comic/whalecomic_p08.jpg" alt="漫畫：又游回岸邊了" data-en-alt="Comic (in Chinese): Back to the shore again" width="1200" height="986" loading="lazy"></div>
+  <div class="cp" style="border:0"><img src="img/comic/whalecomic_p09.jpg" alt="漫畫：沉進深深的藍色裡" data-en-alt="Comic (in Chinese): Sinking into the deep blue" width="1200" height="986" loading="lazy"></div>
+  <div class="cp" style="border:0"><img src="img/comic/whalecomic_p10.jpg" alt="漫畫：後來｜從吃鯨鯊到救鯨鯊" data-en-alt="Comic (in Chinese): Afterward | From eating whale sharks to saving them" width="1200" height="1028" loading="lazy"></div>
+  <div class="cp" style="border:0"><img src="img/comic/whalecomic_p11.jpg" alt="漫畫：觸動人心之處（上）" data-en-alt="Comic (in Chinese): What touched our hearts (Part 1)" width="1200" height="986" loading="lazy"></div>
+  <div class="cp" style="border:0"><img src="img/comic/whalecomic_p12.jpg" alt="漫畫：觸動人心之處（下）" data-en-alt="Comic (in Chinese): What touched our hearts (Part 2)" width="1200" height="986" loading="lazy"></div>
+  <div class="cp" style="border:0"><img src="img/comic/whalecomic_p13.jpg" alt="漫畫：斑斑暖心報・萬物有靈" data-en-alt="Comic (in Chinese): Banban&#x27;s Warm Tales · Every life matters" width="1200" height="986" loading="lazy"></div>
  </div>
 </section>
 </div>
@@ -310,7 +335,7 @@ footer{text-align:center;padding:40px 0 60px;font-size:14px;opacity:.75}
  <h2 data-en="🎵 Banban Studio's <em>songs</em> for Number Two">🎵 斑斑工作室送給二號的<em>歌</em></h2>
  <p data-en="Banban Music wrote an album of English songs for kids about Number Two. The six songs follow his story in order: being caught as a little whale shark, growing up in the tank, the journey back to the sea, and the whale sharks who go home safely today. Every song has its lyrics — tap &quot;📝 Lyrics&quot; to open them. Great for listening and singing along as a family.">斑斑音樂工作室為二號寫了一張英文兒歌專輯，6 首歌照著時間順序，唱出牠從小鯨鯊被漁網撈起、在魚缸裡長大、回大海的路，到現在的鯨鯊平安回家。每首都附英文歌詞，按「📝 英文歌詞」就能打開，適合親子一起聽、一起唱，也可以邊聽邊練英文。</p>
  <div class="album">
-  <img data-en-alt="Album cover: a whale shark with white spots swimming up toward the sunlight in a clear blue sea" src="img/whale_cover.jpg" alt="專輯封面：一隻身上有白色斑點的鯨鯊，在清澈的藍色大海裡往陽光游去" width="600" height="600" loading="lazy" style="object-fit:contain;background:#3d8fc4">
+  <img data-en-alt="Album cover: a whale shark with white spots swimming up toward the sunlight, with little yellow fish beside it" src="img/whale_album.jpg" alt="專輯封面：一隻身上有白色斑點的鯨鯊往陽光游去，身邊跟著幾隻黃色小魚" width="600" height="600" loading="lazy" style="object-fit:contain;background:#3d8fc4">
   <div>
    <h3>Number Two: The Way Back to the Sea</h3>
    <p data-en="An album of English songs for kids | 6 songs · about 12 minutes | Banban Music" class="sub">鯨鯊二號・英文兒歌專輯｜6 首・約 12 分鐘｜斑斑音樂工作室</p>
