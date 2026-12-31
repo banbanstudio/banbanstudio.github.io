@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>斑斑旅遊札記｜美西篇・舊金山灣區</title>
+<title>斑斑旅遊札記｜斑斑工作室旅行專欄</title>
 <meta name="description" content="斑斑旅遊札記：跟著斑斑一家人去旅行。第一個專欄是美西篇，走訪舊金山灣區的金門大橋、叮噹車、大學城、科技博物館和一號公路，每一站都有一首旅行歌 MV。">
 <meta property="og:title" content="斑斑旅遊札記・美西篇 ✈️"><meta property="og:description" content="跟著斑斑一站一站逛舊金山灣區，每一站都有一首旅行歌 MV！">
 <meta property="og:image" content="https://banbanstudio.github.io/video/mv_travel_us_01.jpg">
@@ -27,17 +27,28 @@ h2{margin:0 0 6px;font-size:24px}.sub{margin:0 0 10px;color:#4b6573}
 .stop.has{cursor:pointer;border-color:var(--org)}.stop.has .st{background:var(--org);color:#fff}
 .stop.cur{background:#fff1ea}
 .note{font-size:14px;color:#4b6573}
+.series{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:8px}
+.ser{display:block;text-decoration:none;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:16px;overflow:hidden}
+.ser img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-bottom:3px solid var(--ink)}
+.ser div{padding:8px 12px}.ser b{font-size:18px}.ser small{display:block;color:#4b6573}
+.ser .pg{display:inline-block;margin-top:4px;font-size:13px;border-radius:999px;padding:1px 10px;background:var(--org);color:#fff}
+.fbtn{display:inline-block;background:#1877f2;color:#fff;text-decoration:none;border-radius:999px;padding:8px 18px;font-size:16px;box-shadow:0 4px 0 #0d4fa8}
 footer{text-align:center;font-size:14px;color:#4b6573;margin:30px 0}
 footer a{color:var(--sea)}
 </style></head><body>
 <header><a class="home" href="../">← 回斑斑工作室</a>
 <h1>✈️ 斑斑旅遊札記</h1>
-<p>斑斑和家人去旅行，把一路上看到、學到的事，寫成一首首旅行歌。邊看畫面邊聽歌，跟著斑斑一站一站出發！</p></header>
+<p>斑斑工作室的旅行專欄。斑斑和家人去旅行，把一路上看到、學到的事，寫成一首首旅行歌。邊看畫面邊聽歌，跟著斑斑一站一站出發！</p></header>
 <main>
+<div class="box" id="series">
+ <h2>📚 專欄目錄</h2>
+ <p class="sub">斑斑每去一個地方，就開一篇札記。每一篇都有好幾站，每一站一首中英歌詞旅行歌 MV。</p>
+ <div class="series" id="serList"></div>
+ <p class="note" style="margin:10px 0 0">斑斑的下一趟旅行，也會在這裡接著出發。</p>
+</div>
 <div class="box">
- <h2>🌉 專欄：美西篇・舊金山灣區</h2>
+ <h2>🌉 美西篇・舊金山灣區</h2>
  <p class="sub">飛越太平洋，搭叮噹車爬上坡，看金門大橋為什麼是橘色的，再沿著一號公路去找海獺。每一站都有一首英文旅行歌，附中文歌詞翻譯。</p>
- <div class="cols"><span class="on">🇺🇸 美西篇</span><span>更多旅行專欄，敬請期待</span></div>
 </div>
 <div class="box mvbig" id="player">
  <h2 id="pT">🎬 旅行歌 MV</h2>
@@ -48,6 +59,11 @@ footer a{color:var(--sea)}
  <h2>🗺️ 美西篇的 12 站</h2>
  <p class="sub">新的一站會陸續放上來，常回來看看！</p>
  <div class="stops" id="stops"></div>
+</div>
+<div class="box follow">
+ <h2>🔔 跟著斑斑一起旅行</h2>
+ <p class="sub">每週五開一站新的 MV。到斑斑工作室粉絲專頁按讚追蹤，新的一站上線就會看到。</p>
+ <a class="fbtn" href="https://www.facebook.com/profile.php?id=61596877709264" target="_blank" rel="noopener">👍 追蹤斑斑工作室粉絲專頁</a>
 </div>
 <p class="note" style="text-align:center;margin-top:16px">斑斑旅遊札記的完整故事會出成書，敬請期待 📚</p>
 </main>
@@ -77,5 +93,10 @@ el.innerHTML=STOPS.map(function(s,i){return '<div class="stop'+(s.mv?' has':'')+
 el.addEventListener('click',function(e){var c=e.target.closest('.stop.has');if(c)play(+c.dataset.i,true)});
 var last=-1;STOPS.forEach(function(s,i){if(s.mv)last=i});if(last>=0)play(last,false);
 pv.addEventListener('ended',function(){var i=STOPS.findIndex(function(s){return pv.src.indexOf(s.mv+'.mp4')>=0});for(var j=i+1;j<STOPS.length;j++)if(STOPS[j].mv){play(j,true);return}});
+
+/* 專欄目錄：之後新的一篇加在 SERIES（各篇有自己的頁面時填 href） */
+var SERIES=[{t:"🇺🇸 美西篇・舊金山灣區",e:"金門大橋、叮噹車、大學城、一號公路",href:"#player",img:"../video/mv_travel_us_01.jpg",stops:STOPS}];
+document.getElementById('serList').innerHTML=SERIES.map(function(x){var n=x.stops.filter(function(s){return s.mv}).length;
+ return '<a class="ser" href="'+x.href+'"><img src="'+x.img+'" alt="" loading="lazy"><div><b>'+x.t+'</b><small>'+x.e+'</small><span class="pg">已開 '+n+'／'+x.stops.length+' 站・每週五上新</span></div></a>'}).join('');
 </script>
 </body></html>
