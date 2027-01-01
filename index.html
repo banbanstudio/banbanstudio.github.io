@@ -429,6 +429,8 @@ if(location.hash==='#teaser'){history.replaceState(null,'','#shop-ad');setTimeou
  var sg=document.getElementById('nySongs'),ac=document.getElementById('nyAct');
  S.forEach(function(s){var b=document.createElement('button');b.className='sg';b.textContent=s[1];b.dataset.l=s[1];b.dataset.src=s[0];sg.appendChild(b)});
  A.forEach(function(a){var e=document.createElement('a');e.href=a[0];e.textContent=a[1];ac.appendChild(e)});
+ /* 2027-01-01 春節 MV 有影片才加「🎬 看 MV」按鈕 */
+ var CNYMV_ON=0;/* 春節 MV 影片放進 video/ 後改成 1 */if(c&&CNYMV_ON){var e=document.createElement('a');e.href='newyear/#mvcny';e.textContent='🎬 看 MV';ac.insertBefore(e,ac.firstChild)}
  var cur=null,cb=null;sg.querySelectorAll('.sg').forEach(function(b){b.onclick=function(){
   if(cb===b&&cur&&!cur.paused){cur.pause();b.classList.remove('on');b.textContent=b.dataset.l;return}
   if(cur){cur.pause();cb.classList.remove('on');cb.textContent=cb.dataset.l}

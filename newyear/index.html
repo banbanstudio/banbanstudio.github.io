@@ -23,7 +23,7 @@ header p{margin:4px 0 0;font-size:18px;opacity:.95;position:relative;z-index:2}
 .mode button{font:inherit;font-size:19px;cursor:pointer;border:3px solid #fff;border-radius:999px;padding:6px 18px;background:#ffffff22;color:#fff}
 .mode button.on{background:var(--yl);color:var(--ink);border-color:var(--ink);box-shadow:0 4px 0 #0006}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;position:relative;z-index:2}
-.tabs a{text-decoration:none;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:16px;padding:5px 12px;font-size:16px;box-shadow:0 4px 0 #0006}
+.tabs a{text-decoration:none;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:16px;padding:5px 12px;font-size:16px;white-space:nowrap;box-shadow:0 4px 0 #0006}
 .spark{position:absolute;inset:0;pointer-events:none;z-index:1}
 .spark i{position:absolute;top:-20px;font-style:normal;animation:fall linear infinite}
 @keyframes fall{to{transform:translateY(360px) rotate(360deg)}}
@@ -80,7 +80,7 @@ footer{color:#fff;opacity:.85;text-align:center;padding:20px 0 40px;font-size:14
  <p id="lead">跨年一起倒數，寫下新年新希望；過年做一副斑斑春聯，學會分配紅包！</p>
  <div class="mode" role="tablist"><button id="mNy" role="tab">🎆 跨年</button><button id="mCny" role="tab">🧧 過年</button></div>
  <div class="tabs" data-m="ny"><a href="#count">⏰ 倒數</a><a href="#music">🎶 新年歌</a><a href="#mv">🎬 MV</a><a href="#wish">✈️ 新年新希望</a><a href="#save">🐷 存錢小目標</a><a href="#dl">🖼 桌布</a></div>
- <div class="tabs" data-m="cny"><a href="#count">⏰ 倒數</a><a href="#music">🎶 過年歌</a><a href="#hongbao">🧧 紅包小管家</a><a href="#couplet">🏮 做春聯</a><a href="#quiz">❓ 羊年成語猜謎</a><a href="#dl">🖍 著色頁・桌布</a></div>
+ <div class="tabs" data-m="cny"><a href="#count">⏰ 倒數</a><a href="#music">🎶 過年歌</a><a href="#hongbao">🧧 紅包小管家</a><a href="#couplet">🏮 做春聯</a><a href="#quiz">❓ 羊年成語猜謎</a><a href="#mvcny" id="mvcnyTab" style="display:none">🎬 過年 MV</a><a href="#dl">🖍 著色頁・桌布</a></div>
 </div></header>
 <main class="w">
 
@@ -108,6 +108,19 @@ footer{color:#fff;opacity:.85;text-align:center;padding:20px 0 40px;font-size:14
   <figure><video src="../video/mv_ny_en3.mp4" poster="../video/mv_ny_en3.jpg" controls playsinline preload="none"></video><figcaption><b>Piggy Bank Resolution</b>・附中文翻譯</figcaption></figure>
  </div>
 </div></section>
+<section id="mvcny" data-m="cny" style="display:none"><div class="box">
+ <h2>🎬 斑斑的過年 MV</h2><p class="sub">看喵喵鎮過新年的畫面，跟著歌詞一起唱拜年歌！</p>
+ <div class="mvg" id="mvcnyG"></div>
+</div></section>
+<script>/* 2027-01-01 春節 MV：影片檔存在才顯示（避免上線時破圖） */
+/* 影片放進 video/ 之後，才把清單 L 每一筆最後一個值從 0 改成 1（首頁 index.html 的 CNYMV_ON 也要一起改成 1） */
+(function(){var L=[['mv_cny_zh','斑斑來拜年','中文過年歌',0],['mv_cny_zh4','小羊咩咩過新年','中文・羊年歌',0],['mv_cny_en','Happy Lunar New Year, Meow Town','英文・附中文翻譯',0]],g=document.getElementById('mvcnyG');
+ (function(R){R=R.filter(function(m){return m[3]});if(!R.length)return;
+  R.forEach(function(m){var f=document.createElement('figure');f.innerHTML='<video src="../video/'+m[0]+'.mp4" poster="../video/'+m[0]+'.jpg" controls playsinline preload="none"></video><figcaption><b></b>・'+m[2]+'</figcaption>';f.querySelector('b').textContent=m[1];g.appendChild(f)});
+  document.getElementById('mvcny').style.display='';document.getElementById('mvcnyTab').style.display='';
+  g.querySelectorAll('video').forEach(function(v){v.addEventListener('play',function(){try{au.pause()}catch(e){}g.querySelectorAll('video').forEach(function(o){if(o!==v)o.pause()});try{gcEvent('新年小站/MV/'+v.src.split('/').pop())}catch(e){}})});
+  if(location.hash==='#mvcny')setTimeout(function(){document.getElementById('mvcny').scrollIntoView()},300)})(L)})();
+</script>
 <style>.mvg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:10px}.mvg figure{margin:0}.mvg video{width:100%;aspect-ratio:16/9;border:4px solid var(--ink);border-radius:16px;background:#000;display:block}.mvg figcaption{text-align:center;margin-top:6px}</style>
 
 <section id="wish" data-m="ny"><div class="box">
@@ -186,7 +199,7 @@ var now=new Date(),Y=now.getFullYear(),today=new Date(Y,now.getMonth(),now.getDa
 function eveOf(y){var e=EVE[y];return e?new Date(e+'T00:00:00'):null}
 var eve=eveOf(Y)||eveOf(Y+1);if(eve&&today-eve>16*864e5)eve=eveOf(Y+1)||eve;
 var autoCny=!(now.getMonth()===11||(now.getMonth()===0&&now.getDate()<=10));
-var hs=location.hash.slice(1),mode=(/^(cny|hongbao|couplet|quiz)$/.test(hs)||/[?&]cny=1/.test(location.search))?'cny':(/^(ny|wish|save)$/.test(hs)||/[?&]ny=1/.test(location.search))?'ny':(autoCny?'cny':'ny');
+var hs=location.hash.slice(1),mode=(/^(cny|hongbao|couplet|quiz|mvcny)$/.test(hs)||/[?&]cny=1/.test(location.search))?'cny':(/^(ny|wish|save)$/.test(hs)||/[?&]ny=1/.test(location.search))?'ny':(autoCny?'cny':'ny');
 var cyear=eve?eve.getFullYear():Y,animal=GOD[cyear]||'羊';
 
 /* ---------- 歌曲 ---------- */
