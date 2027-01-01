@@ -3,12 +3,15 @@
    - 元素的中文寫在 HTML，英文寫在 data-en（innerHTML）；屬性用 data-en-alt／data-en-title／data-en-aria-label／
      data-en-href／data-en-download／data-en-placeholder／data-en-content（例：<meta name=description>）。
    - <title data-en="..."> 也會跟著換。
-   - 語言存在 localStorage「bblang」（全站共用）；沒存過就看 navigator.language（zh 開頭用中文，其他英文）。
+   - 語言存在 localStorage「bblang」（全站共用）；沒存過就看 navigator.language（zh 開頭用中文，其他英文）；搜尋引擎爬蟲一律中文。
    - JS 產生的文字用 T('中文','English')；語言切換時要重畫的東西用 bbOnLang(fn) 註冊。
    - 切換鈕：<button class="lang" id="langBtn" type="button">…</button>，DOM 載入後自動綁定。 */
 (function(){
  var l;try{l=localStorage.getItem('bblang')}catch(e){}
- if(l!=='zh'&&l!=='en')l=/^zh/i.test(navigator.language||'')?'zh':'en';
+ /* 搜尋引擎爬蟲（Googlebot 等）一律看中文版，避免 Google 收錄成英文標題（2027-01-01） */
+ var bot=/bot|crawl|spider|slurp|Google-InspectionTool|Lighthouse|facebookexternalhit/i.test(navigator.userAgent||'');
+ if(bot)l='zh';
+ else if(l!=='zh'&&l!=='en')l=/^zh/i.test(navigator.language||'')?'zh':'en';
  window.LANG=l;var h=document.documentElement;h.lang=l==='en'?'en':'zh-Hant';h.classList.add('l-'+l);
  setTimeout(function(){h.classList.add('i18n')},2500);
  window.T=function(zh,en){return window.LANG==='en'?en:zh};
