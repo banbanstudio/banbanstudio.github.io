@@ -60,11 +60,14 @@ footer{text-align:center;padding:40px 0 60px;font-size:14px;opacity:.75}
  <h2 class="ttl" data-en="Latest <em>Stories</em>">最新<em>報導</em></h2>
  <p class="st" data-en="Pick a card and read a story with your child">點一張卡片，和孩子一起讀一個故事</p>
  <div class="list">
-  <a class="card d0106" href="whale/" style="display:none">
+  <template id="t0106">
+  <a class="card" href="whale/">
    <div class="img" style="background-image:url(whale/img/whale_cover.jpg)"><span class="no" data-en="Issue 2">第 2 期</span></div>
    <div class="bd"><span class="where" data-en="🇹🇼 Yilan and Pingtung, Taiwan">🇹🇼 台灣・宜蘭與屏東</span><h2 data-en="Number Two, the Whale Shark Who Wanted to Go Back to the Sea">想回大海的鯨鯊二號</h2>
    <p data-en="A young whale shark caught in a fishing net grew up in a big tank for eight years. His journey back to the sea was hard, and it taught everyone that going home takes practice.">被漁網撈起的小鯨鯊，在大魚缸裡住了 8 年。牠回大海的路很難，也讓大家學到：回家，要先練習。</p>
    <div class="tags"><span data-en="Freedom">自由</span><span data-en="Learning from mistakes">反省</span><span data-en="Protecting wildlife">保育</span></div><span class="go" data-en="Read the story ▶">讀故事 ▶</span></div></a>
+  </template>
+  <script>/* 第 2 期〈想回大海的鯨鯊二號〉：台北時間 2027-01-06 起才把卡片放進頁面（之前原始碼裡不出現可點的連結） */(function(){var td=new Date(Date.now()+8*36e5).toISOString().slice(0,10);if(td>='2027-01-06'||/[?&]whale=1/.test(location.search)){var t=document.getElementById('t0106');t.parentNode.insertBefore(t.content,t)}})();</script>
   <a class="card" href="punch/">
    <div class="img" style="background-image:url(img/punch_cover.jpg)"><span class="no" data-en="Issue 1">第 1 期</span></div>
    <div class="bd"><span class="where" data-en="🇯🇵 Ichikawa City Zoo, Chiba, Japan">🇯🇵 日本・千葉 市川市動植物園</span><h2 data-en="Punch, the Little Monkey Who Grew Up Hugging a Plush Toy">抱著玩偶長大的小猴胖奇</h2>
@@ -87,5 +90,4 @@ footer{text-align:center;padding:40px 0 60px;font-size:14px;opacity:.75}
 </div>
 
 <footer><span data-en="© 2026 Banban Studio">© 2026 斑斑工作室 Banban Studio</span><span data-en=" · ">・</span><a href="../" data-en="Home">回首頁</a></footer>
-<script>/* 第 2 期〈想回大海的鯨鯊二號〉：台北時間 2027-01-06 起才顯示卡片 */(function(){var td=new Date(Date.now()+8*36e5).toISOString().slice(0,10);if(td>='2027-01-06'||/[?&]whale=1/.test(location.search))document.querySelectorAll('.d0106').forEach(function(e){e.style.display=''})})();</script>
 </body></html>
