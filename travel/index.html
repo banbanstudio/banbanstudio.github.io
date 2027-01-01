@@ -33,6 +33,11 @@ h2{margin:0 0 6px;font-size:24px}.sub{margin:0 0 10px;color:#4b6573}
 .ser div{padding:8px 12px}.ser b{font-size:18px}.ser small{display:block;color:#4b6573}
 .ser .pg{display:inline-block;margin-top:4px;font-size:13px;border-radius:999px;padding:1px 10px;background:var(--org);color:#fff}
 .fbtn{display:inline-block;background:#1877f2;color:#fff;text-decoration:none;border-radius:999px;padding:8px 18px;font-size:16px;box-shadow:0 4px 0 #0d4fa8}
+.mvl{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.mvl button{flex:none;width:170px;padding:0;border:3px solid var(--ink);border-radius:12px;background:#fff;cursor:pointer;font:inherit;color:var(--ink);text-align:left;overflow:hidden}
+.mvl button img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.mvl button span{display:block;padding:4px 8px;font-size:14px}
+.mvl button.cur{border-color:var(--org);box-shadow:0 0 0 3px var(--org)}
 footer{text-align:center;font-size:14px;color:#4b6573;margin:30px 0}
 footer a{color:var(--sea)}
 </style></head><body>
@@ -54,6 +59,8 @@ footer a{color:var(--sea)}
  <h2 id="pT">🎬 旅行歌 MV</h2>
  <video id="pv" controls playsinline preload="none"></video>
  <h3 id="pH"></h3><p class="sub" id="pS"></p>
+ <p class="sub" style="margin:10px 0 4px">👇 點一站，切換 MV</p>
+ <div class="mvl" id="mvl"></div>
 </div>
 <div class="box">
  <h2>🗺️ 美西篇的 12 站</h2>
@@ -87,16 +94,20 @@ var el=document.getElementById('stops'),pv=document.getElementById('pv');
 function play(i,auto){var s=STOPS[i];pv.src='../video/'+s.mv+'.mp4';pv.poster='../video/'+s.mv+'.jpg';
  document.getElementById('pH').textContent='第 '+s.n+' 站　'+s.t+'・'+s.e;document.getElementById('pS').textContent=s.s;
  [].forEach.call(el.children,function(c,j){c.classList.toggle('cur',j===i)});
+ [].forEach.call(document.querySelectorAll('#mvl button'),function(b){b.classList.toggle('cur',+b.dataset.i===i)});
  if(auto){document.getElementById('player').scrollIntoView({behavior:'smooth'});pv.play().catch(function(){})}
  try{gcEvent&&gcEvent('旅遊札記/美西/MV'+s.n)}catch(e){}}
 el.innerHTML=STOPS.map(function(s,i){return '<div class="stop'+(s.mv?' has':'')+'" data-i="'+i+'"><small>第 '+s.n+' 站</small><b>'+s.t+'</b><small>'+s.e+'</small><div class="note">'+s.s+'</div><span class="st">'+(s.mv?'▶ 看 MV':'即將推出')+'</span></div>'}).join('');
 el.addEventListener('click',function(e){var c=e.target.closest('.stop.has');if(c)play(+c.dataset.i,true)});
+document.getElementById('mvl').innerHTML=STOPS.map(function(s,i){return s.mv?'<button type="button" data-i="'+i+'"><img src="../video/'+s.mv+'.jpg" alt="" loading="lazy"><span>第 '+s.n+' 站・'+s.t+'</span></button>':''}).join('');
+document.getElementById('mvl').addEventListener('click',function(e){var b=e.target.closest('button');if(b)play(+b.dataset.i,true)});
 var last=-1;STOPS.forEach(function(s,i){if(s.mv)last=i});if(last>=0)play(last,false);
 pv.addEventListener('ended',function(){var i=STOPS.findIndex(function(s){return pv.src.indexOf(s.mv+'.mp4')>=0});for(var j=i+1;j<STOPS.length;j++)if(STOPS[j].mv){play(j,true);return}});
 
 /* 專欄目錄：之後新的一篇加在 SERIES（各篇有自己的頁面時填 href） */
-var SERIES=[{t:"🇺🇸 美西篇・舊金山灣區",e:"金門大橋、叮噹車、大學城、一號公路",href:"#player",img:"../video/mv_travel_us_01.jpg",stops:STOPS}];
+var SERIES=[{t:"🇺🇸 美西篇・舊金山灣區",e:"金門大橋、叮噹車、大學城、一號公路",href:"#player",first:true,img:"../video/mv_travel_us_01.jpg",stops:STOPS}];
 document.getElementById('serList').innerHTML=SERIES.map(function(x){var n=x.stops.filter(function(s){return s.mv}).length;
  return '<a class="ser" href="'+x.href+'"><img src="'+x.img+'" alt="" loading="lazy"><div><b>'+x.t+'</b><small>'+x.e+'</small><span class="pg">已開 '+n+'／'+x.stops.length+' 站・每週五上新</span></div></a>'}).join('');
+document.getElementById('serList').addEventListener('click',function(e){var a=e.target.closest('a.ser');if(a&&a.getAttribute('href')=='#player'){e.preventDefault();var k=STOPS.findIndex(function(x){return x.mv});if(k>=0)play(k,true)}});
 </script>
 </body></html>
