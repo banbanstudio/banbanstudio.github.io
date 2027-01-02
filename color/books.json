@@ -18,7 +18,10 @@
         "file": "kdpn/bonus2.png"
       }
     ],
-    "amazon": "https://www.amazon.com/dp/B0HW6FRCVH"
+    "amazon": "https://www.amazon.com/dp/B0HW6FRCVH",
+    "title_zh": "斑斑農曆新年著色本",
+    "tag": "🧧 農曆新年 · Lunar New Year",
+    "event": "2027-02-06"
   },
   "kdpx": {
     "title": "Cozy Cat Christmas Coloring Book",
@@ -39,7 +42,10 @@
         "file": "kdpx/bonus2.png"
       }
     ],
-    "amazon": "https://www.amazon.com/dp/B0HWVK8365"
+    "amazon": "https://www.amazon.com/dp/B0HWVK8365",
+    "title_zh": "斑斑聖誕著色本",
+    "tag": "🎄 聖誕節 · Christmas",
+    "event": "2027-12-25"
   },
   "kdppunch": {
     "title": "Little Punch: A Life of Love Coloring Book",
@@ -66,7 +72,9 @@
         "file": "kdppunch/bonus3.png"
       }
     ],
-    "amazon": "https://www.amazon.com/dp/B0HX4QLWLM"
+    "amazon": "https://www.amazon.com/dp/B0HX4QLWLM",
+    "title_zh": "小猴胖奇著色本：被愛的一生",
+    "tag": "🐵 小猴胖奇 · Little Punch"
   },
   "kdpvday": {
     "title": "Cozy Cat Valentine's Day Coloring Book",
@@ -93,6 +101,9 @@
         "file": "kdpvday/bonus3.png"
       }
     ],
-    "amazon": "https://www.amazon.com/dp/B0HX3LKL76"
+    "amazon": "https://www.amazon.com/dp/B0HX3LKL76",
+    "title_zh": "斑斑情人節著色本",
+    "tag": "💝 情人節 · Valentine's Day",
+    "event": "2027-02-14"
   }
 }

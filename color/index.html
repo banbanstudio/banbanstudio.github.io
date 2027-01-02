@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Color Ideas · Banban Studio</title>
-<meta name="description" content="Colored reference pages and free bonus coloring pages for Banban Studio coloring books.">
+<meta name="description" content="斑斑著色本：Amazon 購買連結、上色範例與免費加贈頁。Colored reference pages and free bonus coloring pages for Banban Studio coloring books.">
 <style>
 :root{--bg:#fffdf7;--card:#fff;--ink:#2b2118;--mute:#7a6a5a;--line:#eadfce;--accent:#e2483d}
 @media (prefers-color-scheme:dark){:root{--bg:#16130f;--card:#211c16;--ink:#f3ece2;--mute:#b3a594;--line:#3a3127}}
@@ -24,7 +24,13 @@ h2{font-size:22px;margin:32px 0 10px}
 .grid figcaption{font-size:14px;color:var(--mute);padding:6px 2px 0}
 .btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:12px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;margin:6px 8px 0 0}
 .btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
-.books a{display:block;padding:10px 0;color:var(--ink)}
+.back{margin:0 0 14px}.back a{color:var(--mute)}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,225px),1fr));gap:18px;margin-top:24px}
+.bk{background:var(--card);border:2px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.cv{position:relative;display:block;aspect-ratio:2/3}.cv img{width:100%;height:100%;object-fit:cover;display:block}
+.tt{position:absolute;inset:7% 8% auto;text-align:center;font-weight:800;font-size:21px;line-height:1.2;color:#4a2414;text-wrap:balance}
+.in{padding:12px 14px 16px;display:flex;flex-direction:column;flex:1}.in small{color:var(--mute);font-size:14px}.in h2{font-size:19px;line-height:1.3;margin:2px 0 8px;flex:1}
+.in .btn{justify-content:center;text-align:center;margin:8px 0 0;padding:0 8px;font-size:15px}.btn.buy{background:#c2410c;color:#fff}
 .note{color:var(--mute);font-size:14px}
 footer{margin-top:40px;color:var(--mute);font-size:14px}
 footer a{color:inherit}
@@ -43,8 +49,17 @@ footer a{color:inherit}
   const code = new URLSearchParams(location.search).get('b');
   const b = code && data[code];
   if (!b) {
-    const list = Object.entries(data).map(([k, v]) => `<a href="?b=${encodeURIComponent(k)}">${esc(v.title)}</a>`).join('');
-    app.innerHTML = `<h1>Banban Studio Coloring Books</h1>${crayons}<p class="sub">Color ideas and free bonus pages for every book.</p><div class="books">${list || '<p class="note">Coming soon.</p>'}</div>${foot}`;
+    // 節慶前 75 天內的排最前面，其次常青書，其餘照節慶日期
+    const days = v => v.event ? (new Date(v.event + 'T23:59:59') - Date.now()) / 864e5 : null;
+    const rank = v => { const d = days(v); return d === null ? 1000 : d < 0 ? 3000 : d <= 75 ? d : 2000 + d; };
+    const list = Object.entries(data).sort((x, y) => rank(x[1]) - rank(y[1])).map(([k, v]) => {
+      const more = `?b=${encodeURIComponent(k)}`;
+      return `<article class="bk"><a class="cv" href="${more}"><img src="${esc(v.cover)}" alt="" loading="lazy"><span class="tt">${esc(v.title)}</span></a>
+        <div class="in"><small>${esc(v.tag || '')}</small><h2>${esc(v.title_zh || v.title)}</h2>
+        ${v.amazon ? `<a class="btn buy" href="${esc(v.amazon)}" target="_blank" rel="noopener">🛒 Amazon 購買 · Buy</a>` : ''}
+        <a class="btn alt" href="${more}">🎁 加贈頁 · Free pages</a></div></article>`; }).join('');
+    document.title = '斑斑著色本 Coloring Books · Banban Studio';
+    app.innerHTML = `<p class="back"><a href="/">← 斑斑工作室 Banban Studio</a></p><h1>🖍 斑斑著色本 <span lang="en">Coloring Books</span></h1>${crayons}<p class="sub">紙本著色本在 Amazon 買得到；每本都有上色範例和免費加贈頁，在家就能印。<br>Paperbacks on Amazon, with color ideas and free bonus pages for every book.</p><div class="wall">${list || '<p class="note">Coming soon.</p>'}</div>${foot}`;
     return;
   }
   document.title = `${b.title} · Color Ideas`;
